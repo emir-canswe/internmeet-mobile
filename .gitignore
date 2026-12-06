@@ -1,0 +1,60 @@
+# ===== Build ciktilari =====
+/build/
+**/build/
+/coverage/
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# ===== Flutter / Dart / Pub =====
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.widget_preview/
+migrate_working_dir/
+
+# ===== IDE / editor =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+.history
+
+# ===== Isletim sistemi =====
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ===== Gizli bilgiler (asla commit'leme) =====
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+service-account*.json
+
+# ===== Firebase =====
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# ===== AI arac yerel ayarlari =====
+.claude/settings.local.json
+
+# ===== Loglar / gecici dosyalar =====
+*.log
+*.class
+*.pyc
+*.tmp
+*.zip
