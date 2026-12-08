@@ -247,7 +247,9 @@ service cloud.firestore {
                     && request.resource.data.status == 'pending'                  // FR-COMP-02
                     && me().get('companyId', null) == null;
       allow update: if (isMember(companyId)
-                        && !changedKeys().hasAny(['status', 'rejectionReason', 'reviewedBy', 'reviewedAt', 'ownerId']))
+                        && !changedKeys().hasAny(['rejectionReason', 'reviewedBy', 'reviewedAt', 'ownerId'])
+                        && (!changedKeys().hasAny(['status'])                          // yalnızca rejected → pending (tekrar gönder)
+                            || (resource.data.status == 'rejected' && request.resource.data.status == 'pending')))
                     || (isStaff()
                         && onlyChanges(['status', 'rejectionReason', 'reviewedBy', 'reviewedAt', 'updatedAt'])
                         && request.resource.data.status in ['approved', 'rejected']
