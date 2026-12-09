@@ -13,15 +13,16 @@ Mülakat planlama, güncelleme, iptal, sonuç girme; öğrencinin mülakat liste
 ```text
 [Ortak Kurallar]
 
-Görev: features/interview modülünü interview.md §4'e göre yaz.
+Mülakat modülünü yazalım: features/interview, interview.md §4'teki gibi.
 
-1. INT-R1..R8 kurallarını use case'lerde uygula; her planlama/güncelleme/iptal öğrenciye bildirim (batch).
-2. S20: tarih + saat seçici (geçmiş tarih kapalı), tür seçimine göre link/adres alanı, düzenleme modunda
-   "İptal et" ve (tarih geçmişse) "Sonuç gir".
-3. S14: yaklaşan / geçmiş ayrımı; link dokununca url_launcher yerine panoya kopyala + SnackBar
-   (yeni paket ekleme – dokümanda yok).
-4. S19'daki "Mülakata çağır" butonu başvuruyu interview yapıp S20'ye yönlendirsin.
-5. Testler: T-INT-01..05.
+1. INT-R1'den R8'e kadar kuralları use case'lerde uygula. Her planlama, güncelleme ve iptalde öğrenciye
+   bildirim gitsin (aynı batch'te).
+2. S20: tarih ve saat seçici (geçmiş tarih seçilemesin), türe göre link ya da adres alanı, düzenlerken
+   "İptal et" ve tarih geçmişse "Sonuç gir".
+3. S14: yaklaşan / geçmiş diye ayır. Linke dokununca panoya kopyalasın + SnackBar göstersin
+   (url_launcher ekleme, dokümanda yok).
+4. S19'daki "Mülakata çağır" butonu başvuruyu interview yapıp S20'ye götürsün.
+5. T-INT-01..05 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

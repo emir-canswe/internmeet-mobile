@@ -14,17 +14,18 @@ doluluk oranı ve başvuru uygunluğu hesabı; şirket için salt okunur CV gör
 ```text
 [Ortak Kurallar]
 
-Görev: features/student_cv modülünü student-cv.md §4'e göre yaz.
+Öğrenci CV modülünü yazalım: features/student_cv, student-cv.md §4'teki gibi.
 
-1. domain: 7 entity, CvRepository, CvCompletionCalculator (CV-R2, CV-R3 – saf Dart), 5 use case.
-   save_cv_item / delete_cv_item use case'leri generic olsun (CvSection enum ile), her bölüm için
-   ayrı use case çoğaltma (DRY).
-2. data: alt koleksiyonlar 04 §2'deki yollarla. Her ekleme/silmede completionRate, isCvComplete,
-   updatedAt aynı batch'te (CV-R4). fullName değişirse users.fullName de aynı batch'te (CV-R7).
-3. presentation: S09 (bölüm kartları, doluluk progress bar, eksik alan uyarısı),
-   S10 (:section parametresine göre form; §8 validasyonları), CvReadonlyView (S19'da kullanılacak).
-4. visibleToCompanyIds alanına bu modülde dokunma (CV-R6).
-5. Testler: T-CV-01..06.
+1. domain → 7 entity, CvRepository, CvCompletionCalculator (CV-R2 ve CV-R3, saf dart), 5 use case.
+   save_cv_item ve delete_cv_item generic olsun (CvSection enum'u ile), her bölüm için ayrı ayrı
+   use case yazıp kodu çoğaltma.
+2. data → alt koleksiyonların yolları 04 §2'deki gibi. Her ekleme/silmede completionRate, isCvComplete
+   ve updatedAt aynı batch'te güncellensin (CV-R4). fullName değişirse users.fullName de aynı batch'te
+   değişsin (CV-R7).
+3. presentation → S09 (bölüm kartları, doluluk progress bar'ı, eksik alan uyarısı), S10 (:section
+   parametresine göre form, validasyonlar §8'den) ve CvReadonlyView (bunu S19'da kullanacağız).
+4. visibleToCompanyIds alanına bu modülde hiç dokunma (CV-R6).
+5. T-CV-01..06 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

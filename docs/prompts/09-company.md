@@ -13,15 +13,16 @@
 ```text
 [Ortak Kurallar]
 
-Görev: features/company modülünü company-management.md §4'e göre yaz.
+Şirket modülünü yazalım: features/company, company-management.md §4'teki gibi.
 
-1. Şirket oluşturma tek batch: companies + company_members + users.companyId (COMP-R1); COMP-R2 kontrolü.
-2. Onay / red tek batch: şirket alanları + bildirim (NOT-R3) + audit log (COMP-R4, COMP-R5).
-3. Tekrar gönderme: rejected → pending (COMP-R6).
-4. Şirket adı/sektör/şehir değişince ilanlardaki denormalize alanları batch ile güncelle (COMP-R7).
-   (internship_postings sorgusu bu modülde data katmanında yapılabilir; posting feature'ına bağımlılık ekleme.)
-5. Ekranlar: S15 (durum banner'ı dahil), S08, S21 (3 sekme + inceleme bottom sheet'i).
-6. Testler: T-COMP-01..04, T-COMP-06.
+1. Şirket oluşturma tek batch'te olsun: companies + company_members + users.companyId (COMP-R1).
+   COMP-R2 kontrolünü de yap.
+2. Onay ve red de tek batch: şirket alanları + bildirim (NOT-R3) + audit log (COMP-R4, COMP-R5).
+3. Reddedilen şirket düzenleyip tekrar gönderebilsin: rejected → pending (COMP-R6).
+4. Şirket adı, sektörü ya da şehri değişirse ilanlardaki kopyaları da batch ile güncelle (COMP-R7).
+   internship_postings sorgusunu bu modülün data katmanında yap, posting feature'ına bağımlılık ekleme.
+5. Ekranlar: S15 (durum banner'ı dahil), S08 ve S21 (3 sekme + inceleme bottom sheet'i).
+6. T-COMP-01..04 ve T-COMP-06 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

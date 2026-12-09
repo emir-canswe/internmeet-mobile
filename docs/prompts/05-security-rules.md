@@ -12,17 +12,18 @@ Backend tarafı yetkilendirmeyi uygulamak ve 20 yetkilendirme senaryosunu otomat
 ```text
 [Ortak Kurallar]
 
-Görev: firestore.rules dosyasını ve kural testlerini yaz.
+Şimdi firestore güvenlik kurallarını ve testlerini yazalım. Hoca özellikle yetkinin backend'de de
+kontrol edilmesini istiyor, burası önemli.
 
-1. firestore.rules: 06 §6'daki taslağı esas al. Taslakta sözdizimi hatası varsa düzelt ve
-   değişikliği "Dokümandan Sapmalar" başlığı altında açıkla. Ek olarak:
-   - createdAt/updatedAt alanlarının request.time'a eşit olduğunu doğrula (DB-12).
-   - Zorunlu alanların varlığını ve tiplerini 04 §3'e göre kontrol eden yardımcı fonksiyonlar
-     (ör. validPosting(data)) yaz; en az users, companies, internship_postings, applications için.
-2. test/rules/ klasörü (Node.js): package.json (@firebase/rules-unit-testing, mocha),
-   rules.test.js içinde 06 §7'deki AT-01..AT-20 senaryolarının HER BİRİ ayrı bir test.
-   Test adı senaryo kimliğiyle başlasın: "AT-07 öğrenci aynı ilana ikinci kez başvuramaz".
-3. Testlerin emulator'e karşı nasıl çalıştırılacağını (firebase emulators:exec) test/rules/README.md'ye yaz.
+1. firestore.rules → 06 §6'daki taslağı temel al. Taslakta sözdizimi hatası varsa düzelt ama neyi
+   değiştirdiysen en sonda "Dokümandan Sapmalar" başlığı altında yaz. Bunlara ek olarak:
+   - createdAt / updatedAt alanları request.time'a eşit mi kontrol et (DB-12).
+   - Zorunlu alanlar var mı ve tipleri doğru mu kontrol eden yardımcı fonksiyonlar yaz (validPosting(data)
+     gibi), en azından users, companies, internship_postings ve applications için.
+2. test/rules/ klasörü (Node.js): package.json (@firebase/rules-unit-testing, mocha) ve rules.test.js.
+   06 §7'deki AT-01'den AT-20'ye kadar her senaryo ayrı bir test olsun. Test adı senaryo numarasıyla
+   başlasın, mesela "AT-07 öğrenci aynı ilana ikinci kez başvuramaz".
+3. Testlerin emulator'de nasıl çalıştırılacağını (firebase emulators:exec) test/rules/README.md'ye yaz.
 ```
 
 ## Kabul Kriterleri

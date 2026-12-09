@@ -12,14 +12,15 @@ Rol bazlı ana sayfa (S05): öğrenci, şirket, kariyer merkezi ve admin görün
 ```text
 [Ortak Kurallar]
 
-Görev: features/dashboard modülünü dashboard.md §4'e göre yaz. data katmanı OLUŞTURMA;
+Ana sayfayı yapalım: features/dashboard, dashboard.md §4'teki gibi. Bunun data katmanı YOK,
 diğer feature'ların repository arayüzlerini kullan.
 
 1. 3 use case + 3 dashboard entity.
-2. HomeScreen rolü currentUserProvider'dan alıp switch ile 4 view'dan birini gösterir (DASH-R1).
-3. Her kart ayrı provider – bir kartın hatası diğerini etkilemez (DASH-R2). Pull-to-refresh (DASH-R3).
-4. Şirket pending/rejected banner'ı (DASH-R4).
-5. Testler: T-DASH-01..03.
+2. HomeScreen rolü currentUserProvider'dan alsın, switch ile 4 view'dan birini göstersin (DASH-R1).
+3. Her kartın kendi provider'ı olsun, biri hata verirse diğerleri etkilenmesin (DASH-R2).
+   Aşağı çekince yenilensin (DASH-R3).
+4. Şirket pending ya da rejected ise üstte banner çıksın (DASH-R4).
+5. T-DASH-01..03 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

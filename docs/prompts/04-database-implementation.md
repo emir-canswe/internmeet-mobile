@@ -14,25 +14,25 @@ doldurmak ve ilk admin kullanıcısını hazırlamak.
 ```text
 [Ortak Kurallar]
 
-Görev: Seed verisi ve seed script'i oluştur.
+Veritabanına başlangıç verilerini koyalım.
 
-1. tool/seed/seed_data.json:
-   - permissions: 04 §3.3'teki tüm modül × işlem kombinasyonları (id, module, action, description – Türkçe).
-   - roles: admin, career_center, company, student; level ve permissionIds 06 §3 matrisine göre;
-     isSystem: true.
-   - cities: 81 il, doküman ID = iki haneli plaka kodu ("01".."81"), name, plateCode.
-   - sectors: 15 sektör (Yazılım, Finans, Sağlık, Üretim, Eğitim, E-ticaret, Telekomünikasyon,
-     Enerji, Otomotiv, Medya, Danışmanlık, Lojistik, Turizm, İnşaat, Kamu), sabit ID'ler (sec_software ...).
-   - universities: her biri bir cityId'ye bağlı en az 20 üniversite.
-   - skills: technical / soft / tool kategorilerinde en az 40 yetenek.
-2. tool/seed/seed_firestore.dart: seed_data.json'u okuyup cloud_firestore ile yazan, emulator'e veya
-   gerçek projeye bağlanabilen bir Flutter integration script'i (ücretli plan gerektiren Admin SDK kullanma).
-   Gerçek projeye yazarken admin hesabıyla giriş yapılmış olmalı (rules yalnızca admin'e izin verir).
-   Sabit doküman ID'leri ile set(merge) yaparak idempotent çalışsın (SYS-R6).
-   Çalıştırma komutunu dosya başında yorum olarak yaz.
-3. docs/04-database-design.md'ye dokunma. Yeni alan ekleme.
-4. README'ye eklenecek "İlk admin oluşturma" adımlarını çıktının sonunda ver:
-   Uygulamadan öğrenci olarak kayıt → Firebase Console'da users/{uid}.role = "admin".
+1. tool/seed/seed_data.json oluştur:
+   - permissions → 04 §3.3'teki bütün modül × işlem kombinasyonları (id, module, action, Türkçe description).
+   - roles → admin, career_center, company, student. level ve permissionIds 06 §3'teki matrise göre,
+     hepsi isSystem: true.
+   - cities → 81 il, doküman ID iki haneli plaka kodu ("01".."81"), name ve plateCode.
+   - sectors → şu 15 sektör, sabit ID'lerle (sec_software gibi): Yazılım, Finans, Sağlık, Üretim, Eğitim,
+     E-ticaret, Telekomünikasyon, Enerji, Otomotiv, Medya, Danışmanlık, Lojistik, Turizm, İnşaat, Kamu.
+   - universities → her biri bir şehre bağlı en az 20 üniversite.
+   - skills → technical / soft / tool kategorilerinde en az 40 yetenek.
+2. tool/seed/seed_firestore.dart → seed_data.json'u okuyup cloud_firestore ile yazsın. Hem emulator'e hem
+   gerçek projeye bağlanabilsin. Admin SDK kullanma, ücretli plan istiyor. Gerçek projeye yazarken
+   admin hesabıyla giriş yapılmış olmalı çünkü kurallar sadece admin'e izin veriyor. Sabit ID'lerle
+   set(merge) yapsın ki iki kere çalıştırınca veriler çoğalmasın (SYS-R6). Nasıl çalıştırılacağını
+   dosyanın en üstüne yorum olarak yaz.
+3. 04 dokümanına dokunma, yeni alan ekleme.
+4. En sonda README'ye koyacağım "ilk admin nasıl oluşturulur" adımlarını da yaz: uygulamadan öğrenci
+   olarak kayıt ol → Firebase Console'da users/{uid}.role'ü "admin" yap.
 ```
 
 ## Kabul Kriterleri

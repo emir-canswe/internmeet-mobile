@@ -14,16 +14,18 @@ doküman–kod tutarlılığını kontrol etmek.
 ```text
 [Ortak Kurallar]
 
-Görev: Test kapsamını tamamla ve izlenebilirlik raporu çıkar.
+Son olarak testleri tamamlayıp her şeyi kontrol edelim.
 
-1. Tüm modül dokümanlarındaki T-* test kimliklerini listele; test/ altında karşılığı olmayanları yaz.
-2. Yüksek öncelikli (Y) her FR için en az bir test olduğunu doğrula; eksikse ekle.
-3. integration_test/ altında emulator'e karşı 3 uçtan uca senaryo:
-   a) Öğrenci kayıt → CV doldur → ilana başvur → başvurularımda "Beklemede" gör.
-   b) Şirket kayıt → kariyer merkezi onayı → ilan yayınla → başvuruyu kabul et → kontenjan düşer.
-   c) Admin bir kullanıcının rolünü değiştirir → kullanıcının menüsü değişir.
-4. docs/07-test-report.md oluştur: FR → test kimliği → dosya → sonuç tablosu; geçmeyen testler ve nedenleri.
-5. Dokümanla kod arasında tutarsızlık bulursan düzeltme ÖNERİSİ yaz, kodu veya dokümanı kendiliğinden değiştirme.
+1. Bütün modül dokümanlarındaki T-* test numaralarını listele, test/ altında karşılığı olmayanları yaz.
+2. Yüksek öncelikli (Y) her FR'nin en az bir testi var mı bak, yoksa ekle.
+3. integration_test/ altında emulator'e karşı 3 uçtan uca senaryo yaz:
+   a) Öğrenci kayıt olur → CV'sini doldurur → ilana başvurur → başvurularımda "Beklemede" görür.
+   b) Şirket kayıt olur → kariyer merkezi onaylar → ilan yayınlar → başvuruyu kabul eder → kontenjan düşer.
+   c) Admin bir kullanıcının rolünü değiştirir → o kullanıcının menüsü değişir.
+4. docs/07-test-report.md oluştur: FR → test numarası → dosya → sonuç tablosu; geçmeyen testleri ve
+   nedenlerini de yaz.
+5. Dokümanla kod arasında tutarsızlık bulursan düzeltme ÖNERİSİ yaz, kendi kafana göre kodu ya da
+   dokümanı değiştirme.
 ```
 
 ## Kabul Kriterleri

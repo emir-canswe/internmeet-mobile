@@ -19,21 +19,21 @@ kurallar, indeksler ve emulator için yapılandırma dosyalarını oluşturmak.
 ```text
 [Ortak Kurallar]
 
-Görev: Firebase entegrasyonunu kur.
+Şimdi firebase'i bağlayalım.
 
-1. `flutterfire configure --project=internmeet-mobile --platforms=android,ios` çalıştırılmış kabul et;
-   lib/firebase_options.dart oluşmuş olacak.
-2. lib/main.dart: WidgetsFlutterBinding.ensureInitialized → Firebase.initializeApp(DefaultFirebaseOptions.currentPlatform)
-   → configureDependencies() → runApp(ProviderScope(child: App())).
-   Firebase başlatılamazsa basit bir hata ekranı göster.
-3. Proje köküne firebase.json: firestore rules/indexes yolları + emulator (auth 9099, firestore 8080, ui 4000).
-4. firestore.rules: geçici olarak tüm erişimi reddeden kural (allow read, write: if false;).
-   Gerçek kurallar Prompt 05'te yazılacak.
-5. firestore.indexes.json: docs/04-database-design.md §6'daki tüm bileşik indeksler.
-6. android/app/build.gradle.kts: minSdk = 24 (NFR-10).
-7. .firebaserc: default proje.
+flutterfire configure'u çalıştırdım, lib/firebase_options.dart oluştu. Şunları yap:
+- main.dart'ta önce Firebase.initializeApp (DefaultFirebaseOptions.currentPlatform), sonra
+  configureDependencies(), sonra runApp(ProviderScope(child: App())). Firebase açılmazsa
+  basit bir hata ekranı çıksın.
+- Proje köküne firebase.json koy: firestore rules ve indexes dosyalarının yolu + emulator ayarları
+  (auth 9099, firestore 8080, ui 4000).
+- firestore.rules şimdilik her şeyi reddetsin (allow read, write: if false;), gerçek kuralları
+  05. adımda yazacağız.
+- firestore.indexes.json'a docs/04-database-design.md §6'daki bütün indeksleri ekle.
+- android/app/build.gradle.kts'de minSdk 24 olsun (NFR-10).
+- .firebaserc'de default proje ayarlı olsun.
 
-Paket ekleme. Ekran yazma.
+Paket ekleme, ekran da yazma, sadece bunlar.
 ```
 
 ## Kabul Kriterleri

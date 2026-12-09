@@ -13,15 +13,16 @@ dropdown/çoklu seçim widget'ları ve admin yönetim ekranı.
 ```text
 [Ortak Kurallar]
 
-Görev: features/system_data modülünü system-data.md §4'e göre yaz.
+Sabit veriler modülünü yazalım: features/system_data, system-data.md §4'teki gibi.
 
-1. domain + data katmanları; LookupRepository sektör/şehir/üniversite/yetenek için okuma ve
-   (admin) ekleme/güncelleme/pasifleştirme metotları.
-2. Riverpod provider'ları keepAlive ile önbellekli (SYS-R1); yalnızca isActive kayıtlar (SYS-R2).
-3. Widget'lar: LookupDropdown<T> (arama destekli), SkillMultiSelect.
-4. S27 ekranı: 4 sekme; ekle/düzenle bottom sheet'i; pasifleştir (ConfirmDialog). Şehirler salt okunur (SYS-R5).
-5. SYS-R4 isim tekrarı kontrolü use case içinde.
-6. Testler: T-SYS-01..02.
+1. domain + data. LookupRepository sektör, şehir, üniversite ve yetenekleri okusun; admin için ekleme,
+   güncelleme ve pasifleştirme metotları da olsun.
+2. Riverpod provider'ları keepAlive ile önbellekte kalsın (SYS-R1), sadece isActive olanları göstersin (SYS-R2).
+3. Widget'lar: LookupDropdown<T> (arama destekli) ve SkillMultiSelect.
+4. S27 ekranı: 4 sekme, ekle/düzenle bottom sheet'i, pasifleştir (ConfirmDialog). Şehirler sadece
+   görüntülensin (SYS-R5).
+5. Aynı isimde kayıt kontrolü (SYS-R4) use case'in içinde olsun.
+6. T-SYS-01..02 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

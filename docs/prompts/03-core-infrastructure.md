@@ -16,34 +16,32 @@ batch'e eklenebilir bildirim/audit log yardımcılarını oluşturmak.
 ```text
 [Ortak Kurallar]
 
-Görev: lib/core altyapısını tamamla. Feature kodu yazma.
+Şimdi lib/core altını tamamlayalım, bütün modüller bunu kullanacak. Feature kodu yazma.
 
-1. core/constants/
-   - firestore_collections.dart: 04 §2'deki 23 koleksiyon/alt koleksiyon adı sabit olarak.
-   - app_role.dart: enum AppRole { admin, careerCenter, company, student, guest } + fromCode/toCode
-     ('career_center' ↔ careerCenter) + Türkçe görünen ad.
-   - permission.dart: enum Permission – 04 §3.3'teki "{modül}.{işlem}" ID'leri ile; fromId/toId.
-   - app_spacing.dart, breakpoints.dart (05 §2.3, §4).
-2. core/errors/firebase_error_mapper.dart: FirebaseAuthException ve FirebaseException kodlarını
-   06 §1.6 tablosuna göre Failure'a çevir. Bilinmeyen kod → ServerFailure.
-3. core/widgets/ (05 §3): AppScaffold (rol bazlı alt menü, 05 §5.1; ≥840dp'de NavigationRail),
-   LoadingView, ErrorView (onRetry), EmptyView, AsyncValueView<T> (isEmpty callback'i ile),
-   AppTextField, AppButton (isLoading), StatusChip (05 §2.2 tüm durumlar), ConfirmDialog,
-   RoleGate (PermissionService'e bağımlı; servis henüz yoksa arayüzünü core/services altında tanımla),
-   SearchFilterBar.
-4. core/services/permission_service.dart: abstract interface PermissionService { bool can(Permission p); }
-   + DefaultPermissions: her rol için 06 §3 matrisine uygun kod içi varsayılan Set<Permission>.
-5. core/router/app_router.dart: 06 §4'teki tüm route'lar sabit olarak (core/router/app_routes.dart);
-   ekranlar henüz yoksa PlaceholderScreen(title). redirect fonksiyonu: currentUser (Riverpod provider
-   arayüzü üzerinden) ve 06 §4 matrisine göre yönlendirme. Yetkisiz erişimde /home + SnackBar mesajı.
-6. Batch yardımcıları (sadece iskelet, ekran yok):
-   - features/notification/domain: AppNotification entity, NotificationType enum, NotificationFactory
-     (notification.md §6 tablosundaki tüm olaylar), NotificationRepository arayüzü
-     (addToBatch(WriteBatch yerine domain'e özgü soyut BatchWriter), watch..., markAsRead...).
-   - features/user_management/domain: AuditLog entity, AuditAction enum, AuditLogRepository arayüzü (addToBatch).
-   - core/utils/batch_writer.dart: domain katmanının Firestore'a bağımlı olmaması için soyut
-     BatchWriter arayüzü; data katmanında FirestoreBatchWriter implementasyonu.
-7. Tema: AppTheme'e StatusColors ThemeExtension'ı ekle (05 §2.2).
+1. core/constants:
+   - firestore_collections.dart → 04 §2'deki 23 koleksiyon adı sabit olarak.
+   - app_role.dart → enum AppRole { admin, careerCenter, company, student, guest }, fromCode/toCode
+     ('career_center' ↔ careerCenter) ve Türkçe görünen adı.
+   - permission.dart → enum Permission, ID'ler 04 §3.3'teki "{modül}.{işlem}" formatında; fromId/toId.
+   - app_spacing.dart ve breakpoints.dart (05 §2.3 ve §4).
+2. core/errors/firebase_error_mapper.dart → firebase hata kodlarını 06 §1.6'daki tabloya göre
+   Failure'a çevirsin, bilinmeyen kod gelirse ServerFailure.
+3. core/widgets (05 §3): AppScaffold (rol bazlı alt menü 05 §5.1, 840dp üstünde NavigationRail),
+   LoadingView, ErrorView (tekrar dene butonlu), EmptyView, AsyncValueView<T> (isEmpty callback'li),
+   AppTextField, AppButton (isLoading), StatusChip (05 §2.2'deki bütün durumlar), ConfirmDialog,
+   RoleGate, SearchFilterBar.
+4. core/services/permission_service.dart → abstract interface PermissionService { bool can(Permission p); }
+   ve DefaultPermissions: her rolün 06 §3 matrisine göre kod içinde varsayılan yetkileri.
+5. core/router: 06 §4'teki bütün route'lar app_routes.dart'ta sabit olsun. Ekranlar henüz yoksa
+   PlaceholderScreen(title) koy. redirect, giriş yapan kullanıcıya ve 06 §4'e göre yönlendirsin;
+   yetkisi olmayan bir yere giderse /home'a atsın ve SnackBar'da mesaj göstersin.
+6. Batch yardımcılarının sadece iskeleti (ekran yok):
+   - features/notification/domain → AppNotification, NotificationType, NotificationFactory
+     (notification.md §6'daki bütün olaylar), NotificationRepository arayüzü (addToBatch, watch, markAsRead).
+   - features/user_management/domain → AuditLog, AuditAction, AuditLogRepository arayüzü (addToBatch).
+   - core/utils/batch_writer.dart → domain firestore'a bağlı olmasın diye soyut BatchWriter;
+     data tarafında FirestoreBatchWriter implementasyonu.
+7. AppTheme'e durum renkleri için StatusColors ThemeExtension'ı ekle (05 §2.2).
 ```
 
 ## Kabul Kriterleri

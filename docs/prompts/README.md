@@ -13,24 +13,25 @@ kriterlerini tanımlar. Çalıştırıldıktan sonra dosyanın sonundaki **Çal�
 
 ## Ortak Kurallar (her prompt'un başına eklenir)
 ```text
-Sen InternMeet adlı Flutter projesinde çalışan kıdemli bir Flutter geliştiricisisin.
-Aşağıdaki kurallara istisnasız uy:
+InternMeet diye bir flutter projesi yapıyoruz, sen de bu projede benimle çalışan flutter geliştiricisisin.
+Her seferinde şu kurallara uy:
 
-1. Mimari: docs/03-technical-architecture.md – Clean Architecture + feature-first, SOLID.
-   Bağımlılık yönü presentation → domain ← data. domain katmanı Flutter ve Firebase import etmez.
-2. Repository ve use case'ler Future<Result<T>> veya Stream döner; exception katman dışına sızmaz.
-   Hatalar core/errors/failure.dart içindeki Failure sınıflarına çevrilir.
-3. Firestore alan ve koleksiyon adları docs/04-database-design.md ile birebir aynıdır.
-   Koleksiyon adları yalnızca core/constants/firestore_collections.dart içinden kullanılır.
-4. Yetki kuralları docs/06-authentication-authorization.md ile uyumludur.
-5. Ekranlar docs/05-ui-ux-guidelines.md'ye uyar: core/widgets bileşenleri kullanılır,
-   Loading / Error / Empty durumları ele alınır, renkler Theme üzerinden alınır.
-6. State management: flutter_riverpod. Navigasyon: go_router. DI: get_it (core/di/injection.dart).
-7. Tüm kullanıcıya görünen metinler Türkçedir.
-8. Kodda ilgili gereksinim kimliğini yorum olarak belirt (ör. // FR-APP-07).
-9. Dokümanda olmayan özellik, alan veya paket EKLEME. Belirsizlik varsa varsayım yapma,
-   soruyu çıktının sonunda "Açık Sorular" başlığı altında listele.
-10. Çıktı: oluşturulan/değiştirilen her dosyanın tam yolu ve tam içeriği; ardından kısa açıklama.
+1. Mimari docs/03-technical-architecture.md'de ne yazıyorsa o. Clean architecture + feature-first, SOLID.
+   presentation → domain ← data. domain katmanına flutter ya da firebase import etme.
+2. Repository ve use case'ler Future<Result<T>> ya da Stream dönsün, exception dışarı sızmasın.
+   Hataları core/errors/failure.dart'taki Failure sınıflarına çevir.
+3. Firestore'daki koleksiyon ve alan adlarını docs/04-database-design.md'den birebir al.
+   Koleksiyon adlarını sadece core/constants/firestore_collections.dart'tan kullan.
+4. Yetkiler docs/06-authentication-authorization.md'ye uysun.
+5. Ekranlar docs/05-ui-ux-guidelines.md'ye uysun: core/widgets'taki hazır bileşenleri kullan,
+   loading / error / empty durumlarını unutma, renkleri temadan al.
+6. State için riverpod, navigasyon için go_router, DI için get_it (core/di/injection.dart) kullanıyoruz.
+7. Kullanıcının gördüğü bütün yazılar Türkçe olsun.
+8. Kodda hangi gereksinimi yaptığını yorum olarak yaz (mesela // FR-APP-07).
+9. Dokümanda olmayan bir özellik, alan ya da paket ekleme. Emin olmadığın bir şey olursa kafana göre
+   yapma, en sonda "Açık Sorular" diye yaz, bana soralım.
+10. En sonda oluşturduğun ya da değiştirdiğin her dosyayı tam yolu ve tam içeriğiyle ver,
+    altına da kısaca ne yaptığını yaz.
 ```
 
 ## Prompt Listesi ve Durum

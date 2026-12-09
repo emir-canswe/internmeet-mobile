@@ -13,14 +13,15 @@ Admin kullanıcı listesi, arama, rol değiştirme, pasifleştirme; işlem kayı
 ```text
 [Ortak Kurallar]
 
-Görev: features/user_management modülünü user-management.md §4'e göre tamamla.
+Kullanıcı yönetimini tamamlayalım: features/user_management, user-management.md §4'teki gibi.
 
-1. USR-R1..R6 kurallarını use case'lerde uygula (rol değişikliği ve pasifleştirme audit log ile aynı batch).
-2. USR-R5 için "aktif admin sayısı" count() sorgusu.
-3. S25: e-posta önek araması + rol filtresi + sayfalama; kullanıcı bottom sheet'i (rol değiştir, pasifleştir).
-   Admin kendi kartında aksiyonları görmez.
-4. S28: işlem türü filtresi, salt okunur liste.
-5. Testler: T-USR-01..03, T-USR-05.
+1. USR-R1'den R6'ya kadar kuralları use case'lerde uygula. Rol değiştirme ve pasifleştirme
+   audit log ile aynı batch'te yazılsın.
+2. USR-R5 için aktif admin sayısını count() ile al.
+3. S25: e-postanın başına göre arama + rol filtresi + sayfalama; kullanıcıya dokununca bottom sheet
+   (rol değiştir, pasifleştir). Admin kendi kartında bu butonları görmesin.
+4. S28: işlem türüne göre filtre, sadece okunur liste.
+5. T-USR-01..03 ve T-USR-05 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

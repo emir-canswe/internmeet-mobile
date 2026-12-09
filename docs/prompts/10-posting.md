@@ -13,19 +13,21 @@
 ```text
 [Ortak Kurallar]
 
-Görev: features/posting modülünü internship-posting.md §4'e göre yaz.
+İlan modülünü yazalım: features/posting, internship-posting.md §4'teki gibi.
 
-1. domain: Posting entity'sinde isOpenForApplication getter'ı (POST-R5) – tek hesaplama yeri.
-   SearchKeywordBuilder (POST-R4, Türkçe küçük harf dönüşümü: İ→i, I→ı).
-2. data: get_published_postings → status == published + deadline > now + filtreler + startAfterDocument
-   ile 20'şer sayfalama (POST-R11). Sorgular 04 §6 indeksleriyle uyumlu olsun.
-3. Yayınla/kapat batch: ilan + companies.activePostingCount (POST-R3). POST-R8, POST-R9 validasyonları.
-4. Kariyer merkezi kaldırma: closed/by_career_center + bildirim + audit log (POST-R10).
-5. Kayıtlı ilan toggle (POST-R12).
-6. Ekranlar: S06 (SearchFilterBar + filtre bottom sheet + sonsuz kaydırma), S07 (rol ve duruma göre
-   alt buton – 05 §7 S07'deki tüm durumlar; "Başvur" butonu şimdilik ApplyButton placeholder callback'i),
-   S13, S16 (3 sekme), S17 (taslak/yayınla).
-7. Testler: T-POST-01..04, T-POST-06, T-POST-07.
+1. domain → Posting entity'sinde isOpenForApplication getter'ı olsun (POST-R5), başvuruya açık mı
+   hesabı sadece burada yapılsın. SearchKeywordBuilder da yaz (POST-R4), Türkçe küçük harfe çevirirken
+   İ→i, I→ı olmasına dikkat et.
+2. data → ilan listesi: status == published + deadline > now + filtreler + startAfterDocument ile
+   20'şer sayfalama (POST-R11). Sorgular 04 §6'daki indekslere uysun.
+3. Yayınla / kapat tek batch: ilan + companies.activePostingCount (POST-R3). POST-R8 ve POST-R9
+   kontrollerini de yap.
+4. Kariyer merkezi ilan kaldırınca: closed / by_career_center + bildirim + audit log (POST-R10).
+5. Kayıtlı ilan aç/kapa (POST-R12).
+6. Ekranlar: S06 (arama + filtre bottom sheet'i + sonsuz kaydırma), S07 (05 §7 S07'deki bütün durumlara
+   göre alttaki buton değişsin; "Başvur" şimdilik ApplyButton'da placeholder callback olsun), S13,
+   S16 (3 sekme) ve S17 (taslak kaydet / yayınla).
+7. T-POST-01..04, T-POST-06 ve T-POST-07 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

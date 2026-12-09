@@ -14,18 +14,20 @@ Kayıt, giriş, çıkış, oturum yönetimi, şifre işlemleri ve ayarlar ekran�
 ```text
 [Ortak Kurallar]
 
-Görev: features/auth modülünü authentication.md §4'teki klasör yapısıyla eksiksiz yaz.
+Giriş / kayıt modülünü yazalım: features/auth, klasör yapısı authentication.md §4'teki gibi olsun.
 
-1. domain: AppUser entity, AuthRepository arayüzü (§4'teki imzalarla birebir), 7 use case.
-2. data: AuthRemoteDataSource (FirebaseAuth + FirebaseFirestore), AppUserModel (fromFirestore/toFirestore),
-   AuthRepositoryImpl – AUTH-R1..R7 kurallarını uygula; tüm hataları firebase_error_mapper ile Failure'a çevir.
+1. domain → AppUser entity, AuthRepository arayüzü (imzalar §4'tekiyle birebir aynı), 7 use case.
+2. data → AuthRemoteDataSource (FirebaseAuth + Firestore), AppUserModel (fromFirestore/toFirestore),
+   AuthRepositoryImpl. AUTH-R1'den R7'ye kadar bütün kurallar uygulansın, bütün hatalar
+   firebase_error_mapper ile Failure'a dönsün.
 3. presentation:
-   - currentUserProvider (StreamProvider<AppUser?>) – router redirect bu provider'ı dinlesin.
-   - SignInController, SignUpController (AsyncNotifier).
-   - Ekranlar S01, S02, S03, S04, S24 – 05 §7'deki içerik ve aksiyonlarla; §8 validasyon tablosu.
-4. core/di/injection.dart'a kayıtları ekle; router'daki PlaceholderScreen'leri bu ekranlarla değiştir.
-5. Kayıt sonrası yönlendirme: student → /profile/cv, company → /company/profile (henüz placeholder).
-6. Testler: authentication.md §10'daki T-AUTH-01..08.
+   - currentUserProvider (StreamProvider<AppUser?>), router'daki redirect bunu dinlesin.
+   - SignInController ve SignUpController (AsyncNotifier).
+   - S01, S02, S03, S04 ve S24 ekranları, 05 §7'de ne yazıyorsa o içerik ve butonlarla;
+     validasyonlar §8'deki tablodan.
+4. core/di/injection.dart'a kayıtları ekle, router'daki PlaceholderScreen'leri gerçek ekranlarla değiştir.
+5. Kayıttan sonra öğrenci → /profile/cv, şirket → /company/profile'a gitsin (onlar şimdilik placeholder).
+6. authentication.md §10'daki T-AUTH-01..08 testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

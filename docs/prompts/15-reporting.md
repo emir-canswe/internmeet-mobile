@@ -16,12 +16,13 @@ teknoloji tablosuna eklenmeli.
 ```text
 [Ortak Kurallar]
 
-Görev: features/report modülünü reporting.md §4'e göre yaz.
+Rapor modülünü yazalım: features/report, reporting.md §4'teki gibi. fl_chart'ı ekledim.
 
-1. Sayılar count() aggregate sorgularıyla; tüm dokümanları indirme.
-2. REP-R1 kabul oranı (payda 0 → "–"), REP-R2 sektör dağılımı, REP-R3 ilk 5 ilan, REP-R4 rol filtresi.
-3. Widget'lar: StatCardGrid, PieChartCard, BarChartCard (fl_chart). Veri yoksa EmptyView (REP-R5).
-4. Testler: T-REP-01..03.
+1. Sayıları count() aggregate sorgularıyla al, bütün dokümanları indirme.
+2. REP-R1 kabul oranı (payda 0 ise "–" yazsın), REP-R2 sektör dağılımı, REP-R3 en çok başvuru alan
+   5 ilan, REP-R4 herkes sadece kendi verisini görsün.
+3. Widget'lar: StatCardGrid, PieChartCard, BarChartCard (fl_chart ile). Veri yoksa EmptyView (REP-R5).
+4. T-REP-01..03 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

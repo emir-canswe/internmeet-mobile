@@ -14,14 +14,14 @@ admin'in rol yetkilerini yönettiği ekran.
 ```text
 [Ortak Kurallar]
 
-Görev: features/role_management modülünü role-management.md §4'e göre yaz.
+Rol ve yetki yönetimini yazalım: features/role_management, role-management.md §4'teki gibi.
 
-1. RolePermissionsProvider: giriş yapan kullanıcının rol dokümanını dinler → Set<Permission> (ROLE-R1).
-   Okunamazsa DefaultPermissions'a düş (ROLE-R3).
-2. PermissionService'in Firestore destekli implementasyonu; DI'da varsayılanın yerine geçsin (ROLE-R2).
-3. S26: rol listesi + modül × işlem checkbox tablosu (PermissionMatrixTable). ROLE-R4 kilitleri;
-   değişiklik audit log'a (ROLE-R5).
-4. Testler: T-ROLE-01..04.
+1. RolePermissionsProvider giriş yapan kullanıcının rol dokümanını dinleyip Set<Permission> versin
+   (ROLE-R1). Okuyamazsa DefaultPermissions'a dönsün (ROLE-R3).
+2. PermissionService'in firestore'dan okuyan halini yaz, DI'da varsayılanın yerine bu geçsin (ROLE-R2).
+3. S26: rol listesi + modül × işlem checkbox tablosu (PermissionMatrixTable). ROLE-R4'teki kilitler
+   olsun, her değişiklik audit log'a yazılsın (ROLE-R5).
+4. T-ROLE-01..04 testlerini yaz.
 ```
 
 ## Kabul Kriterleri
