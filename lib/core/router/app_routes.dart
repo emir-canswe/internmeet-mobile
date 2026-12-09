@@ -1,0 +1,106 @@
+import '../constants/app_role.dart';
+
+/// Tüm route'lar – docs/05 §6 ve docs/06 §4.
+class AppRoutes {
+  const AppRoutes._();
+
+  // Herkese açık / misafir
+  static const splash = '/splash';
+  static const login = '/login';
+  static const register = '/register';
+  static const forgotPassword = '/forgot-password';
+  static const postings = '/postings';
+  static const postingDetail = '/postings/:id';
+  static const companyPublic = '/companies/:id';
+
+  // Giriş yapmış tüm roller
+  static const home = '/home';
+  static const notifications = '/notifications';
+  static const settings = '/settings';
+  static const reports = '/reports';
+
+  // Öğrenci
+  static const cvProfile = '/profile/cv';
+  static const cvSection = '/profile/cv/:section';
+  static const myApplications = '/applications/mine';
+  static const applicationDetail = '/applications/:id';
+  static const savedPostings = '/saved';
+  static const myInterviews = '/interviews/mine';
+
+  // Şirket
+  static const companyProfile = '/company/profile';
+  static const companyPostings = '/company/postings';
+  static const postingNew = '/company/postings/new';
+  static const postingEdit = '/company/postings/:id/edit';
+  static const companyApplications = '/company/applications';
+  static const applicantDetail = '/company/applicants/:applicationId';
+  static const interviewNew = '/company/interviews/new';
+  static const interviewEdit = '/company/interviews/:id';
+
+  // Kariyer merkezi + admin
+  static const companyApprovals = '/career/company-approvals';
+
+  // Admin
+  static const adminUsers = '/admin/users';
+  static const adminRoles = '/admin/roles';
+  static const adminLookups = '/admin/lookups';
+  static const adminAuditLogs = '/admin/audit-logs';
+}
+
+/// Bir route'a kimlerin erişebileceği.
+sealed class RouteAccess {
+  const RouteAccess();
+}
+
+/// Misafir dahil herkes.
+class PublicAccess extends RouteAccess {
+  const PublicAccess();
+}
+
+/// Yalnızca giriş yapmamış kullanıcı (giriş yapmışsa /home'a yönlenir).
+class GuestOnlyAccess extends RouteAccess {
+  const GuestOnlyAccess();
+}
+
+/// Yalnızca belirtilen roller.
+class RoleAccess extends RouteAccess {
+  const RoleAccess(this.roles);
+  final Set<AppRole> roles;
+}
+
+const _loggedInRoles = {AppRole.admin, AppRole.careerCenter, AppRole.company, AppRole.student};
+
+/// Route'un ilk path parçasına göre erişim kuralı – docs/06 §4 matrisi.
+/// Bilinmeyen route için null döner (go_router "sayfa bulunamadı" gösterir).
+RouteAccess? accessFor(String location) {
+  final segments = Uri.parse(location).pathSegments;
+  final first = segments.isEmpty ? '' : segments.first;
+  switch (first) {
+    case 'postings':
+    case 'companies':
+      return const PublicAccess();
+    case 'splash':
+    case 'login':
+    case 'register':
+    case 'forgot-password':
+      return const GuestOnlyAccess();
+    case 'home':
+    case 'notifications':
+    case 'settings':
+    case 'reports':
+      return const RoleAccess(_loggedInRoles);
+    case 'profile':
+    case 'applications':
+    case 'saved':
+    case 'interviews':
+      return const RoleAccess({AppRole.student});
+    case 'company':
+      return const RoleAccess({AppRole.company});
+    case 'career':
+      return const RoleAccess({AppRole.careerCenter, AppRole.admin});
+    case 'admin':
+      return const RoleAccess({AppRole.admin});
+    default:
+      return null;
+  }
+}
