@@ -87,7 +87,7 @@ Doküman ID = rol kodu (`admin`, `career_center`, `company`, `student`).
 Doküman ID = `{modül}.{işlem}` (ör. `posting.create`, `application.update`).
 | Alan | Tip | Z | Açıklama |
 |---|---|---|---|
-| module | string | ✔ | `auth`, `cv`, `company`, `posting`, `application`, `interview`, `notification`, `user`, `role`, `lookup`, `report` |
+| module | string | ✔ | `auth`, `cv`, `company`, `posting`, `application`, `interview`, `saved`, `notification`, `user`, `role`, `lookup`, `report`, `audit` |
 | action | string | ✔ | `create` \| `read` \| `update` \| `delete` \| `approve` |
 | description | string | ✔ | |
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../constants/status_labels.dart';
 import '../theme/status_colors.dart';
 
 /// Durum etiketi – docs/05 §2.2. Durum → (etiket, renk) eşlemesi yalnızca burada tutulur.
@@ -11,20 +12,9 @@ class StatusChip extends StatelessWidget {
   /// rejected, withdrawn, closed, published, draft.
   final String status;
 
-  static const Map<String, String> labels = {
-    'pending': 'Beklemede',
-    'reviewing': 'İnceleniyor',
-    'interview': 'Mülakat',
-    'accepted': 'Kabul Edildi',
-    'approved': 'Onaylı',
-    'rejected': 'Reddedildi',
-    'withdrawn': 'Geri Çekildi',
-    'closed': 'Kapalı',
-    'published': 'Yayında',
-    'draft': 'Taslak',
-  };
+  static const Map<String, String> labels = StatusLabels.labels;
 
-  static String labelOf(String status) => labels[status] ?? status;
+  static String labelOf(String status) => StatusLabels.of(status);
 
   static Color colorOf(String status, StatusColors c) {
     switch (status) {
