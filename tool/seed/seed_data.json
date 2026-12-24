@@ -1,0 +1,1052 @@
+{
+  "_comment": "Firestore başlangıç verisi – docs/04 §7. Anahtarlar doküman ID'sidir (SYS-R6: sabit ID, tekrar çalıştırınca çoğalmaz). updatedAt alanını seed script'i sunucu zamanıyla ekler.",
+  "permissions": {
+    "cv.create": {
+      "module": "cv",
+      "action": "create",
+      "description": "Özgeçmiş oluşturma"
+    },
+    "cv.read": {
+      "module": "cv",
+      "action": "read",
+      "description": "Özgeçmiş görüntüleme"
+    },
+    "cv.update": {
+      "module": "cv",
+      "action": "update",
+      "description": "Özgeçmiş güncelleme"
+    },
+    "cv.delete": {
+      "module": "cv",
+      "action": "delete",
+      "description": "Özgeçmiş bölümü silme"
+    },
+    "company.create": {
+      "module": "company",
+      "action": "create",
+      "description": "Şirket profili oluşturma"
+    },
+    "company.read": {
+      "module": "company",
+      "action": "read",
+      "description": "Şirket profili görüntüleme"
+    },
+    "company.update": {
+      "module": "company",
+      "action": "update",
+      "description": "Şirket profili güncelleme"
+    },
+    "company.approve": {
+      "module": "company",
+      "action": "approve",
+      "description": "Şirket başvurusunu onaylama / reddetme"
+    },
+    "posting.create": {
+      "module": "posting",
+      "action": "create",
+      "description": "Staj ilanı oluşturma"
+    },
+    "posting.read": {
+      "module": "posting",
+      "action": "read",
+      "description": "Staj ilanı görüntüleme"
+    },
+    "posting.update": {
+      "module": "posting",
+      "action": "update",
+      "description": "Staj ilanı güncelleme / yayından kaldırma"
+    },
+    "posting.delete": {
+      "module": "posting",
+      "action": "delete",
+      "description": "Taslak ilanı silme"
+    },
+    "application.create": {
+      "module": "application",
+      "action": "create",
+      "description": "İlana başvurma"
+    },
+    "application.read": {
+      "module": "application",
+      "action": "read",
+      "description": "Başvuruları görüntüleme"
+    },
+    "application.update": {
+      "module": "application",
+      "action": "update",
+      "description": "Başvuru durumunu güncelleme / geri çekme"
+    },
+    "interview.create": {
+      "module": "interview",
+      "action": "create",
+      "description": "Mülakat planlama"
+    },
+    "interview.read": {
+      "module": "interview",
+      "action": "read",
+      "description": "Mülakatları görüntüleme"
+    },
+    "interview.update": {
+      "module": "interview",
+      "action": "update",
+      "description": "Mülakat güncelleme / iptal etme"
+    },
+    "saved.create": {
+      "module": "saved",
+      "action": "create",
+      "description": "İlan kaydetme"
+    },
+    "saved.read": {
+      "module": "saved",
+      "action": "read",
+      "description": "Kaydedilen ilanları görüntüleme"
+    },
+    "saved.delete": {
+      "module": "saved",
+      "action": "delete",
+      "description": "Kaydedilen ilanı kaldırma"
+    },
+    "notification.read": {
+      "module": "notification",
+      "action": "read",
+      "description": "Bildirimleri görüntüleme"
+    },
+    "notification.update": {
+      "module": "notification",
+      "action": "update",
+      "description": "Bildirimi okundu işaretleme"
+    },
+    "notification.delete": {
+      "module": "notification",
+      "action": "delete",
+      "description": "Bildirim silme"
+    },
+    "user.read": {
+      "module": "user",
+      "action": "read",
+      "description": "Kullanıcıları görüntüleme"
+    },
+    "user.update": {
+      "module": "user",
+      "action": "update",
+      "description": "Kullanıcı rolü / aktifliği değiştirme"
+    },
+    "role.read": {
+      "module": "role",
+      "action": "read",
+      "description": "Rolleri görüntüleme"
+    },
+    "role.update": {
+      "module": "role",
+      "action": "update",
+      "description": "Rol yetkilerini düzenleme"
+    },
+    "lookup.create": {
+      "module": "lookup",
+      "action": "create",
+      "description": "Sistem verisi ekleme (sektör, üniversite, yetenek)"
+    },
+    "lookup.read": {
+      "module": "lookup",
+      "action": "read",
+      "description": "Sistem verilerini görüntüleme"
+    },
+    "lookup.update": {
+      "module": "lookup",
+      "action": "update",
+      "description": "Sistem verisi düzenleme / pasifleştirme"
+    },
+    "report.read": {
+      "module": "report",
+      "action": "read",
+      "description": "Raporları görüntüleme"
+    },
+    "audit.read": {
+      "module": "audit",
+      "action": "read",
+      "description": "Denetim kayıtlarını görüntüleme"
+    }
+  },
+  "roles": {
+    "admin": {
+      "name": "Admin",
+      "level": 100,
+      "description": "Sistemi yönetir: kullanıcılar, roller, sistem verileri ve denetim kayıtları.",
+      "permissionIds": [
+        "cv.read",
+        "company.read",
+        "company.update",
+        "company.approve",
+        "posting.read",
+        "application.read",
+        "interview.read",
+        "notification.read",
+        "notification.update",
+        "notification.delete",
+        "user.read",
+        "user.update",
+        "role.read",
+        "role.update",
+        "lookup.create",
+        "lookup.read",
+        "lookup.update",
+        "report.read",
+        "audit.read"
+      ],
+      "isSystem": true
+    },
+    "career_center": {
+      "name": "Kariyer Merkezi",
+      "level": 50,
+      "description": "Şirketleri onaylar, ilanları denetler ve raporları izler.",
+      "permissionIds": [
+        "cv.read",
+        "company.read",
+        "company.approve",
+        "posting.read",
+        "posting.update",
+        "application.read",
+        "interview.read",
+        "notification.read",
+        "notification.update",
+        "notification.delete",
+        "user.read",
+        "role.read",
+        "lookup.read",
+        "report.read"
+      ],
+      "isSystem": true
+    },
+    "company": {
+      "name": "Şirket Yetkilisi",
+      "level": 20,
+      "description": "Şirket profilini yönetir, staj ilanı açar, başvuruları değerlendirir.",
+      "permissionIds": [
+        "cv.read",
+        "company.create",
+        "company.read",
+        "company.update",
+        "posting.create",
+        "posting.read",
+        "posting.update",
+        "posting.delete",
+        "application.read",
+        "application.update",
+        "interview.create",
+        "interview.read",
+        "interview.update",
+        "notification.read",
+        "notification.update",
+        "notification.delete",
+        "role.read",
+        "lookup.read",
+        "report.read"
+      ],
+      "isSystem": true
+    },
+    "student": {
+      "name": "Öğrenci",
+      "level": 10,
+      "description": "Özgeçmişini hazırlar, staj ilanlarına başvurur.",
+      "permissionIds": [
+        "cv.create",
+        "cv.read",
+        "cv.update",
+        "cv.delete",
+        "company.read",
+        "posting.read",
+        "application.create",
+        "application.read",
+        "application.update",
+        "interview.read",
+        "saved.create",
+        "saved.read",
+        "saved.delete",
+        "notification.read",
+        "notification.update",
+        "notification.delete",
+        "role.read",
+        "lookup.read",
+        "report.read"
+      ],
+      "isSystem": true
+    }
+  },
+  "cities": {
+    "01": {
+      "name": "Adana",
+      "plateCode": 1
+    },
+    "02": {
+      "name": "Adıyaman",
+      "plateCode": 2
+    },
+    "03": {
+      "name": "Afyonkarahisar",
+      "plateCode": 3
+    },
+    "04": {
+      "name": "Ağrı",
+      "plateCode": 4
+    },
+    "05": {
+      "name": "Amasya",
+      "plateCode": 5
+    },
+    "06": {
+      "name": "Ankara",
+      "plateCode": 6
+    },
+    "07": {
+      "name": "Antalya",
+      "plateCode": 7
+    },
+    "08": {
+      "name": "Artvin",
+      "plateCode": 8
+    },
+    "09": {
+      "name": "Aydın",
+      "plateCode": 9
+    },
+    "10": {
+      "name": "Balıkesir",
+      "plateCode": 10
+    },
+    "11": {
+      "name": "Bilecik",
+      "plateCode": 11
+    },
+    "12": {
+      "name": "Bingöl",
+      "plateCode": 12
+    },
+    "13": {
+      "name": "Bitlis",
+      "plateCode": 13
+    },
+    "14": {
+      "name": "Bolu",
+      "plateCode": 14
+    },
+    "15": {
+      "name": "Burdur",
+      "plateCode": 15
+    },
+    "16": {
+      "name": "Bursa",
+      "plateCode": 16
+    },
+    "17": {
+      "name": "Çanakkale",
+      "plateCode": 17
+    },
+    "18": {
+      "name": "Çankırı",
+      "plateCode": 18
+    },
+    "19": {
+      "name": "Çorum",
+      "plateCode": 19
+    },
+    "20": {
+      "name": "Denizli",
+      "plateCode": 20
+    },
+    "21": {
+      "name": "Diyarbakır",
+      "plateCode": 21
+    },
+    "22": {
+      "name": "Edirne",
+      "plateCode": 22
+    },
+    "23": {
+      "name": "Elazığ",
+      "plateCode": 23
+    },
+    "24": {
+      "name": "Erzincan",
+      "plateCode": 24
+    },
+    "25": {
+      "name": "Erzurum",
+      "plateCode": 25
+    },
+    "26": {
+      "name": "Eskişehir",
+      "plateCode": 26
+    },
+    "27": {
+      "name": "Gaziantep",
+      "plateCode": 27
+    },
+    "28": {
+      "name": "Giresun",
+      "plateCode": 28
+    },
+    "29": {
+      "name": "Gümüşhane",
+      "plateCode": 29
+    },
+    "30": {
+      "name": "Hakkari",
+      "plateCode": 30
+    },
+    "31": {
+      "name": "Hatay",
+      "plateCode": 31
+    },
+    "32": {
+      "name": "Isparta",
+      "plateCode": 32
+    },
+    "33": {
+      "name": "Mersin",
+      "plateCode": 33
+    },
+    "34": {
+      "name": "İstanbul",
+      "plateCode": 34
+    },
+    "35": {
+      "name": "İzmir",
+      "plateCode": 35
+    },
+    "36": {
+      "name": "Kars",
+      "plateCode": 36
+    },
+    "37": {
+      "name": "Kastamonu",
+      "plateCode": 37
+    },
+    "38": {
+      "name": "Kayseri",
+      "plateCode": 38
+    },
+    "39": {
+      "name": "Kırklareli",
+      "plateCode": 39
+    },
+    "40": {
+      "name": "Kırşehir",
+      "plateCode": 40
+    },
+    "41": {
+      "name": "Kocaeli",
+      "plateCode": 41
+    },
+    "42": {
+      "name": "Konya",
+      "plateCode": 42
+    },
+    "43": {
+      "name": "Kütahya",
+      "plateCode": 43
+    },
+    "44": {
+      "name": "Malatya",
+      "plateCode": 44
+    },
+    "45": {
+      "name": "Manisa",
+      "plateCode": 45
+    },
+    "46": {
+      "name": "Kahramanmaraş",
+      "plateCode": 46
+    },
+    "47": {
+      "name": "Mardin",
+      "plateCode": 47
+    },
+    "48": {
+      "name": "Muğla",
+      "plateCode": 48
+    },
+    "49": {
+      "name": "Muş",
+      "plateCode": 49
+    },
+    "50": {
+      "name": "Nevşehir",
+      "plateCode": 50
+    },
+    "51": {
+      "name": "Niğde",
+      "plateCode": 51
+    },
+    "52": {
+      "name": "Ordu",
+      "plateCode": 52
+    },
+    "53": {
+      "name": "Rize",
+      "plateCode": 53
+    },
+    "54": {
+      "name": "Sakarya",
+      "plateCode": 54
+    },
+    "55": {
+      "name": "Samsun",
+      "plateCode": 55
+    },
+    "56": {
+      "name": "Siirt",
+      "plateCode": 56
+    },
+    "57": {
+      "name": "Sinop",
+      "plateCode": 57
+    },
+    "58": {
+      "name": "Sivas",
+      "plateCode": 58
+    },
+    "59": {
+      "name": "Tekirdağ",
+      "plateCode": 59
+    },
+    "60": {
+      "name": "Tokat",
+      "plateCode": 60
+    },
+    "61": {
+      "name": "Trabzon",
+      "plateCode": 61
+    },
+    "62": {
+      "name": "Tunceli",
+      "plateCode": 62
+    },
+    "63": {
+      "name": "Şanlıurfa",
+      "plateCode": 63
+    },
+    "64": {
+      "name": "Uşak",
+      "plateCode": 64
+    },
+    "65": {
+      "name": "Van",
+      "plateCode": 65
+    },
+    "66": {
+      "name": "Yozgat",
+      "plateCode": 66
+    },
+    "67": {
+      "name": "Zonguldak",
+      "plateCode": 67
+    },
+    "68": {
+      "name": "Aksaray",
+      "plateCode": 68
+    },
+    "69": {
+      "name": "Bayburt",
+      "plateCode": 69
+    },
+    "70": {
+      "name": "Karaman",
+      "plateCode": 70
+    },
+    "71": {
+      "name": "Kırıkkale",
+      "plateCode": 71
+    },
+    "72": {
+      "name": "Batman",
+      "plateCode": 72
+    },
+    "73": {
+      "name": "Şırnak",
+      "plateCode": 73
+    },
+    "74": {
+      "name": "Bartın",
+      "plateCode": 74
+    },
+    "75": {
+      "name": "Ardahan",
+      "plateCode": 75
+    },
+    "76": {
+      "name": "Iğdır",
+      "plateCode": 76
+    },
+    "77": {
+      "name": "Yalova",
+      "plateCode": 77
+    },
+    "78": {
+      "name": "Karabük",
+      "plateCode": 78
+    },
+    "79": {
+      "name": "Kilis",
+      "plateCode": 79
+    },
+    "80": {
+      "name": "Osmaniye",
+      "plateCode": 80
+    },
+    "81": {
+      "name": "Düzce",
+      "plateCode": 81
+    }
+  },
+  "sectors": {
+    "sec_software": {
+      "name": "Yazılım",
+      "isActive": true,
+      "order": 1
+    },
+    "sec_finance": {
+      "name": "Finans",
+      "isActive": true,
+      "order": 2
+    },
+    "sec_health": {
+      "name": "Sağlık",
+      "isActive": true,
+      "order": 3
+    },
+    "sec_manufacturing": {
+      "name": "Üretim",
+      "isActive": true,
+      "order": 4
+    },
+    "sec_education": {
+      "name": "Eğitim",
+      "isActive": true,
+      "order": 5
+    },
+    "sec_ecommerce": {
+      "name": "E-ticaret",
+      "isActive": true,
+      "order": 6
+    },
+    "sec_telecom": {
+      "name": "Telekomünikasyon",
+      "isActive": true,
+      "order": 7
+    },
+    "sec_energy": {
+      "name": "Enerji",
+      "isActive": true,
+      "order": 8
+    },
+    "sec_automotive": {
+      "name": "Otomotiv",
+      "isActive": true,
+      "order": 9
+    },
+    "sec_media": {
+      "name": "Medya",
+      "isActive": true,
+      "order": 10
+    },
+    "sec_consulting": {
+      "name": "Danışmanlık",
+      "isActive": true,
+      "order": 11
+    },
+    "sec_logistics": {
+      "name": "Lojistik",
+      "isActive": true,
+      "order": 12
+    },
+    "sec_tourism": {
+      "name": "Turizm",
+      "isActive": true,
+      "order": 13
+    },
+    "sec_construction": {
+      "name": "İnşaat",
+      "isActive": true,
+      "order": 14
+    },
+    "sec_public": {
+      "name": "Kamu",
+      "isActive": true,
+      "order": 15
+    }
+  },
+  "universities": {
+    "uni_odtu": {
+      "name": "Orta Doğu Teknik Üniversitesi",
+      "cityId": "06",
+      "isActive": true
+    },
+    "uni_hacettepe": {
+      "name": "Hacettepe Üniversitesi",
+      "cityId": "06",
+      "isActive": true
+    },
+    "uni_ankara": {
+      "name": "Ankara Üniversitesi",
+      "cityId": "06",
+      "isActive": true
+    },
+    "uni_gazi": {
+      "name": "Gazi Üniversitesi",
+      "cityId": "06",
+      "isActive": true
+    },
+    "uni_bilkent": {
+      "name": "İhsan Doğramacı Bilkent Üniversitesi",
+      "cityId": "06",
+      "isActive": true
+    },
+    "uni_tobb": {
+      "name": "TOBB Ekonomi ve Teknoloji Üniversitesi",
+      "cityId": "06",
+      "isActive": true
+    },
+    "uni_itu": {
+      "name": "İstanbul Teknik Üniversitesi",
+      "cityId": "34",
+      "isActive": true
+    },
+    "uni_bogazici": {
+      "name": "Boğaziçi Üniversitesi",
+      "cityId": "34",
+      "isActive": true
+    },
+    "uni_istanbul": {
+      "name": "İstanbul Üniversitesi",
+      "cityId": "34",
+      "isActive": true
+    },
+    "uni_ytu": {
+      "name": "Yıldız Teknik Üniversitesi",
+      "cityId": "34",
+      "isActive": true
+    },
+    "uni_marmara": {
+      "name": "Marmara Üniversitesi",
+      "cityId": "34",
+      "isActive": true
+    },
+    "uni_koc": {
+      "name": "Koç Üniversitesi",
+      "cityId": "34",
+      "isActive": true
+    },
+    "uni_sabanci": {
+      "name": "Sabancı Üniversitesi",
+      "cityId": "34",
+      "isActive": true
+    },
+    "uni_ege": {
+      "name": "Ege Üniversitesi",
+      "cityId": "35",
+      "isActive": true
+    },
+    "uni_deu": {
+      "name": "Dokuz Eylül Üniversitesi",
+      "cityId": "35",
+      "isActive": true
+    },
+    "uni_iyte": {
+      "name": "İzmir Yüksek Teknoloji Enstitüsü",
+      "cityId": "35",
+      "isActive": true
+    },
+    "uni_anadolu": {
+      "name": "Anadolu Üniversitesi",
+      "cityId": "26",
+      "isActive": true
+    },
+    "uni_ogu": {
+      "name": "Eskişehir Osmangazi Üniversitesi",
+      "cityId": "26",
+      "isActive": true
+    },
+    "uni_uludag": {
+      "name": "Bursa Uludağ Üniversitesi",
+      "cityId": "16",
+      "isActive": true
+    },
+    "uni_selcuk": {
+      "name": "Selçuk Üniversitesi",
+      "cityId": "42",
+      "isActive": true
+    },
+    "uni_erciyes": {
+      "name": "Erciyes Üniversitesi",
+      "cityId": "38",
+      "isActive": true
+    },
+    "uni_ktu": {
+      "name": "Karadeniz Teknik Üniversitesi",
+      "cityId": "61",
+      "isActive": true
+    },
+    "uni_ataturk": {
+      "name": "Atatürk Üniversitesi",
+      "cityId": "25",
+      "isActive": true
+    },
+    "uni_omu": {
+      "name": "Ondokuz Mayıs Üniversitesi",
+      "cityId": "55",
+      "isActive": true
+    },
+    "uni_sakarya": {
+      "name": "Sakarya Üniversitesi",
+      "cityId": "54",
+      "isActive": true
+    },
+    "uni_kocaeli": {
+      "name": "Kocaeli Üniversitesi",
+      "cityId": "41",
+      "isActive": true
+    },
+    "uni_akdeniz": {
+      "name": "Akdeniz Üniversitesi",
+      "cityId": "07",
+      "isActive": true
+    },
+    "uni_cukurova": {
+      "name": "Çukurova Üniversitesi",
+      "cityId": "01",
+      "isActive": true
+    },
+    "uni_gaziantep": {
+      "name": "Gaziantep Üniversitesi",
+      "cityId": "27",
+      "isActive": true
+    },
+    "uni_cumhuriyet": {
+      "name": "Sivas Cumhuriyet Üniversitesi",
+      "cityId": "58",
+      "isActive": true
+    },
+    "uni_pamukkale": {
+      "name": "Pamukkale Üniversitesi",
+      "cityId": "20",
+      "isActive": true
+    },
+    "uni_sdu": {
+      "name": "Süleyman Demirel Üniversitesi",
+      "cityId": "32",
+      "isActive": true
+    }
+  },
+  "skills": {
+    "skill_flutter": {
+      "name": "Flutter",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_dart": {
+      "name": "Dart",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_java": {
+      "name": "Java",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_kotlin": {
+      "name": "Kotlin",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_swift": {
+      "name": "Swift",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_python": {
+      "name": "Python",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_csharp": {
+      "name": "C#",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_cpp": {
+      "name": "C++",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_javascript": {
+      "name": "JavaScript",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_typescript": {
+      "name": "TypeScript",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_react": {
+      "name": "React",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_nodejs": {
+      "name": "Node.js",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_spring": {
+      "name": "Spring Boot",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_dotnet": {
+      "name": ".NET",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_sql": {
+      "name": "SQL",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_nosql": {
+      "name": "NoSQL",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_html_css": {
+      "name": "HTML / CSS",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_data_analysis": {
+      "name": "Veri Analizi",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_ml": {
+      "name": "Makine Öğrenmesi",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_security": {
+      "name": "Siber Güvenlik",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_rest_api": {
+      "name": "REST API",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_linux": {
+      "name": "Linux",
+      "category": "technical",
+      "isActive": true
+    },
+    "skill_git": {
+      "name": "Git",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_docker": {
+      "name": "Docker",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_firebase": {
+      "name": "Firebase",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_figma": {
+      "name": "Figma",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_jira": {
+      "name": "Jira",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_postman": {
+      "name": "Postman",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_excel": {
+      "name": "Excel",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_powerbi": {
+      "name": "Power BI",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_aws": {
+      "name": "AWS",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_android_studio": {
+      "name": "Android Studio",
+      "category": "tool",
+      "isActive": true
+    },
+    "skill_teamwork": {
+      "name": "Takım Çalışması",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_communication": {
+      "name": "İletişim",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_problem_solving": {
+      "name": "Problem Çözme",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_time_management": {
+      "name": "Zaman Yönetimi",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_analytical": {
+      "name": "Analitik Düşünme",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_leadership": {
+      "name": "Liderlik",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_presentation": {
+      "name": "Sunum Becerisi",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_adaptability": {
+      "name": "Uyum Sağlama",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_critical_thinking": {
+      "name": "Eleştirel Düşünme",
+      "category": "soft",
+      "isActive": true
+    },
+    "skill_english": {
+      "name": "İngilizce",
+      "category": "soft",
+      "isActive": true
+    }
+  }
+}
