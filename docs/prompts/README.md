@@ -41,7 +41,7 @@ Her seferinde şu kurallara uy:
 | 00 | [project-setup.md](00-project-setup.md) | – | ✅ Tamamlandı |
 | 01 | [pdd-documentation.md](01-pdd-documentation.md) | – | ✅ Tamamlandı |
 | 02 | [firebase-setup.md](02-firebase-setup.md) | – | ⏳ Bekliyor |
-| 03 | [core-infrastructure.md](03-core-infrastructure.md) | 03, 05 | ⏳ Bekliyor |
+| 03 | [core-infrastructure.md](03-core-infrastructure.md) | 03, 05 | ✅ Tamamlandı |
 | 04 | [database-implementation.md](04-database-implementation.md) | 04 | ⏳ Bekliyor |
 | 05 | [security-rules.md](05-security-rules.md) | 06 | ⏳ Bekliyor |
 | 06 | [authentication.md](06-authentication.md) | modules/authentication | ⏳ Bekliyor |
