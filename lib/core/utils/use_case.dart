@@ -1,6 +1,6 @@
 import 'result.dart';
 
-/// Single-responsibility contract: each use case does exactly one thing.
+/// Tek sorumluluk ilkesi: her use case yalnızca tek bir iş yapar.
 abstract interface class UseCase<T, Params> {
   Future<Result<T>> call(Params params);
 }

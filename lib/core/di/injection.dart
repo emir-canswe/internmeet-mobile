@@ -11,16 +11,16 @@ import '../../features/auth/domain/usecases/sign_out_use_case.dart';
 import '../../features/auth/domain/usecases/sign_up_use_case.dart';
 import '../../features/auth/domain/usecases/watch_current_user_use_case.dart';
 
-/// Service locator. Concrete implementations are registered here and
-/// consumers depend only on abstractions (Dependency Inversion).
+/// Uygulamadaki nesnelerin kayıt yeri. Gerçek sınıflar burada kaydedilir; onları kullanan kod yalnızca
+/// soyut sınıfı bilir (Dependency Inversion).
 final sl = GetIt.instance;
 
 Future<void> configureDependencies() async {
-  // External
+  // Dış servisler (Firebase)
   sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
 
-  // Features register their data sources, repositories and use cases below.
+  // Her modül kendi data source, repository ve use case'lerini aşağıda kaydeder.
   _registerAuth();
 }
 

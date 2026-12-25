@@ -117,6 +117,9 @@ Bu iki modülün yalnızca `domain` katmanı var; veritabanı kodu ve ekranları
 - Ayarlar ekranında şimdilik profil bilgisi ve çıkış var
 - Testler geçti, ama gerçek Firebase ile kayıt ve giriş **henüz denenmedi**
 
+**5. Koddaki açıklama satırlarını Türkçeye çevirdik.** Yalnızca açıklamalar değişti, kod aynı kaldı. Kural ortak
+prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
+
 **Gün sonu test durumu:** 92 Flutter testi ve 40 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---

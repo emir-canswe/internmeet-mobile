@@ -1,6 +1,6 @@
 import '../errors/failure.dart';
 
-/// Return type of every repository and use case: either a value or a [Failure].
+/// Repository ve use case'lerin dönüş tipi: ya sonuç ([Success]) ya da hata ([Error]).
 sealed class Result<T> {
   const Result();
 

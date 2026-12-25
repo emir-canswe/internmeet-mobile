@@ -3,7 +3,7 @@ plugins {
     // START: FlutterFire Configuration
     id("com.google.gms.google-services")
     // END: FlutterFire Configuration
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // Flutter eklentisi, Android ve Kotlin eklentilerinden sonra gelmelidir.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -18,24 +18,24 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // Uygulamanın benzersiz kimliği; Firebase'deki kayıtla aynı olmalı.
+        // https://developer.android.com/studio/build/application-id.html
         applicationId = "com.internmeet.internmeet_mobile"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        // Aşağıdaki değerler uygulamanın ihtiyacına göre değiştirilebilir.
+        // Ayrıntı: https://flutter.dev/to/review-gradle-config.
         minSdk = 24 // Android 7.0 (NFR-10)
         targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
+        // Sürüm kodu pubspec.yaml'dan gelir. APK işlemci türüne göre bölünürse Flutter buna kendiliğinden
+        // 1000 * ABI_VERSION ekler. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
+        // Eklenmesin istenirse derlerken `-P force-version-code-ignoring-abi=true` kullanılır.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // TODO: Yayın sürümü için kendi imza ayarımızı ekle.
+            // Şimdilik debug anahtarıyla imzalanıyor, böylece `flutter run --release` çalışıyor.
             signingConfig = signingConfigs.getByName("debug")
         }
     }

@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-/// Domain-level error. Data layer exceptions are mapped to a [Failure]
-/// so presentation never depends on Firebase-specific exception types.
+/// Uygulamanın kendi hata türü. Data katmanı Firebase hatalarını [Failure]'a çevirir;
+/// böylece ekranlar Firebase'in hata sınıflarını hiç bilmez.
 sealed class Failure extends Equatable {
   const Failure(this.message);
 

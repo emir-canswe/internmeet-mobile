@@ -1,38 +1,26 @@
 name: internmeet_mobile
 description: "InternMeet staj platformunun Flutter mobil uygulaması."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+# Paketin yanlışlıkla pub.dev'de yayınlanmasını engeller.
+publish_to: 'none' # pub.dev'de yayınlanacaksa bu satır silinir
 
-# The following defines the version and build number for your application.
-# A version number is three numbers separated by dots, like 1.2.43
-# followed by an optional build number separated by a +.
-# Both the version and the builder number may be overridden in flutter
-# build by specifying --build-name and --build-number, respectively.
-# In Android, build-name is used as versionName while build-number used as versionCode.
-# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
-# Read more about iOS versioning at
-# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-# In Windows, build-name is used as the major, minor, and patch parts
-# of the product and file versions while build-number is used as the build suffix.
+# Uygulamanın sürümü ve derleme numarası: üç sayılı sürüm (1.2.43), ardından + ile derleme numarası.
+# İkisi de derlerken --build-name ve --build-number ile değiştirilebilir.
+# Android'de sürüm versionName, derleme numarası versionCode olur:
+# https://developer.android.com/studio/publish/versioning
+# iOS'ta sürüm CFBundleShortVersionString, derleme numarası CFBundleVersion olur.
 version: 1.0.0+1
 
 environment:
   sdk: ^3.13.4
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
+# Uygulamanın kullandığı paketler.
+# Yeni sürümleri görmek için `flutter pub outdated`, hepsini yükseltmek için
+# `flutter pub upgrade --major-versions` kullanılır.
 dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
+  # iOS tarzı simgeler (CupertinoIcons sınıfı).
   cupertino_icons: ^1.0.8
   firebase_core: ^5.2.0
   firebase_auth: ^7.1.0
@@ -47,41 +35,29 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
+  # Önerilen kod kuralları; `analysis_options.yaml` dosyasında etkinleştirilir.
   flutter_lints: ^6.0.0
   mocktail: ^1.0.5
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
+# Bu dosyanın genel yapısı: https://dart.dev/tools/pub/pubspec
 
-# The following section is specific to Flutter packages.
+# Flutter'a özel ayarlar.
 flutter:
 
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
+  # Material simgeleri uygulamaya eklenir (Icons sınıfı).
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
+  # Resim gibi dosyalar eklemek için örnek:
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
+  # Farklı ekran çözünürlükleri için resim ekleme: https://flutter.dev/to/resolution-aware-images
 
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/to/asset-from-package
+  # Bir paketin içindeki dosyaları kullanma: https://flutter.dev/to/asset-from-package
 
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
+  # Özel yazı tipi eklemek için bu bölüme "fonts" eklenir. Her kayıtta yazı tipinin adı ("family")
+  # ve dosyaları ("fonts") bulunur. Örnek:
   # fonts:
   #   - family: Schyler
   #     fonts:
@@ -94,5 +70,4 @@ flutter:
   #       - asset: fonts/TrajanPro_Bold.ttf
   #         weight: 700
   #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package
+  # Bir paketin içindeki yazı tipini kullanma: https://flutter.dev/to/font-from-package

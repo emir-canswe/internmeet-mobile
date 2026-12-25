@@ -27,7 +27,7 @@ Her seferinde şu kurallara uy:
    loading / error / empty durumlarını unutma, renkleri temadan al.
 6. State için riverpod, navigasyon için go_router, DI için get_it (core/di/injection.dart) kullanıyoruz.
 7. Kullanıcının gördüğü bütün yazılar Türkçe olsun.
-8. Kodda hangi gereksinimi yaptığını yorum olarak yaz (mesela // FR-APP-07).
+8. Kod içindeki açıklama satırlarını Türkçe yaz; hangi gereksinimi yaptığını da belirt (mesela // FR-APP-07).
 9. Dokümanda olmayan bir özellik, alan ya da paket ekleme. Emin olmadığın bir şey olursa kafana göre
    yapma, en sonda "Açık Sorular" diye yaz, bana soralım.
 10. En sonda oluşturduğun ya da değiştirdiğin her dosyayı tam yolu ve tam içeriğiyle ver,
