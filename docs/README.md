@@ -127,6 +127,9 @@ prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
 - Uygulama sürümü ekranın altında
 - `firestore.rules`: hesap silmek için dar bir izin ekledik. Gerçek projeye **henüz yüklenmedi**
 
+**7. Son sürümü telefona (Samsung A24) kurduk.** Uygulama açıldı, giriş ekranı düzgün göründü. Kayıt ve giriş
+**henüz denenmedi**.
+
 **Gün sonu test durumu:** 104 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
