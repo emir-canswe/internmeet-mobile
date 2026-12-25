@@ -43,7 +43,7 @@ Her seferinde şu kurallara uy:
 | 02 | [firebase-setup.md](02-firebase-setup.md) | – | ⏳ Bekliyor |
 | 03 | [core-infrastructure.md](03-core-infrastructure.md) | 03, 05 | ✅ Tamamlandı |
 | 04 | [database-implementation.md](04-database-implementation.md) | 04 | ⏳ Bekliyor |
-| 05 | [security-rules.md](05-security-rules.md) | 06 | ⏳ Bekliyor |
+| 05 | [security-rules.md](05-security-rules.md) | 06 | 🔶 Kurallar ve testler hazır, deploy 02'yi bekliyor |
 | 06 | [authentication.md](06-authentication.md) | modules/authentication | ⏳ Bekliyor |
 | 07 | [system-data.md](07-system-data.md) | modules/system-data | ⏳ Bekliyor |
 | 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | ⏳ Bekliyor |

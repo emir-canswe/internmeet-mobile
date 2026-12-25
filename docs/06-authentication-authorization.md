@@ -98,7 +98,7 @@ E-posta + şifre → signInWithEmailAndPassword
 | internship_postings | R | R U (yalnızca kaldırma) | C R U D (kendi şirketi) | R (yayında) | R (yayında) |
 | applications | R | R | R U (kendi ilanları, durum) | C R U (kendi, yalnızca geri çekme) | – |
 | status_history | R | R | C R (kendi ilanları) | C R (kendi) | – |
-| interviews | R | R | C R U (kendi şirketi) | R (kendi) | – |
+| interviews | R | R | C R U (kendi şirketi) | R U (kendi, yalnızca iptal) | – |
 | saved_postings | – | – | – | C R D (kendi) | – |
 | notifications | C R U D (kendi) | C R U D (kendi) | C R U D (kendi) | C R U D (kendi) | – |
 | sectors / cities / universities / skills | C R U D | R | R | R | R |
@@ -162,99 +162,208 @@ RoleGate(
 
 ---
 
-## 6. Backend Tarafı Uygulama – Firestore Security Rules (Taslak)
+## 6. Backend Tarafı Uygulama – Firestore Security Rules
 
-> Bu taslak `firestore.rules` dosyasının temelidir. Kurallar Firebase Emulator ile test edildikten
-> sonra `firebase deploy --only firestore:rules` ile yüklenir.
+> Aşağıdaki kod, proje kökündeki `firestore.rules` dosyasının aynısıdır. Kurallar Firebase Emulator ile
+> test edilir (`test/rules/`), sonra `firebase deploy --only firestore:rules` ile yüklenir.
+> İlk taslaktan farklar §6.2'dedir.
 
 ```javascript
 rules_version = '2';
+
+// InternMeet – Firestore güvenlik kuralları (docs/06-authentication-authorization.md §6).
+// Uygulamadaki yetki kontrolleri yalnızca arayüz içindir; asıl denetim burada, sunucuda yapılır.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ---------- Yardımcı fonksiyonlar ----------
-    function signedIn()      { return request.auth != null; }
-    function uid()           { return request.auth.uid; }
-    function me()            { return get(/databases/$(database)/documents/users/$(uid())).data; }
-    function active()        { return signedIn() && me().isActive == true; }
-    function hasRole(r)      { return active() && me().role == r; }
-    function isAdmin()       { return hasRole('admin'); }
-    function isCareer()      { return hasRole('career_center'); }
-    function isStaff()       { return isAdmin() || isCareer(); }
-    function isMember(cid)   { return hasRole('company') && me().companyId == cid; }
+    // ========== 1. Kimlik ve rol ==========
+    function signedIn()    { return request.auth != null; }
+    function uid()         { return request.auth.uid; }
+    function isSelf(id)    { return signedIn() && uid() == id; }
+    function me()          { return get(/databases/$(database)/documents/users/$(uid())).data; }
+    function active()      { return signedIn() && me().isActive == true; }          // FR-AUTH-08
+    function hasRole(r)    { return active() && me().role == r; }
+    function isAdmin()     { return hasRole('admin'); }
+    function isStaff()     { return active() && me().role in ['admin', 'career_center']; }
+    function isMember(cid) { return hasRole('company') && me().companyId == cid; }
+
+    // ========== 2. Değişiklik ve zaman ==========
     function changedKeys()   { return request.resource.data.diff(resource.data).affectedKeys(); }
     function onlyChanges(ks) { return changedKeys().hasOnly(ks); }
-    function companyApproved(cid) {
-      return get(/databases/$(database)/documents/companies/$(cid)).data.status == 'approved';
+    function keeps(ks)       { return !changedKeys().hasAny(ks); }
+    // DB-12: zamanı istemci değil sunucu belirler (FieldValue.serverTimestamp()).
+    function createdNow() {
+      return request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+    }
+    function updatedNow()    { return request.resource.data.updatedAt == request.time; }
+
+    // ========== 3. Başka dokümanlara bakış ==========
+    // get(): yazmadan önceki hali, getAfter(): aynı batch tamamlandıktan sonraki hali.
+    function company(id)          { return get(/databases/$(database)/documents/companies/$(id)).data; }
+    function companyAfter(id)     { return getAfter(/databases/$(database)/documents/companies/$(id)).data; }
+    function posting(id)          { return get(/databases/$(database)/documents/internship_postings/$(id)).data; }
+    function postingAfter(id)     { return getAfter(/databases/$(database)/documents/internship_postings/$(id)).data; }
+    function application(id)      { return get(/databases/$(database)/documents/applications/$(id)).data; }
+    function applicationAfter(id) { return getAfter(/databases/$(database)/documents/applications/$(id)).data; }
+    function profile(id)          { return get(/databases/$(database)/documents/student_profiles/$(id)).data; }
+
+    // ========== 4. Alan doğrulama (04 §3) ==========
+    function textBetween(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    function validUser(d) {
+      return d.keys().hasAll(['uid', 'email', 'fullName', 'role', 'isActive', 'createdAt', 'updatedAt'])
+          && d.email is string
+          && textBetween(d.fullName, 2, 60)
+          && d.role in ['admin', 'career_center', 'company', 'student']
+          && d.isActive is bool;
+    }
+    function validCompany(d) {
+      return d.keys().hasAll(['name', 'taxNumber', 'sectorId', 'sectorName', 'cityId', 'cityName', 'address',
+                              'employeeCount', 'description', 'status', 'ownerId', 'activePostingCount',
+                              'createdAt', 'updatedAt'])
+          && textBetween(d.name, 1, 200)
+          && d.taxNumber is string && d.taxNumber.matches('[0-9]{10}')
+          && d.sectorId is string && d.cityId is string
+          && d.address is string && d.description is string
+          && d.employeeCount in ['1-10', '11-50', '51-200', '201-500', '500+']
+          && d.status in ['pending', 'approved', 'rejected']
+          && d.activePostingCount is int && d.activePostingCount >= 0;
+    }
+    function validPosting(d) {
+      return d.keys().hasAll(['companyId', 'companyName', 'title', 'description', 'sectorId', 'sectorName',
+                              'cityId', 'cityName', 'workMode', 'internshipType', 'durationWeeks', 'quota',
+                              'acceptedCount', 'applicationCount', 'deadline', 'searchKeywords', 'status',
+                              'createdBy', 'createdAt', 'updatedAt'])
+          && textBetween(d.title, 5, 100)
+          && textBetween(d.description, 50, 3000)
+          && d.workMode in ['onsite', 'remote', 'hybrid']
+          && d.internshipType in ['mandatory', 'voluntary']
+          && d.durationWeeks is int && d.durationWeeks >= 2 && d.durationWeeks <= 52
+          && d.quota is int && d.quota >= 1
+          && d.deadline is timestamp
+          && d.searchKeywords is list
+          && d.status in ['draft', 'published', 'closed'];
+    }
+    function validApplication(d) {
+      return d.keys().hasAll(['postingId', 'postingTitle', 'companyId', 'companyName', 'studentId',
+                              'studentName', 'studentUniversity', 'status', 'createdAt', 'updatedAt'])
+          && d.postingTitle is string && d.companyName is string
+          && d.studentName is string && d.studentUniversity is string
+          && (d.get('coverLetter', null) == null || textBetween(d.coverLetter, 0, 1000));
     }
 
-    // ---------- users ----------
+    // ========== users ==========
     match /users/{userId} {
-      allow read:   if (signedIn() && uid() == userId) || isStaff();
-      allow create: if signedIn() && uid() == userId
-                    && request.resource.data.role in ['student', 'company']      // DB-07
+      allow read:   if isSelf(userId) || isStaff();
+      allow create: if isSelf(userId)
+                    && validUser(request.resource.data)
+                    && request.resource.data.uid == uid()
+                    && request.resource.data.email == request.auth.token.email.lower()
+                    && request.resource.data.role in ['student', 'company']           // DB-07
                     && request.resource.data.isActive == true
-                    && !('companyId' in request.resource.data);
-      allow update: if isAdmin()
-                    || (uid() == userId && active()
-                        && !changedKeys().hasAny(['role', 'isActive', 'companyId', 'email', 'createdAt']))   // DB-06
-                    || (uid() == userId && hasRole('company')                    // şirket kaydında bir kez
-                        && onlyChanges(['companyId', 'updatedAt'])
-                        && resource.data.get('companyId', null) == null
-                        && getAfter(/databases/$(database)/documents/companies/$(request.resource.data.companyId)).data.ownerId == uid());
+                    && !('companyId' in request.resource.data)
+                    && createdNow();
+      allow update: if validUser(request.resource.data)
+                    && keeps(['uid', 'email', 'createdAt'])
+                    && (updatedNow() || onlyChanges(['lastLoginAt']))                 // AUTH-R4
+                    && (isAdmin()
+                        || (isSelf(userId) && active()
+                            && keeps(['role', 'isActive', 'companyId']))              // DB-06
+                        || (isSelf(userId) && hasRole('company')                      // şirket kaydında bir kez
+                            && onlyChanges(['companyId', 'updatedAt'])
+                            && resource.data.get('companyId', null) == null
+                            && companyAfter(request.resource.data.companyId).ownerId == uid()));
       allow delete: if false;
 
       match /saved_postings/{postingId} {
-        allow read, create, delete: if uid() == userId && hasRole('student');
+        allow read, create, delete: if isSelf(userId) && hasRole('student');
         allow update: if false;
       }
     }
 
-    // ---------- roles / permissions / app_settings ----------
-    match /roles/{id}        { allow read: if signedIn(); allow write: if isAdmin(); }
-    match /permissions/{id}  { allow read: if signedIn(); allow write: if isAdmin(); }
-    match /app_settings/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    // ========== roles / permissions / app_settings (silinemez) ==========
+    match /roles/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && updatedNow();
+    }
+    match /permissions/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin();
+    }
+    match /app_settings/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && updatedNow() && request.resource.data.updatedBy == uid();
+    }
 
-    // ---------- sabit veriler (misafir filtrelerde kullanır) ----------
+    // ========== Sabit veriler (misafir de filtrelerde kullanır) ==========
     match /sectors/{id}      { allow read: if true; allow write: if isAdmin(); }
     match /cities/{id}       { allow read: if true; allow write: if isAdmin(); }
     match /universities/{id} { allow read: if true; allow write: if isAdmin(); }
     match /skills/{id}       { allow read: if true; allow write: if isAdmin(); }
 
-    // ---------- student_profiles + CV ----------
+    // ========== student_profiles + CV ==========
     function canReadCv(studentId) {
-      let p = get(/databases/$(database)/documents/student_profiles/$(studentId)).data;
-      return uid() == studentId || isStaff()
-          || (hasRole('company') && me().companyId in p.visibleToCompanyIds);     // FR-CV-09
+      return isSelf(studentId) || isStaff()
+          || (hasRole('company') && me().companyId in profile(studentId).visibleToCompanyIds);   // FR-CV-09
     }
     match /student_profiles/{studentId} {
-      allow read:           if signedIn() && canReadCv(studentId);
-      allow create, update: if uid() == studentId && hasRole('student');
+      allow read:           if canReadCv(studentId);
+      allow create, update: if isSelf(studentId) && hasRole('student')
+                            && request.resource.data.userId == uid()
+                            && updatedNow();
       allow delete:         if false;
 
-      match /{section}/{docId} {   // educations, experiences, student_skills, certificates, student_languages
-        allow read:  if signedIn() && canReadCv(studentId);
-        allow write: if uid() == studentId && hasRole('student');
+      match /{section}/{docId} {
+        function isCvSection() {
+          return section in ['educations', 'experiences', 'student_skills', 'certificates', 'student_languages'];
+        }
+        allow read:  if isCvSection() && canReadCv(studentId);
+        allow write: if isCvSection() && isSelf(studentId) && hasRole('student');
       }
     }
 
-    // ---------- companies ----------
+    // ========== companies ==========
     match /companies/{companyId} {
       allow read:   if resource.data.status == 'approved' || isMember(companyId) || isStaff()
-                    || (signedIn() && resource.data.ownerId == uid());
+                    || isSelf(resource.data.ownerId);
       allow create: if hasRole('company')
+                    && validCompany(request.resource.data)
                     && request.resource.data.ownerId == uid()
-                    && request.resource.data.status == 'pending'                  // FR-COMP-02
-                    && me().get('companyId', null) == null;
-      allow update: if (isMember(companyId)
-                        && !changedKeys().hasAny(['rejectionReason', 'reviewedBy', 'reviewedAt', 'ownerId'])
-                        && (!changedKeys().hasAny(['status'])                          // yalnızca rejected → pending (tekrar gönder)
-                            || (resource.data.status == 'rejected' && request.resource.data.status == 'pending')))
-                    || (isStaff()
-                        && onlyChanges(['status', 'rejectionReason', 'reviewedBy', 'reviewedAt', 'updatedAt'])
-                        && request.resource.data.status in ['approved', 'rejected']
-                        && request.resource.data.reviewedBy == uid());
+                    && request.resource.data.status == 'pending'                      // FR-COMP-02
+                    && request.resource.data.activePostingCount == 0
+                    && !request.resource.data.keys().hasAny(['reviewedBy', 'reviewedAt', 'rejectionReason'])
+                    && me().get('companyId', null) == null                            // COMP-R2
+                    && getAfter(/databases/$(database)/documents/users/$(uid())).data.companyId == companyId   // COMP-R1
+                    && createdNow();
+      allow update: if validCompany(request.resource.data)
+                    && keeps(['ownerId', 'createdAt'])
+                    && updatedNow()
+                    && (companyEditsItself(companyId) || staffReviews() || staffRemovedPosting());
       allow delete: if false;
+
+      // Şirket bilgilerini düzenler; durumu yalnızca rejected → pending yapabilir (COMP-R6).
+      function companyEditsItself(cid) {
+        return isMember(cid)
+            && keeps(['rejectionReason', 'reviewedBy', 'reviewedAt'])
+            && (keeps(['status'])
+                || (resource.data.status == 'rejected' && request.resource.data.status == 'pending'));
+      }
+      // Kariyer merkezi onaylar ya da gerekçeyle reddeder (COMP-R4, COMP-R5).
+      function staffReviews() {
+        return isStaff()
+            && onlyChanges(['status', 'rejectionReason', 'reviewedBy', 'reviewedAt', 'updatedAt'])
+            && request.resource.data.status in ['approved', 'rejected']
+            && request.resource.data.reviewedBy == uid()
+            && (request.resource.data.status == 'approved'
+                || textBetween(request.resource.data.rejectionReason, 10, 1000));
+      }
+      // Kariyer merkezi ilan kaldırınca yayındaki ilan sayısı 1 azalır (POST-R3, POST-R10).
+      function staffRemovedPosting() {
+        return isStaff()
+            && onlyChanges(['activePostingCount', 'updatedAt'])
+            && request.resource.data.activePostingCount == resource.data.activePostingCount - 1;
+      }
     }
 
     match /company_members/{memberId} {
@@ -262,104 +371,157 @@ service cloud.firestore {
       allow create: if hasRole('company')
                     && request.resource.data.userId == uid()
                     && memberId == request.resource.data.companyId + '_' + uid()
-                    && getAfter(/databases/$(database)/documents/companies/$(request.resource.data.companyId)).data.ownerId == uid();
+                    && companyAfter(request.resource.data.companyId).ownerId == uid();
       allow update: if false;
       allow delete: if isAdmin();
     }
 
-    // ---------- internship_postings ----------
+    // ========== internship_postings ==========
     match /internship_postings/{postingId} {
       allow read:   if resource.data.status == 'published'
                     || isMember(resource.data.companyId) || isStaff();
       allow create: if isMember(request.resource.data.companyId)
+                    && validPosting(request.resource.data)
+                    && request.resource.data.createdBy == uid()
                     && request.resource.data.acceptedCount == 0
                     && request.resource.data.applicationCount == 0
-                    && request.resource.data.quota >= 1
+                    && createdNow()
                     && (request.resource.data.status == 'draft'
-                        || companyApproved(request.resource.data.companyId));          // DB-08
-      allow update: if (isMember(resource.data.companyId)
-                        && !changedKeys().hasAny(['companyId', 'createdBy', 'createdAt'])
-                        && request.resource.data.acceptedCount <= request.resource.data.quota   // DB-02
-                        && (request.resource.data.status != 'published' || companyApproved(resource.data.companyId)))
-                    || (hasRole('student')                                             // başvuruda sayaç +1
-                        && onlyChanges(['applicationCount'])
-                        && request.resource.data.applicationCount == resource.data.applicationCount + 1)
-                    || (isStaff()                                                      // FR-POST-07
-                        && onlyChanges(['status', 'closedReason', 'updatedAt'])
-                        && request.resource.data.status == 'closed'
-                        && request.resource.data.closedReason == 'by_career_center');
+                        || company(request.resource.data.companyId).status == 'approved');   // DB-08
+      allow update: if companyEditsPosting() || studentApplies(postingId) || staffCloses();
       allow delete: if isMember(resource.data.companyId) && resource.data.applicationCount == 0;   // FR-POST-03
+
+      function companyEditsPosting() {
+        return isMember(resource.data.companyId)
+            && validPosting(request.resource.data)
+            && keeps(['companyId', 'createdBy', 'createdAt', 'applicationCount'])
+            && request.resource.data.acceptedCount
+               in [resource.data.acceptedCount, resource.data.acceptedCount + 1]
+            && request.resource.data.acceptedCount <= request.resource.data.quota     // DB-02
+            && updatedNow()
+            && (request.resource.data.status != 'published'
+                || company(resource.data.companyId).status == 'approved');            // DB-08
+      }
+      // Sayaç yalnızca aynı batch'te gerçekten yeni bir başvuru oluşuyorsa 1 artar (DB-03).
+      function studentApplies(pid) {
+        return hasRole('student')
+            && onlyChanges(['applicationCount'])
+            && request.resource.data.applicationCount == resource.data.applicationCount + 1
+            && !exists(/databases/$(database)/documents/applications/$(pid + '_' + uid()))
+            && existsAfter(/databases/$(database)/documents/applications/$(pid + '_' + uid()));
+      }
+      function staffCloses() {                                                        // FR-POST-07
+        return isStaff()
+            && onlyChanges(['status', 'closedReason', 'updatedAt'])
+            && request.resource.data.status == 'closed'
+            && request.resource.data.closedReason == 'by_career_center'
+            && updatedNow();
+      }
     }
 
-    // ---------- applications ----------
-    function validCompanyTransition(from, to) {
-      return (from == 'pending'   && to in ['reviewing', 'rejected'])
-          || (from == 'reviewing' && to in ['interview', 'accepted', 'rejected'])
-          || (from == 'interview' && to in ['accepted', 'rejected']);
-    }
-    function postingOpenFor(postingId, companyId) {
-      let post = get(/databases/$(database)/documents/internship_postings/$(postingId)).data;
-      return post.status == 'published'
-          && request.time < post.deadline                                              // DB-09
-          && post.companyId == companyId;
-    }
+    // ========== applications ==========
     match /applications/{appId} {
-      allow read:   if (signedIn() && resource.data.studentId == uid())
-                    || isMember(resource.data.companyId) || isStaff();
+      allow read:   if isSelf(resource.data.studentId) || isMember(resource.data.companyId) || isStaff();
       allow create: if hasRole('student')
+                    && validApplication(request.resource.data)
                     && appId == request.resource.data.postingId + '_' + uid()          // DB-01
                     && request.resource.data.studentId == uid()
                     && request.resource.data.status == 'pending'
-                    && get(/databases/$(database)/documents/student_profiles/$(uid())).data.isCvComplete == true   // FR-CV-08
-                    && postingOpenFor(request.resource.data.postingId, request.resource.data.companyId);
-      allow update: if (resource.data.studentId == uid() && hasRole('student')        // geri çekme
-                        && onlyChanges(['status', 'updatedAt'])
-                        && request.resource.data.status == 'withdrawn'
-                        && resource.data.status in ['pending', 'reviewing', 'interview'])
-                    || (isMember(resource.data.companyId)                              // DB-05
-                        && onlyChanges(['status', 'updatedAt'])
-                        && validCompanyTransition(resource.data.status, request.resource.data.status)
-                        && (request.resource.data.status != 'accepted'                 // DB-02: kabul = sayaç +1
-                            || getAfter(/databases/$(database)/documents/internship_postings/$(resource.data.postingId)).data.acceptedCount
-                               == get(/databases/$(database)/documents/internship_postings/$(resource.data.postingId)).data.acceptedCount + 1));
+                    && createdNow()
+                    && profile(uid()).isCvComplete == true                             // FR-CV-08
+                    && postingOpenFor(request.resource.data.postingId, request.resource.data.companyId)
+                    && postingAfter(request.resource.data.postingId).applicationCount
+                       == posting(request.resource.data.postingId).applicationCount + 1;   // DB-03
+      allow update: if onlyChanges(['status', 'updatedAt'])
+                    && updatedNow()
+                    && (studentWithdraws() || companyDecides());
       allow delete: if false;
 
+      function postingOpenFor(pid, cid) {
+        let post = posting(pid);
+        return post.status == 'published'
+            && request.time < post.deadline                                            // DB-09
+            && post.acceptedCount < post.quota                                         // POST-R5
+            && post.companyId == cid;
+      }
+      function studentWithdraws() {
+        return isSelf(resource.data.studentId) && hasRole('student')
+            && request.resource.data.status == 'withdrawn'
+            && resource.data.status in ['pending', 'reviewing', 'interview'];
+      }
+      function validCompanyTransition(from, to) {                                      // DB-05, 06 §3.1
+        return (from == 'pending'   && to in ['reviewing', 'rejected'])
+            || (from == 'reviewing' && to in ['interview', 'accepted', 'rejected'])
+            || (from == 'interview' && to in ['accepted', 'rejected']);
+      }
+      // Kabul edilirken ilanın acceptedCount'u aynı transaction'da 1 artmalı (DB-02).
+      function companyDecides() {
+        return isMember(resource.data.companyId)
+            && validCompanyTransition(resource.data.status, request.resource.data.status)
+            && (request.resource.data.status != 'accepted'
+                || postingAfter(resource.data.postingId).acceptedCount
+                   == posting(resource.data.postingId).acceptedCount + 1);
+      }
+
       match /status_history/{historyId} {
-        function app() { return get(/databases/$(database)/documents/applications/$(appId)).data; }
-        allow read:   if (signedIn() && app().studentId == uid()) || isMember(app().companyId) || isStaff();
-        allow create: if request.resource.data.changedBy == uid()
-                      && ((hasRole('student') && appId.matches('.*_' + uid()))
-                          || isMember(getAfter(/databases/$(database)/documents/applications/$(appId)).data.companyId));
+        allow read:   if isSelf(application(appId).studentId)
+                      || isMember(application(appId).companyId) || isStaff();
+        allow create: if (isSelf(applicationAfter(appId).studentId)
+                          || isMember(applicationAfter(appId).companyId))
+                      && request.resource.data.changedBy == uid()
+                      && request.resource.data.changedByRole == me().role
+                      && request.resource.data.toStatus == applicationAfter(appId).status
+                      && request.resource.data.changedAt == request.time;
         allow update, delete: if false;
       }
     }
 
-    // ---------- interviews ----------
+    // ========== interviews ==========
     match /interviews/{interviewId} {
-      allow read:   if (signedIn() && resource.data.studentId == uid())
-                    || isMember(resource.data.companyId) || isStaff();
+      allow read:   if isSelf(resource.data.studentId) || isMember(resource.data.companyId) || isStaff();
       allow create: if isMember(request.resource.data.companyId)
-                    && get(/databases/$(database)/documents/applications/$(request.resource.data.applicationId)).data.status == 'interview'
-                    && request.resource.data.scheduledAt > request.time;               // FR-INT-01
-      allow update: if isMember(resource.data.companyId)
-                    && !changedKeys().hasAny(['companyId', 'studentId', 'applicationId']);
+                    && matchesApplication(request.resource.data)
+                    && request.resource.data.scheduledAt > request.time                // FR-INT-01
+                    && request.resource.data.status == 'scheduled'
+                    && request.resource.data.createdBy == uid()
+                    && createdNow();
+      allow update: if updatedNow()
+                    && ((isMember(resource.data.companyId)
+                         && keeps(['companyId', 'studentId', 'applicationId', 'postingId', 'createdBy', 'createdAt']))
+                        || (isSelf(resource.data.studentId) && hasRole('student')      // başvuru geri çekilince iptal
+                            && onlyChanges(['status', 'updatedAt'])
+                            && resource.data.status == 'scheduled'
+                            && request.resource.data.status == 'cancelled'
+                            && applicationAfter(resource.data.applicationId).status == 'withdrawn'));
       allow delete: if false;   // iptal = status: cancelled
+
+      function matchesApplication(d) {
+        let app = application(d.applicationId);
+        return app.status == 'interview'                                               // INT-R1
+            && app.companyId == d.companyId
+            && app.studentId == d.studentId
+            && app.postingId == d.postingId;
+      }
     }
 
-    // ---------- notifications ----------
+    // ========== notifications ==========
     match /notifications/{notificationId} {
-      allow read:   if signedIn() && resource.data.userId == uid();
+      allow read:   if isSelf(resource.data.userId);
       allow create: if active()
                     && request.resource.data.createdBy == uid()
-                    && request.resource.data.isRead == false;
-      allow update: if signedIn() && resource.data.userId == uid() && onlyChanges(['isRead']);
-      allow delete: if signedIn() && resource.data.userId == uid();
+                    && request.resource.data.isRead == false
+                    && request.resource.data.createdAt == request.time;
+      allow update: if isSelf(resource.data.userId) && onlyChanges(['isRead']);
+      allow delete: if isSelf(resource.data.userId);
     }
 
-    // ---------- audit_logs ----------
+    // ========== audit_logs ==========
     match /audit_logs/{logId} {
       allow read:   if isAdmin();
-      allow create: if isStaff() && request.resource.data.actorId == uid();
+      allow create: if isStaff()
+                    && request.resource.data.actorId == uid()
+                    && request.resource.data.actorRole == me().role
+                    && request.resource.data.createdAt == request.time;
       allow update, delete: if false;                                                  // DB-11
     }
   }
@@ -369,10 +531,32 @@ service cloud.firestore {
 ### 6.1 Kurallarla İlgili Önemli Notlar
 - **Sorgular kurala uymalı:** Firestore kuralları filtre değildir. Misafirin ilan listesi sorgusu mutlaka
   `where('status', isEqualTo: 'published')` içermelidir; aksi halde sorgunun tamamı reddedilir.
+- **Şirketin başvuru sorgusu:** İlana gelen başvurular listelenirken `where('postingId', ...)` yanında mutlaka
+  `where('companyId', isEqualTo: kendi şirketi)` de bulunmalıdır; yoksa sorgu reddedilir.
+- **`updatedAt` zorunlu:** Güncellemelerde `updatedAt: FieldValue.serverTimestamp()` gönderilmelidir.
+  İstisnalar: `users.lastLoginAt`, öğrencinin `applicationCount` artışı, `notifications.isRead`.
 - **`get()` maliyeti:** Her `get()` bir okuma sayılır ve istek başına en fazla 10 `get()` yapılabilir.
   `me()` aynı istekte bir kez okunur (Firestore aynı dokümanı önbellekten verir).
 - **`getAfter()`:** Batch içindeki diğer yazmaların sonucunu görmek için kullanılır
   (ör. kabul sırasında ilanın `acceptedCount` değerinin gerçekten 1 arttığını doğrulamak).
+
+### 6.2 İlk Taslaktan Farklar
+| # | Fark | Neden |
+|---|---|---|
+| 1 | `createdAt` / `updatedAt` sunucu saatine eşit olmalı | DB-12 |
+| 2 | `validUser`, `validCompany`, `validPosting`, `validApplication` | Eksik ya da yanlış tipte veri yazılmasın |
+| 3 | Kayıtta `email`, giriş yapılan hesabın e-postasıyla aynı olmalı | Başkasının e-postasıyla profil açılmasın |
+| 4 | Şirket oluştururken `users.companyId` aynı batch'te yazılmalı | COMP-R1, COMP-R2 |
+| 5 | Şirket reddinde en az 10 karakter gerekçe zorunlu | COMP-R5 |
+| 6 | Kariyer merkezi `activePostingCount` değerini 1 azaltabilir | İlan kaldırma (POST-R3, POST-R10) taslakta engelleniyordu |
+| 7 | `applicationCount` yalnızca gerçek bir başvuruyla birlikte artar; şirket bu alanı değiştiremez | Sahte sayaç ve başvurulu ilanın silinmesi engellenir (DB-03, FR-POST-03) |
+| 8 | Şirket `acceptedCount` değerini düşüremez | Kontenjan kuralı (DB-02) aşılmasın |
+| 9 | Kontenjanı dolu ilana başvurulamaz | POST-R5 |
+| 10 | `status_history.toStatus`, başvurunun gerçek durumuyla aynı olmalı | Sahte geçmiş kaydı engellenir |
+| 11 | Mülakattaki şirket, öğrenci ve ilan, başvurudakiyle aynı olmalı | Başka şirketin başvurusuna mülakat açılmasın |
+| 12 | Öğrenci, başvurusunu geri çekerken kendi mülakatını iptal edebilir | `modules/application.md` §6.4 taslakta engelleniyordu |
+| 13 | `roles`, `permissions`, `app_settings` silinemez | §3 matrisi (C R U) |
+| 14 | CV alt koleksiyonları yalnızca tanımlı 5 isim olabilir | Tanımsız koleksiyona yazılmasın |
 
 ---
 

@@ -58,3 +58,6 @@ ui-debug.log
 *.pyc
 *.tmp
 *.zip
+
+# ===== Node (guvenlik kurali testleri) =====
+node_modules/

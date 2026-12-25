@@ -27,9 +27,16 @@ kontrol edilmesini istiyor, burası önemli.
 ```
 
 ## Kabul Kriterleri
-- [ ] `firebase emulators:exec --only firestore "npm test --prefix test/rules"` → 20/20 geçti
-- [ ] Kurallar 06 §6'dan saptıysa sapma `06` dokümanına işlendi
+- [x] `firebase emulators:exec --only firestore "npm test --prefix test/rules"` → 20/20 geçti
+- [x] Kurallar 06 §6'dan saptıysa sapma `06` dokümanına işlendi
 - [ ] `firebase deploy --only firestore:rules` hatasız
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-25
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. Kurallar yazıldı; AT-01..AT-20 ve 20 ek test geçti (40/40). Deploy, Firebase projesi
+  henüz açılmadığı için yapılmadı.
+- **Oluşan dosyalar:** `firestore.rules`, `test/rules/` (`package.json`, `package-lock.json`, `rules.test.js`, `README.md`)
+- **Dokümanda yapılan güncellemeler:** `06` §3 (interviews satırı), §6 (kural kodu), §6.1, §6.2 (Dokümandan Sapmalar)
+- **Notlar:** firebase-tools 16 Java 25 istediği için 15 kullanıldı.

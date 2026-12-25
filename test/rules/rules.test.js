@@ -1,0 +1,350 @@
+// Firestore güvenlik kuralı testleri – docs/06-authentication-authorization.md §7.
+// Çalıştırma: bkz. README.md
+//
+// Her testten önce veritabanı temizlenir ve aynı başlangıç verisi (seed) kurallar kapalıyken yazılır.
+// Sonra test, belirli bir kullanıcı gibi davranıp işlemin kabul / ret edildiğini kontrol eder.
+const fs = require('node:fs');
+const path = require('node:path');
+const {
+  initializeTestEnvironment, assertFails, assertSucceeds,
+} = require('@firebase/rules-unit-testing');
+const {
+  doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where,
+  writeBatch, serverTimestamp, increment, arrayUnion, Timestamp,
+} = require('firebase/firestore');
+
+const DAY = 24 * 60 * 60 * 1000;
+const fromNow = (days) => Timestamp.fromMillis(Date.now() + days * DAY);
+const past = fromNow(-30);
+
+let env;
+
+// ---------- Kullanıcılar ----------
+const as = (uid) => env.authenticatedContext(uid, { email: `${uid}@test.com` }).firestore();
+const guest = () => env.unauthenticatedContext().firestore();
+/** Kuralları devre dışı bırakarak hazırlık verisi yazar. */
+const admin = (fn) => env.withSecurityRulesDisabled((ctx) => fn(ctx.firestore()));
+const patch = (docPath, data) => admin((db) => updateDoc(doc(db, docPath), data));
+
+// ---------- Örnek veriler ----------
+const user = (uid, role, extra = {}) => ({
+  uid, email: `${uid}@test.com`, fullName: `Test ${uid}`, role, isActive: true,
+  createdAt: past, updatedAt: past, ...extra,
+});
+const company = (ownerId, status, extra = {}) => ({
+  name: 'Test A.Ş.', taxNumber: '1234567890', sectorId: 'sec_software', sectorName: 'Yazılım',
+  cityId: '06', cityName: 'Ankara', address: 'Çankaya', employeeCount: '11-50',
+  description: 'Test şirketi', status, ownerId, activePostingCount: 0,
+  createdAt: past, updatedAt: past, ...extra,
+});
+const posting = (companyId, status, extra = {}) => ({
+  companyId, companyName: 'Test A.Ş.', title: 'Mobil Stajyer', description: 'x'.repeat(60),
+  sectorId: 'sec_software', sectorName: 'Yazılım', cityId: '06', cityName: 'Ankara',
+  workMode: 'onsite', internshipType: 'mandatory', durationWeeks: 8, quota: 2,
+  acceptedCount: 0, applicationCount: 0, deadline: fromNow(10), searchKeywords: ['mobil'],
+  status, createdBy: 'ownerA', createdAt: past, updatedAt: past, ...extra,
+});
+const application = (postingId, companyId, studentId, status, extra = {}) => ({
+  postingId, postingTitle: 'Mobil Stajyer', companyId, companyName: 'Test A.Ş.',
+  studentId, studentName: 'Test Öğrenci', studentUniversity: 'Test Üniversitesi',
+  status, createdAt: past, updatedAt: past, ...extra,
+});
+const profile = (uid, extra = {}) => ({
+  userId: uid, fullName: `Test ${uid}`, phone: '5550000000', birthDate: past, cityId: '06',
+  universityId: 'uni_test', department: 'Bilgisayar Mühendisliği', grade: 3,
+  completionRate: 80, isCvComplete: true, visibleToCompanyIds: [], updatedAt: past, ...extra,
+});
+const notification = (userId, createdBy, extra = {}) => ({
+  userId, type: 'system', title: 'Başlık', body: 'Metin', isRead: false,
+  createdBy, createdAt: past, ...extra,
+});
+const now = () => ({ createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+
+async function seed(db) {
+  const b = writeBatch(db);
+  const put = (p, d) => b.set(doc(db, p), d);
+  put('users/admin1', user('admin1', 'admin'));
+  put('users/career1', user('career1', 'career_center'));
+  put('users/ownerA', user('ownerA', 'company', { companyId: 'compA' }));
+  put('users/ownerB', user('ownerB', 'company', { companyId: 'compB' }));
+  put('users/ownerP', user('ownerP', 'company', { companyId: 'compP' }));
+  put('users/newOwner', user('newOwner', 'company'));
+  put('users/passive', user('passive', 'company', { companyId: 'compA', isActive: false }));
+  put('users/stu1', user('stu1', 'student'));
+  put('users/stu2', user('stu2', 'student'));
+
+  put('companies/compA', company('ownerA', 'approved', { activePostingCount: 1 }));
+  put('companies/compB', company('ownerB', 'approved'));
+  put('companies/compP', company('ownerP', 'pending'));
+
+  put('student_profiles/stu1', profile('stu1'));
+  put('student_profiles/stu2', profile('stu2', { visibleToCompanyIds: ['compB'] }));
+  put('student_profiles/stu2/educations/e1', { schoolName: 'Lise' });
+
+  put('internship_postings/postA', posting('compA', 'published'));
+  put('internship_postings/draftA', posting('compA', 'draft'));
+  put('internship_postings/postB', posting('compB', 'published', { applicationCount: 1, createdBy: 'ownerB' }));
+
+  put('applications/postB_stu2', application('postB', 'compB', 'stu2', 'pending'));
+  put('notifications/n1', notification('stu1', 'ownerA'));
+  put('audit_logs/log1', { actorId: 'admin1', actorRole: 'admin', action: 'user.activated',
+    targetType: 'user', targetId: 'stu1', createdAt: past });
+  put('sectors/sec_software', { name: 'Yazılım', isActive: true, order: 1 });
+  put('roles/student', { name: 'Öğrenci', level: 10, isSystem: true, updatedAt: past });
+  await b.commit();
+}
+
+// ---------- Uygulamanın gerçek yazma akışları ----------
+/** Başvuru yapma batch'i – modules/application.md §6.1. */
+function applyBatch(uid, postingId = 'postA', companyId = 'compA') {
+  const db = as(uid);
+  const appRef = doc(db, `applications/${postingId}_${uid}`);
+  const b = writeBatch(db);
+  b.set(appRef, application(postingId, companyId, uid, 'pending', now()));
+  b.set(doc(collection(appRef, 'status_history')), {
+    fromStatus: null, toStatus: 'pending', changedBy: uid, changedByRole: 'student', changedAt: serverTimestamp(),
+  });
+  b.update(doc(db, `internship_postings/${postingId}`), { applicationCount: increment(1) });
+  b.update(doc(db, `student_profiles/${uid}`), {
+    visibleToCompanyIds: arrayUnion(companyId), updatedAt: serverTimestamp(),
+  });
+  b.set(doc(collection(db, 'notifications')), notification('ownerA', uid, {
+    type: 'new_application', createdAt: serverTimestamp(),
+  }));
+  return b.commit();
+}
+
+/** Şirketin durum değiştirmesi – modules/application.md §6.2 ve §6.3. */
+function decideBatch(to, { withCounter = to === 'accepted', postingExtra = {} } = {}) {
+  const db = as('ownerB');
+  const appRef = doc(db, 'applications/postB_stu2');
+  const b = writeBatch(db);
+  b.update(appRef, { status: to, updatedAt: serverTimestamp() });
+  b.set(doc(collection(appRef, 'status_history')), {
+    fromStatus: 'x', toStatus: to, changedBy: 'ownerB', changedByRole: 'company', changedAt: serverTimestamp(),
+  });
+  if (withCounter) {
+    b.update(doc(db, 'internship_postings/postB'), {
+      acceptedCount: increment(1), updatedAt: serverTimestamp(), ...postingExtra,
+    });
+  }
+  b.set(doc(collection(db, 'notifications')), notification('stu2', 'ownerB', {
+    type: 'application_status', createdAt: serverTimestamp(),
+  }));
+  return b.commit();
+}
+
+/** Şirket kaydı batch'i – COMP-R1. */
+function registerCompanyBatch(status = 'pending') {
+  const db = as('newOwner');
+  const b = writeBatch(db);
+  b.set(doc(db, 'companies/compN'), company('newOwner', status, now()));
+  b.set(doc(db, 'company_members/compN_newOwner'), {
+    companyId: 'compN', userId: 'newOwner', title: 'İK', memberRole: 'owner', joinedAt: serverTimestamp(),
+  });
+  b.update(doc(db, 'users/newOwner'), { companyId: 'compN', updatedAt: serverTimestamp() });
+  return b.commit();
+}
+
+const interview = (extra = {}) => ({
+  applicationId: 'postB_stu2', postingId: 'postB', postingTitle: 'Mobil Stajyer', companyId: 'compB',
+  companyName: 'Test A.Ş.', studentId: 'stu2', studentName: 'Test', scheduledAt: fromNow(3),
+  durationMinutes: 30, type: 'online', meetingLink: 'https://example.com', status: 'scheduled',
+  createdBy: 'ownerB', ...now(), ...extra,
+});
+
+// ---------- Kurulum ----------
+before(async () => {
+  env = await initializeTestEnvironment({
+    projectId: 'demo-internmeet',
+    firestore: { rules: fs.readFileSync(path.join(__dirname, '../../firestore.rules'), 'utf8') },
+  });
+});
+beforeEach(async () => {
+  await env.clearFirestore();
+  await admin(seed);
+});
+after(() => env.cleanup());
+
+// ==================== 06 §7 senaryoları ====================
+describe('Yetkilendirme senaryoları (06 §7)', () => {
+  it('AT-01 öğrenci kayıtta role: admin gönderemez', () =>
+    assertFails(setDoc(doc(as('yeni'), 'users/yeni'), user('yeni', 'admin', now()))));
+
+  it('AT-02 öğrenci kendi rolünü admin yapamaz', () =>
+    assertFails(updateDoc(doc(as('stu1'), 'users/stu1'), { role: 'admin', updatedAt: serverTimestamp() })));
+
+  it('AT-03 misafir yayındaki ilanları listeler', () =>
+    assertSucceeds(getDocs(query(collection(guest(), 'internship_postings'), where('status', '==', 'published')))));
+
+  it('AT-04 misafir filtresiz tüm ilanları okuyamaz', () =>
+    assertFails(getDocs(collection(guest(), 'internship_postings'))));
+
+  it('AT-05 onaysız şirket yayında ilan oluşturamaz', () =>
+    assertFails(setDoc(doc(as('ownerP'), 'internship_postings/p1'),
+      posting('compP', 'published', { createdBy: 'ownerP', ...now() }))));
+
+  it('AT-06 onaylı şirket ilan oluşturur', () =>
+    assertSucceeds(setDoc(doc(as('ownerA'), 'internship_postings/p1'), posting('compA', 'published', now()))));
+
+  it('AT-07 öğrenci aynı ilana ikinci kez başvuramaz', async () => {
+    await assertSucceeds(applyBatch('stu1'));
+    await assertFails(applyBatch('stu1'));
+  });
+
+  it('AT-08 öğrenci CV\'si eksikken başvuramaz', async () => {
+    await patch('student_profiles/stu1', { isCvComplete: false });
+    await assertFails(applyBatch('stu1'));
+  });
+
+  it('AT-09 öğrenci son başvuru tarihi geçmiş ilana başvuramaz', async () => {
+    await patch('internship_postings/postA', { deadline: fromNow(-1) });
+    await assertFails(applyBatch('stu1'));
+  });
+
+  it('AT-10 şirket A, şirket B\'nin başvurusunu okuyamaz', () =>
+    assertFails(getDoc(doc(as('ownerA'), 'applications/postB_stu2'))));
+
+  it('AT-11 şirket kendisine başvurmamış öğrencinin CV\'sini okuyamaz', async () => {
+    await assertFails(getDoc(doc(as('ownerA'), 'student_profiles/stu2')));
+    await assertFails(getDocs(collection(as('ownerA'), 'student_profiles/stu2/educations')));
+  });
+
+  it('AT-12 kontenjanı dolu ilanda başvuru kabul edilemez', async () => {
+    await patch('applications/postB_stu2', { status: 'reviewing' });
+    await patch('internship_postings/postB', { quota: 1, acceptedCount: 1 });
+    await assertFails(decideBatch('accepted'));
+    await assertFails(decideBatch('accepted', { withCounter: false }));
+  });
+
+  it('AT-13 şirket pending başvuruyu doğrudan accepted yapamaz', () =>
+    assertFails(decideBatch('accepted')));
+
+  it('AT-14 öğrenci başvurusunu accepted yapamaz', async () => {
+    await patch('applications/postB_stu2', { status: 'reviewing' });
+    await assertFails(updateDoc(doc(as('stu2'), 'applications/postB_stu2'),
+      { status: 'accepted', updatedAt: serverTimestamp() }));
+  });
+
+  it('AT-15 öğrenci pending başvurusunu geri çeker', () =>
+    assertSucceeds(updateDoc(doc(as('stu2'), 'applications/postB_stu2'),
+      { status: 'withdrawn', updatedAt: serverTimestamp() })));
+
+  it('AT-16 kullanıcı başkasının bildirimini okuyamaz', () =>
+    assertFails(getDoc(doc(as('stu2'), 'notifications/n1'))));
+
+  it('AT-17 kariyer merkezi şirketi onaylar', () =>
+    assertSucceeds(updateDoc(doc(as('career1'), 'companies/compP'), {
+      status: 'approved', reviewedBy: 'career1', reviewedAt: serverTimestamp(), updatedAt: serverTimestamp(),
+    })));
+
+  it('AT-18 şirket kendini onaylayamaz', () =>
+    assertFails(updateDoc(doc(as('ownerP'), 'companies/compP'),
+      { status: 'approved', updatedAt: serverTimestamp() })));
+
+  it('AT-19 admin audit log silemez', () =>
+    assertFails(deleteDoc(doc(as('admin1'), 'audit_logs/log1'))));
+
+  it('AT-20 pasif kullanıcı ilan oluşturamaz', () =>
+    assertFails(setDoc(doc(as('passive'), 'internship_postings/p1'),
+      posting('compA', 'draft', { createdBy: 'passive', ...now() }))));
+});
+
+// ==================== Ek kontroller ====================
+// Yukarıdaki "reddedilir" testlerinin doğru sebeple reddedildiğini göstermek için
+// aynı akışların geçerli halleri de denenir; ayrıca 06 §6.2'deki ek kurallar sınanır.
+describe('Geçerli akışlar kabul edilir', () => {
+  it('EK-01 öğrenci ve şirket kaydı', async () => {
+    await assertSucceeds(setDoc(doc(as('yeni1'), 'users/yeni1'), user('yeni1', 'student', now())));
+    await assertSucceeds(setDoc(doc(as('yeni2'), 'users/yeni2'), user('yeni2', 'company', now())));
+  });
+  it('EK-02 girişte yalnızca lastLoginAt güncellenir', () =>
+    assertSucceeds(updateDoc(doc(as('stu1'), 'users/stu1'), { lastLoginAt: serverTimestamp() })));
+  it('EK-03 şirket kaydı tek batch\'te yazılır', () => assertSucceeds(registerCompanyBatch()));
+  it('EK-04 durum akışı: reviewing → interview → accepted (son kontenjanda ilan kapanır)', async () => {
+    await patch('internship_postings/postB', { quota: 1 });
+    await assertSucceeds(decideBatch('reviewing'));
+    await assertSucceeds(decideBatch('interview'));
+    await assertSucceeds(decideBatch('accepted', { postingExtra: { status: 'closed', closedReason: 'quota_full' } }));
+  });
+  it('EK-05 şirket kendisine başvuran öğrencinin CV\'sini okur', async () => {
+    await assertSucceeds(getDoc(doc(as('ownerB'), 'student_profiles/stu2')));
+    await assertSucceeds(getDocs(collection(as('ownerB'), 'student_profiles/stu2/educations')));
+  });
+  it('EK-06 şirket mülakat planlar, öğrenci başvuruyu geri çekince iptal eder', async () => {
+    await patch('applications/postB_stu2', { status: 'interview' });
+    await assertSucceeds(setDoc(doc(as('ownerB'), 'interviews/i1'), interview()));
+    const db = as('stu2');
+    const cancel = { status: 'cancelled', updatedAt: serverTimestamp() };
+    await assertFails(updateDoc(doc(db, 'interviews/i1'), cancel)); // başvuru geri çekilmeden olmaz
+    const b = writeBatch(db);
+    b.update(doc(db, 'applications/postB_stu2'), { status: 'withdrawn', updatedAt: serverTimestamp() });
+    b.update(doc(db, 'interviews/i1'), cancel);
+    await assertSucceeds(b.commit());
+  });
+  it('EK-07 kariyer merkezi ilanı kaldırır (ilan + sayaç + audit log)', () => {
+    const db = as('career1');
+    const b = writeBatch(db);
+    b.update(doc(db, 'internship_postings/postA'),
+      { status: 'closed', closedReason: 'by_career_center', updatedAt: serverTimestamp() });
+    b.update(doc(db, 'companies/compA'), { activePostingCount: increment(-1), updatedAt: serverTimestamp() });
+    b.set(doc(db, 'audit_logs/log2'), { actorId: 'career1', actorRole: 'career_center', action: 'posting.removed',
+      targetType: 'posting', targetId: 'postA', createdAt: serverTimestamp() });
+    return assertSucceeds(b.commit());
+  });
+  it('EK-08 reddedilen şirket düzenleyip tekrar gönderir', async () => {
+    await patch('companies/compP', { status: 'rejected', rejectionReason: 'Vergi no hatalı' });
+    await assertSucceeds(updateDoc(doc(as('ownerP'), 'companies/compP'),
+      { taxNumber: '9876543210', status: 'pending', updatedAt: serverTimestamp() }));
+  });
+  it('EK-09 admin rol değiştirir, sektör ekler', async () => {
+    await assertSucceeds(updateDoc(doc(as('admin1'), 'users/stu1'),
+      { role: 'career_center', updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(as('admin1'), 'sectors/yeni'), { name: 'Yeni', isActive: true, order: 99 }));
+  });
+  it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
+    await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
+    await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),
+      where('companyId', '==', 'compB'), where('postingId', '==', 'postB'))));
+  });
+});
+
+describe('Kötüye kullanım engellenir', () => {
+  it('EK-11 başvuru yapmadan ilanın başvuru sayacı artırılamaz', () =>
+    assertFails(updateDoc(doc(as('stu1'), 'internship_postings/postA'), { applicationCount: increment(1) })));
+  it('EK-12 şirket başvuru sayacını sıfırlayamaz, kabul sayacını düşüremez', async () => {
+    await patch('internship_postings/postB', { acceptedCount: 1 });
+    const ref = doc(as('ownerB'), 'internship_postings/postB');
+    await assertFails(updateDoc(ref, { applicationCount: 0, updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { acceptedCount: 0, updatedAt: serverTimestamp() }));
+  });
+  it('EK-13 cihaz saatiyle kayıt yazılamaz (DB-12)', () =>
+    assertFails(setDoc(doc(as('ownerA'), 'internship_postings/p1'), posting('compA', 'draft'))));
+  it('EK-14 eksik ya da hatalı alanla ilan oluşturulamaz', async () => {
+    const { quota, ...noQuota } = posting('compA', 'draft', now());
+    await assertFails(setDoc(doc(as('ownerA'), 'internship_postings/p1'), noQuota));
+    await assertFails(setDoc(doc(as('ownerA'), 'internship_postings/p2'), posting('compA', 'draft', { ...now(), quota: '2' })));
+  });
+  it('EK-15 durum geçmişine gerçekle uyuşmayan kayıt yazılamaz', () =>
+    assertFails(setDoc(doc(as('ownerB'), 'applications/postB_stu2/status_history/h1'), {
+      toStatus: 'accepted', changedBy: 'ownerB', changedByRole: 'company', changedAt: serverTimestamp(),
+    })));
+  it('EK-16 başka şirketin başvurusuna mülakat planlanamaz', async () => {
+    await patch('applications/postB_stu2', { status: 'interview' });
+    await assertFails(setDoc(doc(as('ownerA'), 'interviews/i1'), interview({ companyId: 'compA', createdBy: 'ownerA' })));
+  });
+  it('EK-17 gerekçesiz şirket reddedilemez', () =>
+    assertFails(updateDoc(doc(as('career1'), 'companies/compP'), {
+      status: 'rejected', reviewedBy: 'career1', reviewedAt: serverTimestamp(), updatedAt: serverTimestamp(),
+    })));
+  it('EK-18 şirket kendini onaylı olarak kaydedemez', () => assertFails(registerCompanyBatch('approved')));
+  it('EK-19 roller silinemez; öğrenci sektör ekleyemez (T-SYS-03)', async () => {
+    await assertFails(deleteDoc(doc(as('admin1'), 'roles/student')));
+    await assertFails(setDoc(doc(as('stu1'), 'sectors/yeni'), { name: 'Yeni', isActive: true, order: 99 }));
+  });
+  it('EK-20 misafir kullanıcı, CV ve başvuru okuyamaz', async () => {
+    for (const p of ['users/stu1', 'student_profiles/stu1', 'applications/postB_stu2']) {
+      await assertFails(getDoc(doc(guest(), p)));
+    }
+  });
+});
