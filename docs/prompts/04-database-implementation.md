@@ -36,10 +36,21 @@ Veritabanına başlangıç verilerini koyalım.
 ```
 
 ## Kabul Kriterleri
-- [ ] Script iki kez çalıştırıldığında doküman sayısı değişmiyor
-- [ ] Rollerin `permissionIds` değerleri `DefaultPermissions` ile aynı (unit test JSON'u okuyup karşılaştırır)
-- [ ] 81 il eksiksiz
+- [x] Script iki kez çalıştırıldığında doküman sayısı değişmiyor
+- [x] Rollerin `permissionIds` değerleri `DefaultPermissions` ile aynı (unit test JSON'u okuyup karşılaştırır)
+- [x] 81 il eksiksiz
 - [ ] Emulator UI'da tüm koleksiyonlar görünüyor
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-16 – 2026-12-25
+- **Araç / model:** Claude Code. `seed_firestore.dart`: Claude Opus 5.6. `seed_data.json` ve testi 16 Aralık'taki
+  oturumda yazıldı, o oturumun modeli kaydedilmemiş.
+- **Sonuç:** Kısmen. Script emulator'de iki kez çalıştırıldı: 207 kayıt yazıldı, sayılar ve içerik değişmedi.
+  Gerçek projeye yükleme, ilk admin hesabı için kayıt ekranı gerektiğinden 06'dan sonra yapılacak.
+- **Oluşan dosyalar:** `tool/seed/seed_data.json`, `tool/seed/seed_firestore.dart`,
+  `test/tool/seed_data_test.dart`, `README.md` (ilk admin ve seed adımları)
+- **Prompt'tan sapmalar ve nedenleri:**
+  - `cloud_firestore` paketi yerine Firestore REST servisi kullanıldı: paket yalnızca Flutter uygulaması içinde
+    çalışır, komut satırı script'inde çalışmaz. Yazmalar yine admin oturumuyla ve güvenlik kurallarından geçerek yapılır.
+- **Notlar:** Emulator arayüzünde (UI) gözle kontrol yapılmadı; kayıtlar REST ile okunup JSON ile karşılaştırıldı.

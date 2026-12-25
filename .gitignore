@@ -44,6 +44,9 @@ key.properties
 service-account*.json
 
 # ===== Firebase =====
+# flutterfire configure uretir, repoya konmaz (README)
+/lib/firebase_options.dart
+/android/app/google-services.json
 .firebase/
 firebase-debug.log
 firestore-debug.log

@@ -18,6 +18,17 @@ modüle özel iş kurallarını, use case'leri ve test senaryolarını ekler.
 | 11 | Rol ve Yetki Yönetimi | [role-management.md](role-management.md) | `features/role_management` | S26 |
 | 12 | Sabit Veriler | [system-data.md](system-data.md) | `features/system_data` | S27 |
 
+## Kodlama Durumu
+Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olması kodlandığı anlamına gelmez.
+25 Aralık 2026 itibarıyla:
+
+| Modül | Durum |
+|---|---|
+| Bildirimler | Yalnızca domain katmanı (sınıflar ve repository arayüzü) |
+| Kullanıcı Yönetimi | Yalnızca işlem kaydının (audit log) domain katmanı |
+| Sabit Veriler | Başlangıç verileri ve yükleme script'i hazır; modül kodu ve ekranı yok |
+| Diğer 9 modül | Henüz başlanmadı |
+
 ## Şablon
 1. Amaç ve kapsam
 2. İlgili gereksinimler (FR / NFR kimlikleri)

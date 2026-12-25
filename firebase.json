@@ -1,11 +1,39 @@
 {
   "firestore": {
+    "database": "(default)",
+    "location": "europe-west3",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
   },
   "emulators": {
-    "auth": { "port": 9099 },
-    "firestore": { "port": 8080 },
-    "ui": { "enabled": true, "port": 4000 }
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "internmeet-mobile",
+          "appId": "1:386983561111:android:8dd9d177be5bb067d526d2",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "internmeet-mobile",
+          "configurations": {
+            "android": "1:386983561111:android:8dd9d177be5bb067d526d2"
+          }
+        }
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@
 
 Üniversite öğrencileri için staj bulma platformu InternMeet'in Flutter mobil uygulaması. Şirketler kontenjanlı staj ilanı açar, öğrenciler dijital CV'leriyle başvurur, başvuru süreci uçtan uca takip edilir ve kariyer merkezi süreci denetler.
 
-> **Durum:** Geliştirme aşamasında. Ortak altyapı (tema, yönlendirme, oturum, bağımlılık yönetimi, hata yapısı) ve bildirim / kullanıcı yönetimi modüllerinin domain katmanı hazır. Diğer modüller `docs/modules` altındaki plana göre ekleniyor.
+> **Durum:** Geliştirme aşamasında. Ortak altyapı, Firebase bağlantısı, Firestore güvenlik kuralları ve testleri hazır. Bildirim ve kullanıcı yönetimi modüllerinin yalnızca domain katmanı var; modül ekranları henüz yazılmadı. Gün gün yapılanlar: [docs/README.md](docs/README.md).
 
 ## Roller
 
@@ -28,9 +28,12 @@ lib/
 ├── core/        # tema, router, oturum, DI, hata ve ortak widget'lar
 └── features/    # her modül kendi klasöründe (domain / data / presentation)
 docs/
+├── README.md    # bugüne kadar yapılanlar (gün gün)
 ├── 01-project-overview.md ... 06-authentication-authorization.md
-└── modules/     # modül bazlı gereksinimler
-test/            # core ve feature testleri
+├── modules/     # modül bazlı gereksinimler
+└── prompts/     # yapay zekâya verilen prompt'lar ve çalıştırma kayıtları
+test/            # core ve feature testleri, rules/ altında güvenlik kuralı testleri
+tool/seed/       # başlangıç verileri ve yükleme script'i
 ```
 
 Ayrıntılı gereksinimler, mimari ve veritabanı tasarımı `docs/` klasöründe.
@@ -48,6 +51,26 @@ Testler:
 ```bash
 flutter test
 ```
+
+## Başlangıç verileri ve ilk admin
+
+**İlk admin nasıl oluşturulur** (bir kez yapılır):
+
+1. Uygulamadan **öğrenci** olarak kayıt ol.
+2. [Firebase Console](https://console.firebase.google.com) → Firestore Database → `users` koleksiyonunda kendi kaydını aç.
+3. `role` alanını `admin` yap.
+4. Uygulamadan çıkıp yeniden giriş yap.
+
+Sonraki adminleri ilk admin, uygulamadaki kullanıcı yönetimi ekranından atar.
+
+**Başlangıç verilerini yükleme** (roller, yetkiler, 81 il, sektörler, üniversiteler, yetenekler):
+
+```bash
+dart run tool/seed/seed_firestore.dart             # gerçek proje, admin e-posta ve şifresini sorar
+dart run tool/seed/seed_firestore.dart --emulator  # deneme, emulator açık olmalı
+```
+
+Güvenlik kuralı testleri: [test/rules/README.md](test/rules/README.md)
 
 ## İlgili repolar
 

@@ -1,0 +1,116 @@
+# Bugüne Kadar Yaptıklarımız
+
+Bu dosya projede **gerçekten yapılmış** işleri gün gün anlatır. Planlanan işler burada yer almaz; onlar
+[prompts/](prompts/README.md) ve [modules/](modules/README.md) klasörlerindedir. Tarihler git geçmişinden ve
+prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
+
+**Son güncelleme:** 25 Aralık 2026
+
+## Kısa özet
+
+| Adım | Ne yaptık | Durum |
+|---|---|---|
+| [00](prompts/00-project-setup.md) | Flutter projesini kurduk | Bitti |
+| [01](prompts/01-pdd-documentation.md) | Dokümanları yazdık | Bitti |
+| [02](prompts/02-firebase-setup.md) | Firebase'i kurup uygulamaya bağladık | Uygulamayı cihazda denemek kaldı |
+| [03](prompts/03-core-infrastructure.md) | Ortak altyapıyı kodladık | Bitti (giriş yönlendirmesinin ekran testi 06'da yazılacak) |
+| [04](prompts/04-database-implementation.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Gerçek veritabanına yüklemek kaldı |
+| [05](prompts/05-security-rules.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
+
+06 ve sonrasına (giriş, CV, şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+yerinde şimdilik geçici boş sayfalar var.
+
+---
+
+## 6 Aralık – Projeyi kurduk (Prompt 00)
+
+**Ne yaptık:** Flutter projesini oluşturduk, paketleri ekledik ve SOLID'e uygun klasör yapısını kurduk.
+
+**Nerede:**
+- `pubspec.yaml`: kullandığımız paketler (Firebase, Riverpod, go_router, get_it ve diğerleri)
+- `lib/core/`: bütün modüllerin ortak kullandığı kodlar
+- `lib/features/`: her modülün kendi klasörü
+- `lib/core/errors/failure.dart`, `lib/core/utils/result.dart`: hataların uygulamada tek biçimde taşınması
+- `docs/03-technical-architecture.md`: mimari kararlar
+
+## 7 Aralık – Ana dokümanları yazdık (Prompt 01)
+
+**Ne yaptık:** Kod yazmadan önce projenin ne yapacağını belirledik.
+
+**Nerede:**
+- `docs/01-project-overview.md`: projenin amacı, roller ve kapsam
+- `docs/02-functional-requirements.md`: numaralı gereksinimler
+- `docs/04-database-design.md`: 23 koleksiyon, alanları ve ilişkileri
+- `docs/05-ui-ux-guidelines.md`: 28 ekranın tasarımı
+- `docs/06-authentication-authorization.md`: kim neyi yapabilir
+
+**Aldığımız kararlar:** CV'yi PDF olarak değil form olarak tutmak ve Cloud Functions kullanmamak.
+İkisinin de nedeni, bu Firebase özelliklerinin ücretli plan gerektirmesi.
+
+## 8 Aralık – Modül ve prompt dokümanlarını yazdık (Prompt 01)
+
+**Ne yaptık:** Projeyi 12 modüle ayırdık ve geliştirme sırasını 00'dan 18'e kadar prompt'lara böldük.
+
+**Nerede:** `docs/modules/` (12 modül dokümanı) ve `docs/prompts/` (19 prompt)
+
+## 9 Aralık – Ortak altyapıyı kodladık (Prompt 03, birinci bölüm)
+
+**Ne yaptık:** Önce prompt metinlerini düzenledik, sonra bütün ekranların kullanacağı ortak kodları yazdık.
+02'yi (Firebase) sonraya bıraktığımız için 03'e ondan önce başladık.
+
+**Nerede:**
+- `lib/core/constants/`: roller, yetkiler, koleksiyon adları
+- `lib/core/router/`: 30 sayfa adresi ve rolü uymayan kullanıcıyı yönlendiren `route_guard.dart`
+- `lib/core/services/permission_service.dart`: hangi rolün hangi işlemi yapabildiği
+- `lib/core/widgets/`: buton, metin kutusu, yükleniyor, hata ve boş ekran gibi 11 ortak bileşen
+- `lib/core/errors/firebase_error_mapper.dart`: Firebase hatalarını Türkçe mesaja çevirme
+
+## 16 Aralık – Altyapıyı tamamladık (Prompt 03, ikinci bölüm)
+
+**Ne yaptık:** Bildirim ve işlem kaydı (audit log) modüllerinin temel sınıflarını ve altyapının testlerini yazdık.
+Bu iki modülün yalnızca `domain` katmanı var; veritabanı kodu ve ekranları henüz yok.
+
+**Nerede:**
+- `lib/features/notification/domain/`: bildirim sınıfları
+- `lib/features/user_management/domain/`: işlem kaydı sınıfları
+- `test/`: 50 test, hepsi geçti
+- `README.md`: projenin tanıtımı
+- `tool/seed/seed_data.json`: başlangıç verileri (Prompt 04'ün ilk parçası, commit tarihi 24 Aralık)
+
+## 24 Aralık – Firebase hazırlığına başladık (Prompt 02, birinci bölüm)
+
+**Ne yaptık:** Başlangıç verilerini commit ettik, Firebase komut satırı araçlarını kurduk ve ayar dosyalarını yazdık.
+
+**Nerede:**
+- `test/tool/seed_data_test.dart`: başlangıç verilerini kontrol eden 9 test
+- `firebase.json`: Firebase ayarları
+- `firestore.indexes.json`: dokümandaki 12 sorgu için 15 indeks
+- `firestore.rules`: o gün her şeyi kapatan geçici kural
+- `android/app/build.gradle.kts`: en düşük Android sürümü 7.0 (API 24)
+
+## 25 Aralık – Güvenlik, Firebase bağlantısı ve veri script'i (Prompt 05, 02 ve 04)
+
+**1. Güvenlik kurallarını yazdık (05).** Kimin neyi okuyup yazabileceği artık sunucuda kontrol ediliyor.
+- `firestore.rules`: gerçek kurallar
+- `test/rules/rules.test.js`: 40 test, hepsi geçti (20'si dokümandaki senaryolar, 20'si ek)
+- `docs/06-authentication-authorization.md` §6.2: ilk taslaktan farklar ve nedenleri
+
+**2. Firebase projesini açtık ve uygulamayı bağladık (02).**
+- Ücretsiz Spark planında `internmeet-mobile` projesi, Frankfurt'ta (`europe-west3`) Firestore veritabanı
+- E-posta ve şifreyle giriş Firebase'de açıldı; giriş **ekranı** henüz yok
+- Kurallar ve indeksler gerçek projeye yüklendi
+- `lib/main.dart`: uygulama açılırken önce Firebase başlatılıyor
+- `lib/core/widgets/startup_error_app.dart`: Firebase açılamazsa "Tekrar dene" ekranı
+- Android kurulum dosyası (APK) hatasız derlendi, telefonda henüz çalıştırılmadı
+
+**3. Başlangıç verilerini yükleyen script'i yazdık (04).**
+- `tool/seed/seed_firestore.dart`: roller, yetkiler, 81 il, sektörler, üniversiteler, yetenekler (toplam 207 kayıt)
+- Bilgisayardaki emulator'de iki kez çalıştırdık, kayıtlar çoğalmadı
+- Gerçek veritabanı **henüz boş**: yüklemek için admin hesabı, onun için de kayıt ekranı (06) gerekiyor
+
+**Gün sonu test durumu:** 60 Flutter testi ve 40 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+
+---
+
+> **Bu dosya nasıl güncellenir:** Bir adım bitince o günün başlığı altına ne yapıldığı ve hangi dosyada olduğu
+> eklenir. Yapılmamış ya da denenmemiş bir iş "yapıldı" diye yazılmaz.
