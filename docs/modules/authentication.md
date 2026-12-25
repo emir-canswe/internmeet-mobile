@@ -27,16 +27,18 @@ features/auth/
 │       ├── sign_up_use_case.dart
 │       ├── sign_out_use_case.dart
 │       ├── send_password_reset_use_case.dart
-│       ├── change_password_use_case.dart
-│       ├── delete_account_use_case.dart
+│       ├── change_password_use_case.dart             # Bölüm 2'de yazılacak
+│       ├── delete_account_use_case.dart              # Bölüm 2'de yazılacak
 │       └── watch_current_user_use_case.dart          # Stream<AppUser?>
 └── presentation/
     ├── providers/
     │   ├── current_user_provider.dart                # StreamProvider<AppUser?>
+    │   ├── auth_use_case_providers.dart              # get_it'teki use case'leri Riverpod'a açar
     │   ├── sign_in_controller.dart                   # AsyncNotifier
-    │   └── sign_up_controller.dart
+    │   ├── sign_up_controller.dart
+    │   └── forgot_password_controller.dart
     ├── screens/  splash_screen · login_screen · register_screen · forgot_password_screen · settings_screen
-    └── widgets/  role_selector.dart
+    └── widgets/  auth_layout · auth_switch_link · role_selector · kvkk_consent_field
 ```
 
 `AuthRepository` arayüzü:
@@ -66,6 +68,7 @@ S01 Splash, S02 Giriş, S03 Kayıt, S04 Şifremi Unuttum, S24 Ayarlar – detayl
 | AUTH-R5 | `watchCurrentUser`: `authStateChanges` + `/users/{uid}` snapshot birleştirilir; doküman `isActive: false` olursa otomatik çıkış. |
 | AUTH-R6 | E-posta kaydedilmeden önce `trim().toLowerCase()` yapılır. |
 | AUTH-R7 | Hesap silme: önce yeniden kimlik doğrulama; `users.isActive = false` yapılır, sonra Auth hesabı silinir (geçmiş başvurular bozulmaz). |
+| AUTH-R8 | Kayıt biter bitmez oturum açılır; öğrenciyi S09'a, şirketi S15'e `route_guard.dart` yönlendirir. |
 
 ## 7. Yetkilendirme
 - Route guard (`core/router/app_router.dart`) `currentUserProvider`'ı dinler; `06` §4 matrisini uygular.

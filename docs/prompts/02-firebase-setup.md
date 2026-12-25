@@ -37,7 +37,7 @@ Paket ekleme, ekran da yazma, sadece bunlar.
 ```
 
 ## Kabul Kriterleri
-- [ ] Uygulama Android emülatörde açılıyor, Firebase başlatma hatası yok
+- [x] Uygulama Android'de açılıyor, Firebase başlatma hatası yok (emülatör yerine gerçek telefonda denendi)
 - [x] `firebase emulators:start` hatasız çalışıyor
 - [x] `firestore.indexes.json` §6'daki 12 sorgunun tamamını karşılıyor
 - [x] `flutter analyze` temiz
@@ -46,8 +46,9 @@ Paket ekleme, ekran da yazma, sadece bunlar.
 ### Çalıştırma #1
 - **Tarih:** 2026-12-24 – 2026-12-25
 - **Araç / model:** Claude Code (Claude Opus 5.6)
-- **Sonuç:** Kısmen. Firestore (`europe-west3`), kurallar ve 15 indeks yüklendi; `flutter test` → 60 test geçti,
-  `flutter build apk --debug` başarılı. Email/Password girişi açıldı. Kalan: uygulamanın cihazda denenmesi.
+- **Sonuç:** Başarılı. Firestore (`europe-west3`), kurallar ve 15 indeks yüklendi; `flutter test` → 60 test geçti,
+  `flutter build apk --debug` başarılı. Email/Password girişi açıldı. Uygulama Samsung A24
+  (Android 17) telefona kuruldu, Firebase hatasız başladı.
 - **Oluşan / değişen dosyalar:** `firebase.json`, `.firebaserc`, `firestore.rules`, `firestore.indexes.json`,
   `lib/firebase_options.dart`, `android/app/google-services.json`, `lib/main.dart`,
   `lib/core/widgets/startup_error_app.dart`, `android/` Gradle ayarları (minSdk 24, google-services eklentisi)

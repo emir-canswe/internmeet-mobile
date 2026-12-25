@@ -1,3 +1,4 @@
+import '../constants/app_role.dart';
 import '../session/session.dart';
 import 'app_routes.dart';
 
@@ -32,10 +33,19 @@ GuardResult guard(Session session, String location) {
     case PublicAccess():
       return GuardResult.stay;
     case GuestOnlyAccess():
-      return session.isLoggedIn ? const GuardResult(AppRoutes.home) : GuardResult.stay;
+      if (!session.isLoggedIn) return GuardResult.stay;
+      return GuardResult(location == AppRoutes.register ? _firstStepAfterRegister(session.role) : AppRoutes.home);
     case RoleAccess(:final roles):
       if (!session.isLoggedIn) return const GuardResult(AppRoutes.login);
       if (roles.contains(session.role)) return GuardResult.stay;
       return const GuardResult(AppRoutes.home, denied: true);
   }
 }
+
+/// Kayıt biter bitmez oturum açılır ve kullanıcı hâlâ /register'dadır: ilk iş olarak
+/// öğrenci CV'sine, şirket kendi profiline yönlenir (docs/05 §7 S03).
+String _firstStepAfterRegister(AppRole role) => switch (role) {
+      AppRole.student => AppRoutes.cvProfile,
+      AppRole.company => AppRoutes.companyProfile,
+      _ => AppRoutes.home,
+    };

@@ -38,9 +38,15 @@ void main() {
     });
   });
 
-  test('giriş yapmış kullanıcı login/register sayfasına gidemez', () {
+  test('giriş yapmış kullanıcı login ve şifre sıfırlama sayfasında kalamaz', () {
     expect(guard(loggedIn(AppRole.company), AppRoutes.login).redirectTo, AppRoutes.home);
-    expect(guard(loggedIn(AppRole.company), AppRoutes.register).redirectTo, AppRoutes.home);
+    expect(guard(loggedIn(AppRole.student), AppRoutes.forgotPassword).redirectTo, AppRoutes.home);
+  });
+
+  test('kayıt biter bitmez öğrenci CV\'sine, şirket profiline gider (S03)', () {
+    expect(guard(loggedIn(AppRole.student), AppRoutes.register).redirectTo, AppRoutes.cvProfile);
+    expect(guard(loggedIn(AppRole.company), AppRoutes.register).redirectTo, AppRoutes.companyProfile);
+    expect(guard(loggedIn(AppRole.admin), AppRoutes.register).redirectTo, AppRoutes.home);
   });
 
   group('Rol bazlı erişim', () {

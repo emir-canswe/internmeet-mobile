@@ -18,6 +18,8 @@ class AppTextField extends StatefulWidget {
     this.onChanged,
     this.onFieldSubmitted,
     this.enabled = true,
+    this.autofillHints,
+    this.helperText,
   });
 
   final String label;
@@ -33,6 +35,10 @@ class AppTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final bool enabled;
+
+  /// Telefonun şifre yöneticisi alanı tanısın diye (ör. [AutofillHints.email]).
+  final Iterable<String>? autofillHints;
+  final String? helperText;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -54,10 +60,16 @@ class _AppTextFieldState extends State<AppTextField> {
       onChanged: widget.onChanged,
       onFieldSubmitted: widget.onFieldSubmitted,
       enabled: widget.enabled,
+      autofillHints: widget.autofillHints,
+      // Şifre ve e-postada otomatik düzeltme yazılanı bozmasın.
+      autocorrect: !widget.isPassword && widget.keyboardType != TextInputType.emailAddress,
+      enableSuggestions: !widget.isPassword,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       decoration: InputDecoration(
         labelText: widget.label,
         hintText: widget.hint,
+        helperText: widget.helperText,
+        helperMaxLines: 2,
         prefixIcon: widget.prefixIcon == null ? null : Icon(widget.prefixIcon),
         suffixIcon: widget.isPassword
             ? IconButton(

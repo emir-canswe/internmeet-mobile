@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/auth/presentation/screens/settings_screen.dart';
+import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../session/session.dart';
 import 'app_routes.dart';
 import 'placeholder_screen.dart';
@@ -26,7 +31,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     },
     errorBuilder: (context, state) => const PlaceholderScreen(title: 'Sayfa bulunamadı', showNavigation: false),
     routes: [
-      for (final entry in _screens.entries)
+      GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()), // S01
+      GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()), // S02
+      GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()), // S03
+      GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()), // S04
+      GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
+      for (final entry in _placeholders.entries)
         GoRoute(
           path: entry.key,
           builder: (context, state) => PlaceholderScreen(
@@ -52,12 +62,8 @@ class _ScreenInfo {
   final bool showNavigation;
 }
 
-/// Ekran listesi – docs/05 §6. Modüller yazıldıkça PlaceholderScreen yerine gerçek ekranlar gelecek.
-const _screens = <String, _ScreenInfo>{
-  AppRoutes.splash: _ScreenInfo('InternMeet', showNavigation: false), // S01
-  AppRoutes.login: _ScreenInfo('Giriş', showNavigation: false), // S02
-  AppRoutes.register: _ScreenInfo('Kayıt', showNavigation: false), // S03
-  AppRoutes.forgotPassword: _ScreenInfo('Şifremi Unuttum', showNavigation: false), // S04
+/// Henüz yazılmamış ekranlar – docs/05 §6. Modüller yazıldıkça buradan çıkıp yukarıdaki listeye geçer.
+const _placeholders = <String, _ScreenInfo>{
   AppRoutes.home: _ScreenInfo('Ana Sayfa'), // S05
   AppRoutes.postings: _ScreenInfo('İlanlar'), // S06
   AppRoutes.postingDetail: _ScreenInfo('İlan Detayı', showNavigation: false), // S07
@@ -79,7 +85,6 @@ const _screens = <String, _ScreenInfo>{
   AppRoutes.companyApprovals: _ScreenInfo('Şirket Onayları'), // S21
   AppRoutes.reports: _ScreenInfo('Raporlar'), // S22
   AppRoutes.notifications: _ScreenInfo('Bildirimler'), // S23
-  AppRoutes.settings: _ScreenInfo('Ayarlar', showNavigation: false), // S24
   AppRoutes.adminUsers: _ScreenInfo('Kullanıcı Yönetimi'), // S25
   AppRoutes.adminRoles: _ScreenInfo('Rol ve Yetkiler'), // S26
   AppRoutes.adminLookups: _ScreenInfo('Sabit Veriler'), // S27

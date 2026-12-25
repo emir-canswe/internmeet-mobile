@@ -25,5 +25,6 @@ class Session extends Equatable {
   List<Object?> get props => [role, userId, isLoading];
 }
 
-/// Şimdilik herkes misafir. Prompt 06'da (auth) currentUserProvider'a bağlanacak.
+/// Varsayılan: misafir. Uygulama açılırken `main.dart`, bunu auth modülünün gerçek oturumuyla
+/// değiştirir (`sessionFromAuth`); böylece core, auth modülünü tanımak zorunda kalmaz.
 final sessionProvider = Provider<Session>((ref) => const Session.guest());

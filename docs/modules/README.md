@@ -24,10 +24,11 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 
 | Modül | Durum |
 |---|---|
+| Kimlik Doğrulama | Giriş, kayıt, şifre sıfırlama ve çıkış kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. Şifre değiştirme, hesap silme ve tema seçimi yok |
 | Bildirimler | Yalnızca domain katmanı (sınıflar ve repository arayüzü) |
 | Kullanıcı Yönetimi | Yalnızca işlem kaydının (audit log) domain katmanı |
 | Sabit Veriler | Başlangıç verileri ve yükleme script'i hazır; modül kodu ve ekranı yok |
-| Diğer 9 modül | Henüz başlanmadı |
+| Diğer 8 modül | Henüz başlanmadı |
 
 ## Şablon
 1. Amaç ve kapsam

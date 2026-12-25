@@ -22,7 +22,10 @@
 ## 2. Görsel Dil
 
 ### 2.1 Tema
-- **Material 3**, `ColorScheme.fromSeed(seedColor: #3D5AFE)` – açık ve koyu tema (`core/theme/app_theme.dart`).
+- **Material 3**, **beyaz–mavi** tema (`core/theme/app_theme.dart`): ana renk `#1456D9`, zemin beyaz, yardımcı
+  yüzeyler çok açık mavi. Koyu tema aynı maviden üretilir. Uygulama varsayılan olarak **açık temayla** açılır.
+- Mavi başlık alanı (giriş ekranları, splash) `BrandColors`'tan gelir (`core/theme/brand_colors.dart`).
+- Buton ve form alanı köşe yarıçapı 14 (`AppSpacing.controlRadius`).
 - Renkler ekranlarda sabit kodlanmaz; her zaman `Theme.of(context).colorScheme` üzerinden alınır.
 
 ### 2.2 Durum Renkleri
@@ -69,6 +72,8 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `ConfirmDialog` | Silme, geri çekme, reddetme gibi geri alınamaz işlemler için onay |
 | `RoleGate` | Yetki yoksa içeriği gizler (bkz. `06` §5) |
 | `SearchFilterBar` | Arama kutusu + filtre butonu (filtreler bottom sheet'te) |
+| `AppLogo` | Uygulama logosu (beyaz kare içinde mavi mezuniyet kepi) |
+| `showAppSnackBar` | İşlem sonucu mesajı; hatada kırmızı |
 
 ### 3.1 Durum Yönetimi Kuralı (NFR-03)
 Veri gösteren **her ekran** dört durumu ele alır:
@@ -200,17 +205,22 @@ flowchart TD
 - Logo + uygulama adı. Oturum ve `users` dokümanı kontrol edilir (bkz. `06` §1.3).
 - Yönlendirme: oturum yok → S06 (misafir), oturum var → S05.
 
+> **S02–S04 ortak düzeni (`AuthLayout`):** üstte mavi geçişli başlık (logo, uygulama adı, ekran başlığı, açıklama),
+> altta üst köşeleri yuvarlak beyaz form alanı. Tablette form en fazla 480 dp genişler. Telefonun geri tuşu S03 ve
+> S04'ten S02'ye, S02'den S06'ya döner.
+
 ### S02 – Giriş
 - Alanlar: e-posta, şifre (göster/gizle).
 - Aksiyonlar: **Giriş Yap**, "Şifremi unuttum" → S04, "Hesabın yok mu? Kayıt ol" → S03, "Giriş yapmadan ilanlara göz at" → S06.
 - Hata: Firebase hata kodları `06` §1.6'daki Türkçe mesajlarla SnackBar'da.
 
 ### S03 – Kayıt
-- Alanlar: ad soyad, e-posta, şifre, şifre tekrar, rol seçimi (iki büyük kart: **Öğrenciyim** / **Şirketim**), KVKK onay kutusu.
+- Alanlar: ad soyad, e-posta, şifre, şifre tekrar, rol seçimi (en üstte iki büyük kart: **Öğrenciyim** / **Şirketim**, önceden seçili gelmez), kişisel veri (KVKK) onay kutusu ve "Verilerim nasıl kullanılıyor?" açıklaması.
 - Kayıt sonrası: öğrenci → S09, şirket → S15.
 
 ### S04 – Şifremi Unuttum
-- Alan: e-posta. Gönderim sonrası "Sıfırlama bağlantısı e-postanıza gönderildi" bilgisi ve S02'ye dönüş.
+- Alan: e-posta. Gönderim sonrası aynı ekranda "Sıfırlama bağlantısı e-postanıza gönderildi" bilgisi ve S02'ye dönüş.
+- Hesabın var olup olmadığı söylenmez (Firebase de bildirmez); metin "kayıtlı bir hesap varsa" der.
 
 ### S05 – Ana Sayfa (rol bazlı içerik)
 | Rol | İçerik |

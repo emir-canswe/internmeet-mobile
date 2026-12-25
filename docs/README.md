@@ -12,12 +12,13 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 |---|---|---|
 | [00](prompts/00-project-setup.md) | Flutter projesini kurduk | Bitti |
 | [01](prompts/01-pdd-documentation.md) | Dokümanları yazdık | Bitti |
-| [02](prompts/02-firebase-setup.md) | Firebase'i kurup uygulamaya bağladık | Uygulamayı cihazda denemek kaldı |
+| [02](prompts/02-firebase-setup.md) | Firebase'i kurup uygulamaya bağladık | Bitti |
 | [03](prompts/03-core-infrastructure.md) | Ortak altyapıyı kodladık | Bitti (giriş yönlendirmesinin ekran testi 06'da yazılacak) |
 | [04](prompts/04-database-implementation.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Gerçek veritabanına yüklemek kaldı |
 | [05](prompts/05-security-rules.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
+| [06](prompts/06-authentication.md) | Giriş, kayıt ve şifre sıfırlama ekranlarını yazdık (Bölüm 1) | Gerçek Firebase ile denemek ve Bölüm 2 kaldı |
 
-06 ve sonrasına (giriş, CV, şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+07 ve sonrasına (CV, şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -88,7 +89,7 @@ Bu iki modülün yalnızca `domain` katmanı var; veritabanı kodu ve ekranları
 - `firestore.rules`: o gün her şeyi kapatan geçici kural
 - `android/app/build.gradle.kts`: en düşük Android sürümü 7.0 (API 24)
 
-## 25 Aralık – Güvenlik, Firebase bağlantısı ve veri script'i (Prompt 05, 02 ve 04)
+## 25 Aralık – Güvenlik, Firebase bağlantısı, veri script'i ve giriş ekranları (Prompt 05, 02, 04 ve 06)
 
 **1. Güvenlik kurallarını yazdık (05).** Kimin neyi okuyup yazabileceği artık sunucuda kontrol ediliyor.
 - `firestore.rules`: gerçek kurallar
@@ -97,18 +98,26 @@ Bu iki modülün yalnızca `domain` katmanı var; veritabanı kodu ve ekranları
 
 **2. Firebase projesini açtık ve uygulamayı bağladık (02).**
 - Ücretsiz Spark planında `internmeet-mobile` projesi, Frankfurt'ta (`europe-west3`) Firestore veritabanı
-- E-posta ve şifreyle giriş Firebase'de açıldı; giriş **ekranı** henüz yok
+- E-posta ve şifreyle giriş Firebase'de açıldı
 - Kurallar ve indeksler gerçek projeye yüklendi
 - `lib/main.dart`: uygulama açılırken önce Firebase başlatılıyor
 - `lib/core/widgets/startup_error_app.dart`: Firebase açılamazsa "Tekrar dene" ekranı
-- Android kurulum dosyası (APK) hatasız derlendi, telefonda henüz çalıştırılmadı
+- Uygulamayı telefona (Samsung A24) kurup açtık: Firebase hatasız başladı, geçici "İlanlar" sayfası göründü
 
 **3. Başlangıç verilerini yükleyen script'i yazdık (04).**
 - `tool/seed/seed_firestore.dart`: roller, yetkiler, 81 il, sektörler, üniversiteler, yetenekler (toplam 207 kayıt)
 - Bilgisayardaki emulator'de iki kez çalıştırdık, kayıtlar çoğalmadı
-- Gerçek veritabanı **henüz boş**: yüklemek için admin hesabı, onun için de kayıt ekranı (06) gerekiyor
+- Gerçek veritabanı **henüz boş**: yüklemek için admin hesabı, onun için de kayıt ekranının (06) gerçek Firebase ile çalışması gerekiyor
 
-**Gün sonu test durumu:** 60 Flutter testi ve 40 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+**4. Giriş, kayıt ve şifre sıfırlama ekranlarını yazdık (06, Bölüm 1).** Tasarım beyaz–mavi.
+- `lib/features/auth/domain/`: ne yapılabileceği (giriş, kayıt, çıkış, şifre sıfırlama), Firebase'den habersiz
+- `lib/features/auth/data/`: Firebase ile konuşan kod ve iş kuralları (`auth_repository_impl.dart`)
+- `lib/features/auth/presentation/`: ekranlar; ortak mavi-beyaz düzen `auth_layout.dart`
+- `lib/core/theme/`: beyaz–mavi tema
+- Ayarlar ekranında şimdilik profil bilgisi ve çıkış var
+- Testler geçti, ama gerçek Firebase ile kayıt ve giriş **henüz denenmedi**
+
+**Gün sonu test durumu:** 92 Flutter testi ve 40 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
 

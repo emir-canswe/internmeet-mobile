@@ -41,7 +41,7 @@ class AppScaffold extends ConsumerWidget {
         ...?actions,
         if (session.role == AppRole.guest)
           TextButton(onPressed: () => context.go(AppRoutes.login), child: const Text('Giriş Yap'))
-        else
+        else if (location != AppRoutes.settings)
           IconButton(
             tooltip: 'Ayarlar',
             icon: const Icon(Icons.account_circle_outlined),
