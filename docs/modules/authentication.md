@@ -41,7 +41,7 @@ features/auth/
     │   └── delete_account_controller.dart
     ├── screens/  splash_screen · login_screen · register_screen · forgot_password_screen · settings_screen
     └── widgets/  auth_layout · auth_switch_link · role_selector · kvkk_consent_field
-                  account_form_sheet · change_password_sheet · delete_account_sheet
+                  change_password_sheet · delete_account_sheet
 ```
 
 `AuthRepository` arayüzü:

@@ -6,14 +6,14 @@ import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/form_sheet.dart';
 import '../providers/change_password_controller.dart';
-import 'account_form_sheet.dart';
 
 /// S24 – Şifre değiştir (FR-SET-02).
 class ChangePasswordSheet extends ConsumerStatefulWidget {
   const ChangePasswordSheet({super.key});
 
-  static Future<void> show(BuildContext context) => AccountFormSheet.show(context, const ChangePasswordSheet());
+  static Future<void> show(BuildContext context) => FormSheet.show(context, const ChangePasswordSheet());
 
   @override
   ConsumerState<ChangePasswordSheet> createState() => _ChangePasswordSheetState();
@@ -53,7 +53,7 @@ class _ChangePasswordSheetState extends ConsumerState<ChangePasswordSheet> {
     final isLoading = ref.watch(changePasswordControllerProvider).isLoading;
     return Form(
       key: _formKey,
-      child: AccountFormSheet(
+      child: FormSheet(
         title: 'Şifre değiştir',
         description: 'Güvenliğin için önce mevcut şifreni gir.',
         isBusy: isLoading,

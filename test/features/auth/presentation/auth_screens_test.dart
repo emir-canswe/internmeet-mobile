@@ -325,6 +325,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await open(tester, AppRoutes.login);
       for (final route in [AppRoutes.register, AppRoutes.forgotPassword, AppRoutes.login]) {
+        rootScaffoldMessengerKey.currentState!.clearSnackBars(); // önceki ekranın mesajı butonu örtmesin
         router.go(route);
         await tester.pumpAndSettle();
         await tapVisible(tester, find.byType(FilledButton)); // hata mesajlarıyla birlikte

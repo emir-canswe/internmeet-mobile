@@ -12,6 +12,15 @@ import '../../features/auth/domain/usecases/sign_in_use_case.dart';
 import '../../features/auth/domain/usecases/sign_out_use_case.dart';
 import '../../features/auth/domain/usecases/sign_up_use_case.dart';
 import '../../features/auth/domain/usecases/watch_current_user_use_case.dart';
+import '../../features/system_data/data/datasources/lookup_remote_data_source.dart';
+import '../../features/system_data/data/repositories/lookup_repository_impl.dart';
+import '../../features/system_data/domain/repositories/lookup_repository.dart';
+import '../../features/system_data/domain/usecases/get_cities_use_case.dart';
+import '../../features/system_data/domain/usecases/get_sectors_use_case.dart';
+import '../../features/system_data/domain/usecases/get_skills_use_case.dart';
+import '../../features/system_data/domain/usecases/get_universities_use_case.dart';
+import '../../features/system_data/domain/usecases/save_lookup_item_use_case.dart';
+import '../../features/system_data/domain/usecases/set_lookup_item_active_use_case.dart';
 
 /// Uygulamadaki nesnelerin kayıt yeri. Gerçek sınıflar burada kaydedilir; onları kullanan kod yalnızca
 /// soyut sınıfı bilir (Dependency Inversion).
@@ -24,6 +33,7 @@ Future<void> configureDependencies() async {
 
   // Her modül kendi data source, repository ve use case'lerini aşağıda kaydeder.
   _registerAuth();
+  _registerSystemData();
 }
 
 void _registerAuth() {
@@ -37,4 +47,16 @@ void _registerAuth() {
     ..registerLazySingleton(() => ChangePasswordUseCase(sl()))
     ..registerLazySingleton(() => DeleteAccountUseCase(sl()))
     ..registerLazySingleton(() => WatchCurrentUserUseCase(sl()));
+}
+
+void _registerSystemData() {
+  sl
+    ..registerLazySingleton(() => LookupRemoteDataSource(sl()))
+    ..registerLazySingleton<LookupRepository>(() => LookupRepositoryImpl(sl()))
+    ..registerLazySingleton(() => GetCitiesUseCase(sl()))
+    ..registerLazySingleton(() => GetSectorsUseCase(sl()))
+    ..registerLazySingleton(() => GetSkillsUseCase(sl()))
+    ..registerLazySingleton(() => GetUniversitiesUseCase(sl()))
+    ..registerLazySingleton(() => SaveLookupItemUseCase(sl()))
+    ..registerLazySingleton(() => SetLookupItemActiveUseCase(sl()));
 }

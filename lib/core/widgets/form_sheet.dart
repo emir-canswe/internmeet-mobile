@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_spacing.dart';
+import '../constants/app_spacing.dart';
 
-/// Ayarlar'da alttan açılan formların ortak düzeni (şifre değiştir, hesabı sil).
+/// Alttan açılan formların ortak düzeni (ör. şifre değiştir, sektör ekle).
 /// Hata mesajı formun içinde görünür, çünkü SnackBar açık sayfanın arkasında kalır.
-class AccountFormSheet extends StatelessWidget {
-  const AccountFormSheet({
+class FormSheet extends StatelessWidget {
+  const FormSheet({
     super.key,
     required this.title,
-    required this.description,
     required this.isBusy,
     required this.children,
+    this.description,
     this.errorMessage,
   });
 
   final String title;
-  final String description;
+  final String? description;
 
   /// İşlem sürerken sayfa kapatılamaz.
   final bool isBusy;
@@ -61,8 +61,10 @@ class AccountFormSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(description, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+            if (description case final description?) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Text(description, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+            ],
             const SizedBox(height: AppSpacing.xl),
             if (errorMessage case final message?) ...[
               Semantics(

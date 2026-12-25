@@ -26,9 +26,25 @@ Sabit veriler modülünü yazalım: features/system_data, system-data.md §4'tek
 ```
 
 ## Kabul Kriterleri
-- [ ] Dropdown'lar seed verisini gösteriyor; ikinci açılışta ağ isteği yapılmıyor
-- [ ] Admin yeni sektör ekleyince formlarda görünüyor
-- [ ] T-SYS-01..02 geçti
+- [x] Dropdown'lar seed verisini gösteriyor; ikinci açılışta ağ isteği yapılmıyor (widget testi, `seed_data.json` ile)
+- [ ] Admin yeni sektör ekleyince formlarda görünüyor (testte listede görünüyor; gerçek projede denenmedi)
+- [x] T-SYS-01..02 geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-25
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 130 Flutter testi geçti (26'sı yeni), `flutter analyze` temiz. Gerçek veritabanı boş olduğu için
+  telefonda gerçek veriyle **henüz denenmedi**; önce ilk admin hesabı açılıp seed script'i çalıştırılmalı.
+- **Oluşan dosyalar:** `lib/features/system_data/`, `lib/core/utils/turkish_text.dart`; testler
+  `test/features/system_data/` ve `test/core/utils/turkish_text_test.dart`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - Provider'lar pasif kayıtları da tutuyor, süzmeyi seçim alanları yapıyor. Böylece yönetim ekranı aynı önbelleği
+    kullanıyor ve eski kayıtta seçili pasif değerin adı da görünüyor.
+  - Dört model tek dosyada (`lookup_models.dart`), dört provider tek dosyada (`lookup_providers.dart`); her biri birkaç satır.
+  - Listeler açılışta değil ilk ihtiyaçta okunuyor; kullanılmayan liste için okuma harcanmıyor.
+- **Eklenen yardımcı:** `TurkishText`. Dart'ın hazır küçük harf ve sıralama metotları İ/I/ı ile ç, ğ, ö, ş, ü'yü
+  Türkçeye uygun işlemiyor.
+- **Düzeltilen tutarsızlık:** FR-ADM-05 şehirlerde de ekleme/silme istiyordu, SYS-R5 yalnızca görüntüleme diyordu;
+  SYS-R5 esas alındı. FR-ADM-05'te eksik olan yetenekler eklendi.
+- **Dokümanda yapılan güncellemeler:** `02` FR-ADM-05, `05` §3 ve S27, `modules/system-data.md` §4 ve §6

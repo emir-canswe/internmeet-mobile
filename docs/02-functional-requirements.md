@@ -126,7 +126,7 @@
 | FR-ADM-02 | Admin kullanıcının rolünü değiştirebilir (`career_center` ve `admin` atama dahil). | admin | Y |
 | FR-ADM-03 | Admin kullanıcıyı pasifleştirebilir / aktifleştirebilir. | admin | Y |
 | FR-ADM-04 | Admin rol ve yetki tanımlarını görüntüleyebilir ve güncelleyebilir. | admin | O |
-| FR-ADM-05 | Admin sabit verileri yönetebilir: sektörler, şehirler, üniversiteler (CRUD). | admin | O |
+| FR-ADM-05 | Admin sabit verileri yönetebilir: sektör, üniversite ve yetenek ekler, düzenler, pasifleştirir; şehirleri yalnızca görüntüler (SYS-R5). | admin | O |
 | FR-ADM-06 | Kritik işlemler (rol değişikliği, pasifleştirme, şirket onayı) işlem kaydına (audit log) yazılır. | sistem | O |
 | FR-ADM-07 | Admin işlem kayıtlarını görüntüleyebilir. | admin | D |
 

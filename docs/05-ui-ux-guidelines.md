@@ -73,6 +73,7 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `RoleGate` | Yetki yoksa içeriği gizler (bkz. `06` §5) |
 | `SearchFilterBar` | Arama kutusu + filtre butonu (filtreler bottom sheet'te) |
 | `AppLogo` | Uygulama logosu (beyaz kare içinde mavi mezuniyet kepi) |
+| `FormSheet` | Alttan açılan form düzeni (başlık, hata mesajı, klavye boşluğu); işlem sürerken kapatılamaz |
 | `showAppSnackBar` | İşlem sonucu mesajı; hatada kırmızı |
 
 ### 3.1 Durum Yönetimi Kuralı (NFR-03)
@@ -326,7 +327,7 @@ flowchart TD
 
 ### S24 – Ayarlar
 - Profil bilgisi (ad, e-posta, rol), tema seçimi (sistem / açık / koyu), şifre değiştir, hesabı sil (öğrenci/şirket), uygulama sürümü, **Çıkış yap** (ConfirmDialog).
-- Şifre değiştir ve hesabı sil alttan açılan sayfadadır (`AccountFormSheet`); sunucu hatası sayfanın içinde gösterilir.
+- Şifre değiştir ve hesabı sil alttan açılan sayfadadır (`FormSheet`); sunucu hatası sayfanın içinde gösterilir.
 - Hesap silmede önce mevcut şifre, sonra ConfirmDialog istenir.
 
 ### S25 – Kullanıcı Yönetimi
@@ -337,7 +338,8 @@ flowchart TD
 - Rol listesi; seçilen rolün yetkileri modül × işlem tablosunda checkbox olarak. Sistem rolleri silinemez.
 
 ### S27 – Sabit Veri Yönetimi
-- Sekmeler: Sektörler / Şehirler / Üniversiteler / Yetenekler. Liste + ekle / düzenle / pasifleştir.
+- Sekmeler: Sektörler / Şehirler / Üniversiteler / Yetenekler. Her sekmede arama + liste; ekle / düzenle (`FormSheet`) ve pasifleştir (ConfirmDialog) / aktifleştir.
+- Şehirler salt okunur (SYS-R5). Pasif kayıtlar soluk ve "Pasif" yazısıyla görünür.
 
 ### S28 – İşlem Kayıtları
 - Kronolojik liste: işlem, yapan, hedef, tarih. İşlem türüne göre filtre. Salt okunur.

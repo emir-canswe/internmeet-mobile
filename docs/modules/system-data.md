@@ -13,16 +13,18 @@ FR-ADM-05, FR-SRCH-03
 ## 4. Klasör Yapısı ve Sınıflar
 ```
 features/system_data/
-├── data/   datasources/lookup_remote_data_source · models/  sector_model · city_model · university_model · skill_model
+├── data/   datasources/lookup_remote_data_source · models/lookup_models (dört model)
 │           repositories/lookup_repository_impl
 ├── domain/
-│   ├── entities/  sector · city · university · skill
+│   ├── entities/  lookup_item (ortak üst sınıf) · sector · city · university · skill
 │   ├── repositories/lookup_repository.dart
 │   └── usecases/  get_sectors · get_cities · get_universities · get_skills · save_lookup_item · set_lookup_item_active
 └── presentation/
-    ├── providers/  sectors_provider · cities_provider · universities_provider · skills_provider   # uygulama boyunca önbellekli
+    ├── providers/  lookup_providers              # sectorsProvider, citiesProvider ...; uygulama boyunca önbellekli
+    │               lookup_admin_controller       # kaydet, pasifleştir; bitince önbelleği yeniler
     ├── screens/system_data_screen.dart (S27)
-    └── widgets/  lookup_dropdown · skill_multi_select
+    └── widgets/  lookup_dropdown · skill_multi_select · lookup_picker_sheet     # diğer modüllerin formları kullanır
+                  lookup_list_tab · lookup_form_sheet                           # S27
 tool/
 └── seed/  seed_data.json + seed_firestore.dart      # ilk kurulum verisi (81 il, sektörler, üniversiteler, yetenekler, roller, yetkiler)
 ```
@@ -33,10 +35,10 @@ S27 – sekmeli liste (Sektörler / Şehirler / Üniversiteler / Yetenekler) + e
 ## 6. İş Kuralları
 | # | Kural |
 |---|---|
-| SYS-R1 | Listeler uygulama açılışında bir kez okunur ve Riverpod'da önbelleklenir (`keepAlive`); her formda tekrar sorgulanmaz. |
+| SYS-R1 | Her liste ilk ihtiyaç duyulduğunda bir kez okunur ve uygulama kapanana kadar Riverpod'da önbellekte kalır; her formda tekrar sorgulanmaz. |
 | SYS-R2 | Formlarda yalnızca `isActive == true` kayıtlar gösterilir. |
 | SYS-R3 | Kayıt silinmez, pasifleştirilir (eski ilan/CV kayıtları bozulmasın). |
-| SYS-R4 | Aynı isimde ikinci kayıt eklenemez (büyük/küçük harf duyarsız kontrol). |
+| SYS-R4 | Aynı isimde ikinci kayıt eklenemez (büyük/küçük harf ve i/ı farkı sayılmaz). Aynı isim pasif bir kayıttaysa onu aktifleştirmesi söylenir. |
 | SYS-R5 | Şehirler 81 il olarak seed edilir; admin ekleyemez/silemez, yalnızca görüntüler. |
 | SYS-R6 | Seed script'i idempotent'tir: tekrar çalıştırıldığında var olan kayıtları çoğaltmaz (sabit doküman ID'leri). |
 

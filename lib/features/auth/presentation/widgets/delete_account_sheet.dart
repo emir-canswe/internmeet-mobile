@@ -7,14 +7,14 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
+import '../../../../core/widgets/form_sheet.dart';
 import '../providers/delete_account_controller.dart';
-import 'account_form_sheet.dart';
 
 /// S24 – Hesabı sil (FR-SET-03, AUTH-R7): şifre istenir, ardından onay diyaloğu gösterilir.
 class DeleteAccountSheet extends ConsumerStatefulWidget {
   const DeleteAccountSheet({super.key});
 
-  static Future<void> show(BuildContext context) => AccountFormSheet.show(context, const DeleteAccountSheet());
+  static Future<void> show(BuildContext context) => FormSheet.show(context, const DeleteAccountSheet());
 
   @override
   ConsumerState<DeleteAccountSheet> createState() => _DeleteAccountSheetState();
@@ -60,7 +60,7 @@ class _DeleteAccountSheetState extends ConsumerState<DeleteAccountSheet> {
     final isLoading = ref.watch(deleteAccountControllerProvider).isLoading;
     return Form(
       key: _formKey,
-      child: AccountFormSheet(
+      child: FormSheet(
         title: 'Hesabı sil',
         description: 'Hesabın kalıcı olarak kapanır ve bu hesapla bir daha giriş yapamazsın. '
             'Daha önceki başvuruların ve bilgilerin kayıtlarda kalır.',

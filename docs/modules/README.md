@@ -27,7 +27,7 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 | Kimlik Doğrulama | Bütün ekranları kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. Tema seçimi kalıcı değil |
 | Bildirimler | Yalnızca domain katmanı (sınıflar ve repository arayüzü) |
 | Kullanıcı Yönetimi | Yalnızca işlem kaydının (audit log) domain katmanı |
-| Sabit Veriler | Başlangıç verileri ve yükleme script'i hazır; modül kodu ve ekranı yok |
+| Sabit Veriler | Seçim alanları ve yönetim ekranı kodlandı, testleri geçti; gerçek veritabanı boş olduğu için henüz gerçek veriyle denenmedi |
 | Diğer 8 modül | Henüz başlanmadı |
 
 ## Şablon

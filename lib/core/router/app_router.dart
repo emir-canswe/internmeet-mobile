@@ -7,6 +7,7 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/settings_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/system_data/presentation/screens/system_data_screen.dart';
 import '../session/session.dart';
 import 'app_routes.dart';
 import 'placeholder_screen.dart';
@@ -36,6 +37,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()), // S03
       GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()), // S04
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
+      GoRoute(path: AppRoutes.adminLookups, builder: (_, _) => const SystemDataScreen()), // S27
       for (final entry in _placeholders.entries)
         GoRoute(
           path: entry.key,
@@ -87,6 +89,5 @@ const _placeholders = <String, _ScreenInfo>{
   AppRoutes.notifications: _ScreenInfo('Bildirimler'), // S23
   AppRoutes.adminUsers: _ScreenInfo('Kullanıcı Yönetimi'), // S25
   AppRoutes.adminRoles: _ScreenInfo('Rol ve Yetkiler'), // S26
-  AppRoutes.adminLookups: _ScreenInfo('Sabit Veriler'), // S27
   AppRoutes.adminAuditLogs: _ScreenInfo('İşlem Kayıtları'), // S28
 };

@@ -17,8 +17,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [04](prompts/04-database-implementation.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Gerçek veritabanına yüklemek kaldı |
 | [05](prompts/05-security-rules.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
 | [06](prompts/06-authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Yeni kuralı yüklemek ve gerçek Firebase ile denemek kaldı |
+| [07](prompts/07-system-data.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veriyi yüklemek ve telefonda denemek kaldı |
 
-07 ve sonrasına (CV, şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+08 ve sonrasına (CV, şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -89,7 +90,7 @@ Bu iki modülün yalnızca `domain` katmanı var; veritabanı kodu ve ekranları
 - `firestore.rules`: o gün her şeyi kapatan geçici kural
 - `android/app/build.gradle.kts`: en düşük Android sürümü 7.0 (API 24)
 
-## 25 Aralık – Güvenlik, Firebase bağlantısı, veri script'i ve giriş ekranları (Prompt 05, 02, 04 ve 06)
+## 25 Aralık – Güvenlik, Firebase bağlantısı, veri script'i, giriş ekranları ve sabit veriler (Prompt 05, 02, 04, 06 ve 07)
 
 **1. Güvenlik kurallarını yazdık (05).** Kimin neyi okuyup yazabileceği artık sunucuda kontrol ediliyor.
 - `firestore.rules`: gerçek kurallar
@@ -130,7 +131,14 @@ prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
 **7. Son sürümü telefona (Samsung A24) kurduk.** Uygulama açıldı, giriş ekranı düzgün göründü. Kayıt ve giriş
 **henüz denenmedi**.
 
-**Gün sonu test durumu:** 104 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+**8. Sabit veriler modülünü yazdık (07).** Sektör, şehir, üniversite ve yetenek listeleri.
+- `lookup_dropdown.dart`, `skill_multi_select.dart`: CV, şirket ve ilan formlarında kullanılacak aramalı seçim alanları
+- `system_data_screen.dart`: admin'in listeleri yönettiği ekran; şehirler yalnızca görüntüleniyor
+- `save_lookup_item_use_case.dart`: aynı isimde ikinci kaydı engelliyor
+- `lib/core/utils/turkish_text.dart`: Türkçe harflere uygun arama ve sıralama
+- Gerçek veritabanı hâlâ boş, bu yüzden gerçek veriyle **henüz denenmedi**
+
+**Gün sonu test durumu:** 130 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
 
