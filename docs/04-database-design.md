@@ -395,7 +395,7 @@ erDiagram
 | DB-03 | Başvuru oluşturma atomik | **Batch**: başvuru + ilk `status_history` + `applicationCount + 1` + `visibleToCompanyIds`'e şirket ekleme + şirkete bildirim | FR-APP-01, FR-APP-08 |
 | DB-04 | Durum değişikliği atomik | **Batch**: başvuru `status` + `status_history` kaydı + öğrenciye bildirim | FR-APP-08, FR-NOT-01 |
 | DB-05 | Geçerli durum geçişi | Rules yalnızca izin verilen geçişleri kabul eder (bkz. `01-project-overview.md` §7); `accepted`, `rejected`, `withdrawn` son durumlardır | FR-APP-06 |
-| DB-06 | Rol değiştirilemez | Rules: kullanıcı kendi `users` dokümanında `role`, `isActive`, `companyId` alanlarını değiştiremez | 01 §6.2 |
+| DB-06 | Rol değiştirilemez | Rules: kullanıcı kendi `users` dokümanında `role`, `isActive`, `companyId` alanlarını değiştiremez (istisna: hesap silerken `isActive: false`, AUTH-R7) | 01 §6.2 |
 | DB-07 | Kayıtta rol kısıtı | Rules: `users` oluşturulurken `role` yalnızca `student` veya `company` olabilir | FR-AUTH-01 |
 | DB-08 | Onaysız şirket ilan açamaz | Rules: `internship_postings` `published` yazılırken şirketin `status == 'approved'` olması kontrol edilir | FR-COMP-04 |
 | DB-09 | Süresi geçen ilana başvuru yok | Rules: `request.time < posting.deadline` ve `posting.status == 'published'` | FR-POST-05 |

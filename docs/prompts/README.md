@@ -44,7 +44,7 @@ Her seferinde şu kurallara uy:
 | 03 | [core-infrastructure.md](03-core-infrastructure.md) | 03, 05 | ✅ Tamamlandı |
 | 04 | [database-implementation.md](04-database-implementation.md) | 04 | 🔶 Script hazır, gerçek projeye yükleme 06'dan sonra |
 | 05 | [security-rules.md](05-security-rules.md) | 06 | ✅ Tamamlandı |
-| 06 | [authentication.md](06-authentication.md) | modules/authentication | 🔶 Bölüm 1 kodlandı, telefonda deneme ve Bölüm 2 kaldı |
+| 06 | [authentication.md](06-authentication.md) | modules/authentication | 🔶 Kodlandı; yeni kuralın yüklenmesi ve telefonda deneme kaldı |
 | 07 | [system-data.md](07-system-data.md) | modules/system-data | ⏳ Bekliyor |
 | 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | ⏳ Bekliyor |
 | 09 | [company.md](09-company.md) | modules/company-management | ⏳ Bekliyor |

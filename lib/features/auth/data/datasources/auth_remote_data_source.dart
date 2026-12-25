@@ -26,6 +26,16 @@ class AuthRemoteDataSource {
   Future<String> createAccount(String email, String password) async =>
       (await _auth.createUserWithEmailAndPassword(email: email, password: password)).user!.uid;
 
+  /// Şifreyi doğrular. Firebase, şifre değiştirme ve hesap silmeden önce bunu ister.
+  Future<void> reauthenticate(String password) async {
+    final user = _auth.currentUser!;
+    await user.reauthenticateWithCredential(
+      EmailAuthProvider.credential(email: user.email!, password: password),
+    );
+  }
+
+  Future<void> updatePassword(String newPassword) => _auth.currentUser!.updatePassword(newPassword);
+
   Future<void> deleteCurrentAccount() async => _auth.currentUser?.delete();
 
   Future<void> signOut() => _auth.signOut();
@@ -54,6 +64,15 @@ class AuthRemoteDataSource {
         return data == null ? null : AppUserModel.fromFirestore(uid, data);
       })
       .distinct();
+
+  /// Oturumdaki kullanıcıyı pasif yapar. Transaction kullanılır, çünkü bağlantı koparsa hata verir;
+  /// normal yazma ise sıraya girip kullanıcı vazgeçtikten sonra gönderilebilirdi.
+  Future<void> deactivateCurrentUser() {
+    final doc = _userDoc(_auth.currentUser!.uid);
+    return _firestore.runTransaction((transaction) async {
+      transaction.update(doc, {'isActive': false, 'updatedAt': FieldValue.serverTimestamp()});
+    });
+  }
 
   Future<void> updateLastLogin(String uid) =>
       _userDoc(uid).update({'lastLoginAt': FieldValue.serverTimestamp()});

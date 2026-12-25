@@ -3,7 +3,6 @@ import '../../../../core/utils/result.dart';
 import '../entities/app_user.dart';
 
 /// Kimlik doğrulama işlemlerinin sözleşmesi. Firebase'i bilmez; gerçek kod `data/` katmanındadır.
-/// Şifre değiştirme ve hesap silme, Ayarlar bölümüyle (06 – ikinci bölüm) eklenecek.
 abstract interface class AuthRepository {
   /// Oturum yoksa (veya hesap pasifse) null yayınlar.
   Stream<AppUser?> watchCurrentUser();
@@ -20,4 +19,9 @@ abstract interface class AuthRepository {
   Future<Result<void>> signOut();
 
   Future<Result<void>> sendPasswordReset(String email);
+
+  Future<Result<void>> changePassword({required String current, required String newPassword});
+
+  /// Yeniden kimlik doğrulama için mevcut şifre istenir (AUTH-R7).
+  Future<Result<void>> deleteAccount({required String password});
 }

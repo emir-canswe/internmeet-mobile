@@ -13,6 +13,8 @@ import 'package:internmeet_mobile/core/session/session.dart';
 import 'package:internmeet_mobile/core/utils/result.dart';
 import 'package:internmeet_mobile/features/auth/domain/entities/app_user.dart';
 import 'package:internmeet_mobile/features/auth/domain/repositories/auth_repository.dart';
+import 'package:internmeet_mobile/features/auth/domain/usecases/change_password_use_case.dart';
+import 'package:internmeet_mobile/features/auth/domain/usecases/delete_account_use_case.dart';
 import 'package:internmeet_mobile/features/auth/domain/usecases/send_password_reset_use_case.dart';
 import 'package:internmeet_mobile/features/auth/domain/usecases/sign_in_use_case.dart';
 import 'package:internmeet_mobile/features/auth/domain/usecases/sign_out_use_case.dart';
@@ -69,6 +71,21 @@ class _FakeAuthRepository implements AuthRepository {
     return _fail<void>() ?? const Success(null);
   }
 
+  @override
+  Future<Result<void>> changePassword({required String current, required String newPassword}) async {
+    calls.add('changePassword $current $newPassword');
+    return _fail<void>() ?? const Success(null);
+  }
+
+  @override
+  Future<Result<void>> deleteAccount({required String password}) async {
+    calls.add('deleteAccount $password');
+    if (_fail<void>() case final failure?) return failure;
+    _setUser(null);
+    await Future<void>.delayed(const Duration(milliseconds: 500)); // Auth hesabının silinmesi
+    return const Success(null);
+  }
+
   static AppUser user(AppRole role) =>
       AppUser(uid: 'u1', email: 'ali@test.com', fullName: 'Ali Veli', role: role, isActive: true);
 }
@@ -85,6 +102,8 @@ void main() {
       signUpUseCaseProvider.overrideWithValue(SignUpUseCase(repository)),
       signOutUseCaseProvider.overrideWithValue(SignOutUseCase(repository)),
       sendPasswordResetUseCaseProvider.overrideWithValue(SendPasswordResetUseCase(repository)),
+      changePasswordUseCaseProvider.overrideWithValue(ChangePasswordUseCase(repository)),
+      deleteAccountUseCaseProvider.overrideWithValue(DeleteAccountUseCase(repository)),
       watchCurrentUserUseCaseProvider.overrideWithValue(WatchCurrentUserUseCase(repository)),
     ]);
     addTearDown(container.dispose);
@@ -231,6 +250,67 @@ void main() {
     expect(path(), AppRoutes.login);
   });
 
+  group('Ayarlar', () {
+    testWidgets('tema seçilince uygulamanın teması değişir (FR-SET-01)', (tester) async {
+      await open(tester, AppRoutes.settings, loggedInAs: AppRole.student);
+      ThemeMode? mode() => tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode;
+      expect(mode(), ThemeMode.light);
+      await tapVisible(tester, find.text('Koyu'));
+      expect(mode(), ThemeMode.dark);
+      await tapVisible(tester, find.text('Sistem'));
+      expect(mode(), ThemeMode.system);
+    });
+
+    testWidgets('şifre değiştirme: boş form, hatalı şifre, başarı (FR-SET-02)', (tester) async {
+      await open(tester, AppRoutes.settings, loggedInAs: AppRole.student);
+      await tapVisible(tester, find.text('Şifre değiştir'));
+      await tapVisible(tester, button('Şifreyi Değiştir'));
+      expect(find.text('Şifrenizi girin.'), findsOneWidget);
+      expect(find.text('Şifre en az 8 karakter, harf ve rakam içermelidir.'), findsOneWidget);
+      expect(repository.calls, isEmpty);
+
+      await tester.enterText(field('Mevcut şifre'), 'eski1234');
+      await tester.enterText(field('Yeni şifre'), 'yeni1234');
+      await tester.enterText(field('Yeni şifre tekrar'), 'yeni1234');
+      repository.nextFailure = const AuthFailure('Mevcut şifreniz hatalı.');
+      await tapVisible(tester, button('Şifreyi Değiştir'));
+      expect(find.text('Mevcut şifreniz hatalı.'), findsOneWidget);
+
+      repository.nextFailure = null;
+      await tapVisible(tester, button('Şifreyi Değiştir'));
+      expect(repository.calls.last, 'changePassword eski1234 yeni1234');
+      expect(find.text('Şifreniz değiştirildi.'), findsOneWidget);
+      expect(button('Şifreyi Değiştir'), findsNothing);
+    });
+
+    testWidgets('hesap silme onaysız çalışmaz; silince girişe dönülür (FR-SET-03)', (tester) async {
+      await open(tester, AppRoutes.settings, loggedInAs: AppRole.company);
+      await tapVisible(tester, find.text('Hesabı sil'));
+      await tester.enterText(field('Mevcut şifre'), 'eski1234');
+      await tapVisible(tester, button('Hesabımı Sil'));
+      await tapVisible(tester, find.text('Vazgeç'));
+      expect(repository.calls, isEmpty);
+
+      await tapVisible(tester, button('Hesabımı Sil'));
+      await tapVisible(tester, button('Hesabı sil'));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pumpAndSettle();
+      expect(repository.calls, ['deleteAccount eski1234']);
+      expect(path(), AppRoutes.login);
+      expect(find.text('Hesabınız silindi.'), findsOneWidget);
+      expect(find.text('Hesabı sil'), findsNothing);
+    });
+
+    testWidgets('admin ve kariyer merkezi hesabını buradan silemez', (tester) async {
+      for (final role in [AppRole.admin, AppRole.careerCenter]) {
+        await open(tester, AppRoutes.settings, loggedInAs: role);
+        expect(find.text('Şifre değiştir'), findsOneWidget);
+        expect(find.text('Hesabı sil'), findsNothing, reason: role.code);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+  });
+
   // NFR-04: dar telefon + büyük yazı ve tablet. Taşma olursa Flutter testi kendiliğinden başarısız olur.
   for (final (name, size, scale) in [
     ('360 dp telefon, büyük yazı', const Size(360, 640), 1.5),
@@ -249,6 +329,14 @@ void main() {
         await tester.pumpAndSettle();
         await tapVisible(tester, find.byType(FilledButton)); // hata mesajlarıyla birlikte
         expect(tester.takeException(), isNull, reason: route);
+      }
+
+      await open(tester, AppRoutes.settings, loggedInAs: AppRole.student);
+      for (final (tile, submit) in [('Şifre değiştir', 'Şifreyi Değiştir'), ('Hesabı sil', 'Hesabımı Sil')]) {
+        await tapVisible(tester, find.text(tile));
+        await tapVisible(tester, button(submit));
+        expect(tester.takeException(), isNull, reason: tile);
+        await tapVisible(tester, find.byTooltip('Kapat'));
       }
     });
   }

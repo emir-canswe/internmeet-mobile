@@ -99,6 +99,10 @@ service cloud.firestore {
                     && (isAdmin()
                         || (isSelf(userId) && active()
                             && keeps(['role', 'isActive', 'companyId']))              // DB-06
+                        || (isSelf(userId) && active()                                // hesap silme (AUTH-R7)
+                            && me().role in ['student', 'company']                    // FR-SET-03
+                            && onlyChanges(['isActive', 'updatedAt'])
+                            && request.resource.data.isActive == false)
                         || (isSelf(userId) && hasRole('company')                      // şirket kaydında bir kez
                             && onlyChanges(['companyId', 'updatedAt'])
                             && resource.data.get('companyId', null) == null

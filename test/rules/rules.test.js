@@ -302,6 +302,11 @@ describe('Geçerli akışlar kabul edilir', () => {
       { role: 'career_center', updatedAt: serverTimestamp() }));
     await assertSucceeds(setDoc(doc(as('admin1'), 'sectors/yeni'), { name: 'Yeni', isActive: true, order: 99 }));
   });
+  it('EK-21 öğrenci ve şirket kendi hesabını kapatır (AUTH-R7)', async () => {
+    const close = { isActive: false, updatedAt: serverTimestamp() };
+    await assertSucceeds(updateDoc(doc(as('stu1'), 'users/stu1'), close));
+    await assertSucceeds(updateDoc(doc(as('ownerA'), 'users/ownerA'), close));
+  });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
     await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),
@@ -338,6 +343,14 @@ describe('Kötüye kullanım engellenir', () => {
       status: 'rejected', reviewedBy: 'career1', reviewedAt: serverTimestamp(), updatedAt: serverTimestamp(),
     })));
   it('EK-18 şirket kendini onaylı olarak kaydedemez', () => assertFails(registerCompanyBatch('approved')));
+  it('EK-22 hesap kapatma istisnası başka bir değişikliğe izin vermez (DB-06)', async () => {
+    const at = { updatedAt: serverTimestamp() };
+    await assertFails(updateDoc(doc(as('stu1'), 'users/stu1'), { isActive: false, role: 'admin', ...at }));
+    await assertFails(updateDoc(doc(as('stu1'), 'users/stu1'), { isActive: false }));       // zaman damgası yok
+    await assertFails(updateDoc(doc(as('stu1'), 'users/stu2'), { isActive: false, ...at })); // başkasının hesabı
+    await assertFails(updateDoc(doc(as('career1'), 'users/career1'), { isActive: false, ...at }));
+    await assertFails(updateDoc(doc(as('passive'), 'users/passive'), { isActive: true, ...at })); // geri açamaz
+  });
   it('EK-19 roller silinemez; öğrenci sektör ekleyemez (T-SYS-03)', async () => {
     await assertFails(deleteDoc(doc(as('admin1'), 'roles/student')));
     await assertFails(setDoc(doc(as('stu1'), 'sectors/yeni'), { name: 'Yeni', isActive: true, order: 99 }));

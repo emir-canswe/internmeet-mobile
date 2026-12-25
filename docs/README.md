@@ -16,7 +16,7 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [03](prompts/03-core-infrastructure.md) | Ortak altyapıyı kodladık | Bitti (giriş yönlendirmesinin ekran testi 06'da yazılacak) |
 | [04](prompts/04-database-implementation.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Gerçek veritabanına yüklemek kaldı |
 | [05](prompts/05-security-rules.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
-| [06](prompts/06-authentication.md) | Giriş, kayıt ve şifre sıfırlama ekranlarını yazdık (Bölüm 1) | Gerçek Firebase ile denemek ve Bölüm 2 kaldı |
+| [06](prompts/06-authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Yeni kuralı yüklemek ve gerçek Firebase ile denemek kaldı |
 
 07 ve sonrasına (CV, şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
@@ -114,13 +114,20 @@ Bu iki modülün yalnızca `domain` katmanı var; veritabanı kodu ve ekranları
 - `lib/features/auth/data/`: Firebase ile konuşan kod ve iş kuralları (`auth_repository_impl.dart`)
 - `lib/features/auth/presentation/`: ekranlar; ortak mavi-beyaz düzen `auth_layout.dart`
 - `lib/core/theme/`: beyaz–mavi tema
-- Ayarlar ekranında şimdilik profil bilgisi ve çıkış var
+- Ayarlar ekranına profil bilgisi ve çıkışı koyduk
 - Testler geçti, ama gerçek Firebase ile kayıt ve giriş **henüz denenmedi**
 
 **5. Koddaki açıklama satırlarını Türkçeye çevirdik.** Yalnızca açıklamalar değişti, kod aynı kaldı. Kural ortak
 prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
 
-**Gün sonu test durumu:** 92 Flutter testi ve 40 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+**6. Ayarlar ekranını tamamladık (06, Bölüm 2).**
+- Şifre değiştirme (`change_password_sheet.dart`): önce mevcut şifre doğrulanıyor
+- Hesap silme (`delete_account_sheet.dart`): yalnızca öğrenci ve şirket için; şifre ve onay istiyor
+- Tema seçimi (açık / koyu / sistem): şimdilik uygulama kapanınca açık temaya dönüyor
+- Uygulama sürümü ekranın altında
+- `firestore.rules`: hesap silmek için dar bir izin ekledik. Gerçek projeye **henüz yüklenmedi**
+
+**Gün sonu test durumu:** 104 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
 

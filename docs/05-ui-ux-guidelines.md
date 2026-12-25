@@ -326,6 +326,8 @@ flowchart TD
 
 ### S24 – Ayarlar
 - Profil bilgisi (ad, e-posta, rol), tema seçimi (sistem / açık / koyu), şifre değiştir, hesabı sil (öğrenci/şirket), uygulama sürümü, **Çıkış yap** (ConfirmDialog).
+- Şifre değiştir ve hesabı sil alttan açılan sayfadadır (`AccountFormSheet`); sunucu hatası sayfanın içinde gösterilir.
+- Hesap silmede önce mevcut şifre, sonra ConfirmDialog istenir.
 
 ### S25 – Kullanıcı Yönetimi
 - Arama + rol filtresi; kart: ad, e-posta, rol chip'i, aktif/pasif.

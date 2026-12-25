@@ -17,7 +17,7 @@ class StartupErrorApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.light, // varsayılan beyaz–mavi (05 §2.1); tema seçimi Ayarlar'a eklenecek (FR-SET-01)
+      themeMode: ThemeMode.light, // varsayılan beyaz–mavi (05 §2.1)
       home: Scaffold(
         body: ErrorView(
           message: 'Uygulama başlatılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',

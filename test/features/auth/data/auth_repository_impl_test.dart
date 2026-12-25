@@ -18,7 +18,7 @@ const _student = AppUserModel(
 const _passive = AppUserModel(
   uid: 'u1', email: 'ali@test.com', fullName: 'Ali Veli', role: AppRole.student, isActive: false);
 
-/// İş kuralları: authentication.md §6 (AUTH-R1..R6).
+/// İş kuralları: authentication.md §6 (AUTH-R1..R7).
 void main() {
   late _MockRemote remote;
   late AuthRepositoryImpl repository;
@@ -105,6 +105,75 @@ void main() {
     test('hatalı şifre → "E-posta veya şifre hatalı." (T-AUTH-04)', () async {
       when(() => remote.signIn(any(), any())).thenThrow(FirebaseAuthException(code: 'invalid-credential'));
       expect(failureOf(await signIn())?.message, 'E-posta veya şifre hatalı.');
+    });
+  });
+
+  group('Şifre değiştirme (FR-SET-02)', () {
+    Future<Result<Object?>> change() => repository.changePassword(current: 'eski1234', newPassword: 'yeni1234');
+
+    test('önce mevcut şifre doğrulanır, sonra yenisi yazılır', () async {
+      when(() => remote.reauthenticate(any())).thenAnswer((_) async {});
+      when(() => remote.updatePassword(any())).thenAnswer((_) async {});
+      expect(failureOf(await change()), isNull);
+      verifyInOrder([() => remote.reauthenticate('eski1234'), () => remote.updatePassword('yeni1234')]);
+    });
+
+    test('mevcut şifre hatalıysa şifre değişmez', () async {
+      when(() => remote.reauthenticate(any())).thenThrow(FirebaseAuthException(code: 'invalid-credential'));
+      expect(failureOf(await change()), const AuthFailure('Mevcut şifreniz hatalı.'));
+      verifyNever(() => remote.updatePassword(any()));
+    });
+  });
+
+  group('Hesap silme (FR-SET-03, AUTH-R7)', () {
+    Future<Result<Object?>> delete() => repository.deleteAccount(password: 'eski1234');
+    setUp(() {
+      when(() => remote.reauthenticate(any())).thenAnswer((_) async {});
+      when(() => remote.deactivateCurrentUser()).thenAnswer((_) async {});
+    });
+
+    test('sıra: şifre → pasifleştir → Auth hesabını sil', () async {
+      expect(failureOf(await delete()), isNull);
+      verifyInOrder([
+        () => remote.reauthenticate('eski1234'),
+        () => remote.deactivateCurrentUser(),
+        () => remote.deleteCurrentAccount(),
+      ]);
+    });
+
+    test('şifre hatalıysa hiçbir şey silinmez', () async {
+      when(() => remote.reauthenticate(any())).thenThrow(FirebaseAuthException(code: 'wrong-password'));
+      expect(failureOf(await delete()), const AuthFailure('Mevcut şifreniz hatalı.'));
+      verifyNever(() => remote.deactivateCurrentUser());
+      verifyNever(() => remote.deleteCurrentAccount());
+    });
+
+    test('pasifleştirilemezse Auth hesabı silinmez', () async {
+      when(() => remote.deactivateCurrentUser())
+          .thenThrow(FirebaseException(plugin: 'cloud_firestore', code: 'unavailable'));
+      expect(failureOf(await delete()), isA<NetworkFailure>());
+      verifyNever(() => remote.deleteCurrentAccount());
+    });
+
+    test('Auth hesabı silinemezse oturum kapatılır ve durum söylenir', () async {
+      when(() => remote.deleteCurrentAccount()).thenThrow(FirebaseAuthException(code: 'network-request-failed'));
+      expect(failureOf(await delete()), isA<ServerFailure>());
+      verify(() => remote.signOut()).called(1);
+    });
+
+    test('pasifleşme bildirimi gelince oturum, hesap silinmeden kapatılmaz', () async {
+      final docs = StreamController<AppUserModel?>();
+      when(() => remote.watchUid()).thenAnswer((_) => Stream.value('u1'));
+      when(() => remote.watchUser('u1')).thenAnswer((_) => docs.stream);
+      final sub = repository.watchCurrentUser().listen((_) {});
+      addTearDown(sub.cancel);
+      when(() => remote.deactivateCurrentUser()).thenAnswer((_) async {
+        docs.add(_passive);
+        await pumpEventQueue();
+      });
+      expect(failureOf(await delete()), isNull);
+      verify(() => remote.deleteCurrentAccount()).called(1);
+      verifyNever(() => remote.signOut());
     });
   });
 

@@ -105,7 +105,8 @@ E-posta + şifre → signInWithEmailAndPassword
 | audit_logs | C R | C | – | – | – |
 | app_settings | C R U | R | R | R | – |
 
-\* Kendi dokümanında `role`, `isActive`, `companyId`, `email`, `createdAt` alanlarını değiştiremez.
+\* Kendi dokümanında `role`, `isActive`, `companyId`, `email`, `createdAt` alanlarını değiştiremez. Tek istisna: öğrenci
+ve şirket hesabını silerken `isActive`'i `false` yapabilir (AUTH-R7), geri açamaz.
 \*\* Yalnızca öğrencinin `visibleToCompanyIds` listesinde kendi şirketi varsa.
 
 > Hiçbir rol `users`, `companies`, `applications`, `audit_logs` dokümanlarını fiziksel olarak silemez
@@ -270,6 +271,10 @@ service cloud.firestore {
                     && (isAdmin()
                         || (isSelf(userId) && active()
                             && keeps(['role', 'isActive', 'companyId']))              // DB-06
+                        || (isSelf(userId) && active()                                // hesap silme (AUTH-R7)
+                            && me().role in ['student', 'company']                    // FR-SET-03
+                            && onlyChanges(['isActive', 'updatedAt'])
+                            && request.resource.data.isActive == false)
                         || (isSelf(userId) && hasRole('company')                      // şirket kaydında bir kez
                             && onlyChanges(['companyId', 'updatedAt'])
                             && resource.data.get('companyId', null) == null

@@ -24,6 +24,8 @@ class AppTheme {
     onPrimary: Colors.white,
     primaryContainer: const Color(0xFFDCE8FF),
     onPrimaryContainer: const Color(0xFF0A2A6B),
+    secondaryContainer: const Color(0xFFDCE8FF),
+    onSecondaryContainer: const Color(0xFF0A2A6B),
     surface: Colors.white,
     onSurface: const Color(0xFF0F1E3D),
     onSurfaceVariant: const Color(0xFF4A5B7C),

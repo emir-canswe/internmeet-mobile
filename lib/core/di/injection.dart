@@ -5,6 +5,8 @@ import 'package:get_it/get_it.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/change_password_use_case.dart';
+import '../../features/auth/domain/usecases/delete_account_use_case.dart';
 import '../../features/auth/domain/usecases/send_password_reset_use_case.dart';
 import '../../features/auth/domain/usecases/sign_in_use_case.dart';
 import '../../features/auth/domain/usecases/sign_out_use_case.dart';
@@ -32,5 +34,7 @@ void _registerAuth() {
     ..registerLazySingleton(() => SignUpUseCase(sl()))
     ..registerLazySingleton(() => SignOutUseCase(sl()))
     ..registerLazySingleton(() => SendPasswordResetUseCase(sl()))
+    ..registerLazySingleton(() => ChangePasswordUseCase(sl()))
+    ..registerLazySingleton(() => DeleteAccountUseCase(sl()))
     ..registerLazySingleton(() => WatchCurrentUserUseCase(sl()));
 }

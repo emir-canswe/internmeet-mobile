@@ -8,6 +8,12 @@ import 'failure.dart';
 class FirebaseErrorMapper {
   const FirebaseErrorMapper._();
 
+  static const _wrongCredentialCodes = {'invalid-credential', 'wrong-password', 'user-not-found'};
+
+  /// Şifre hatalı mı? Ayarlar'da e-posta sorulmadığı için orada farklı bir mesaj gösterilir.
+  static bool isWrongCredential(Object error) =>
+      error is FirebaseAuthException && _wrongCredentialCodes.contains(error.code);
+
   static Failure map(Object error) {
     if (error is Failure) return error;
     if (error is FirebaseAuthException) return _fromCode(error.code);

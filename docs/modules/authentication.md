@@ -27,8 +27,8 @@ features/auth/
 │       ├── sign_up_use_case.dart
 │       ├── sign_out_use_case.dart
 │       ├── send_password_reset_use_case.dart
-│       ├── change_password_use_case.dart             # Bölüm 2'de yazılacak
-│       ├── delete_account_use_case.dart              # Bölüm 2'de yazılacak
+│       ├── change_password_use_case.dart
+│       ├── delete_account_use_case.dart
 │       └── watch_current_user_use_case.dart          # Stream<AppUser?>
 └── presentation/
     ├── providers/
@@ -36,9 +36,12 @@ features/auth/
     │   ├── auth_use_case_providers.dart              # get_it'teki use case'leri Riverpod'a açar
     │   ├── sign_in_controller.dart                   # AsyncNotifier
     │   ├── sign_up_controller.dart
-    │   └── forgot_password_controller.dart
+    │   ├── forgot_password_controller.dart
+    │   ├── change_password_controller.dart
+    │   └── delete_account_controller.dart
     ├── screens/  splash_screen · login_screen · register_screen · forgot_password_screen · settings_screen
     └── widgets/  auth_layout · auth_switch_link · role_selector · kvkk_consent_field
+                  account_form_sheet · change_password_sheet · delete_account_sheet
 ```
 
 `AuthRepository` arayüzü:
@@ -51,7 +54,7 @@ abstract interface class AuthRepository {
   Future<Result<void>> signOut();
   Future<Result<void>> sendPasswordReset(String email);
   Future<Result<void>> changePassword({required String current, required String newPassword});
-  Future<Result<void>> deleteAccount();
+  Future<Result<void>> deleteAccount({required String password});  // AUTH-R7: yeniden doğrulama
 }
 ```
 
@@ -100,3 +103,6 @@ Firebase hata kodu eşlemesi: `06` §1.6 → `core/errors/firebase_error_mapper.
 | T-AUTH-06 | Giriş yapmamış kullanıcı `/home`'a gider → `/login`'e yönlenir | widget |
 | T-AUTH-07 | Öğrenci `/admin/users`'a gider → `/home`'a yönlenir | widget |
 | T-AUTH-08 | Login ekranında boş form gönderilir → alan hataları görünür | widget |
+| T-AUTH-09 | Şifre değiştirme: mevcut şifre hatalı → "Mevcut şifreniz hatalı.", şifre değişmez | unit + widget |
+| T-AUTH-10 | Hesap silme sırası: şifre → `isActive: false` → Auth hesabı; bir adım başarısızsa sonraki çalışmaz | unit |
+| T-AUTH-11 | Hesap silme onaysız çalışmaz; silince giriş ekranı açılır; admin ve kariyer merkezinde görünmez | widget |
