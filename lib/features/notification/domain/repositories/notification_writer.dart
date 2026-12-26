@@ -6,5 +6,5 @@ import '../entities/app_notification.dart';
 abstract interface class NotificationWriter {
   /// Bildirimi ana işlemin batch'ine ekler; commit'i çağıran taraf yapar.
   /// Bildirim yazılamazsa ana işlem de yazılmaz (notification.md §8).
-  void addToBatch(BatchWriter batch, AppNotification notification);
+  void addToBatch(WriteOperations batch, AppNotification notification);
 }

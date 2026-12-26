@@ -32,10 +32,27 @@ kısmı burası, kontenjan ve durum kurallarına çok dikkat et.
 ```
 
 ## Kabul Kriterleri
-- [ ] Başvuru sonrası Firestore'da: başvuru, history, `applicationCount+1`, `visibleToCompanyIds`, şirket bildirimi
-- [ ] Kontenjanı 1 olan ilanda ikinci kabul "Kontenjan dolu" hatası veriyor ve ilan `closed`
-- [ ] Şirket, öğrencinin CV'sini S19'da görüyor
-- [ ] T-APP-01..08 geçti; rules testleri (AT-07..AT-15) hâlâ geçiyor
+_Testler ve emülatörle doğrulandı; gerçek Firebase'de henüz denenmedi._
+- [x] Başvuru sonrası Firestore'da: başvuru, history, `applicationCount+1`, `visibleToCompanyIds`, şirket bildirimi
+- [x] Kontenjanı 1 olan ilanda ikinci kabul "Kontenjan dolu" hatası veriyor ve ilan `closed`
+- [x] Şirket, öğrencinin CV'sini S19'da görüyor
+- [x] T-APP-01..08 geçti; rules testleri (AT-07..AT-15) hâlâ geçiyor
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-26
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 296 Flutter testi ve 53 güvenlik kuralı testi (4'ü yeni: EK-30..33) geçti, kod analizi temiz, Android
+  derlemesi başarılı. Gerçek Firebase'de **henüz denenmedi**; telefon bağlı olmadığı için bu sürüm kurulmadı.
+- **Oluşan dosyalar:** `lib/features/application/`, `lib/core/data/firestore_transaction_runner.dart`,
+  `lib/core/widgets/bottom_action_bar.dart`; testler `test/features/application/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - Yalnızca kabul değil, başvuru, durum değiştirme ve geri çekme de transaction ile yazılıyor. Böylece ekrandaki bilgi
+    eskimişse yanlış kayıt oluşmuyor.
+  - `applicationId(...)` ayrı fonksiyon değil, `Application.idOf(postingId, studentId)`.
+  - "Zaten başvurdunuz" kontrolü ID ile okuyarak değil sorguyla yapılıyor; güvenlik kuralı olmayan dokümanı okutmuyor.
+  - `ApplyButton` ilan modülünden başvuru modülüne taşındı ve router'da veriliyor; ilan modülü başvuru modülünü tanımıyor.
+  - Durum filtresi okunan liste üzerinde uygulanıyor; yeni bileşik indeks gerekmedi. Liste 50'şer büyüyor.
+- **Sonraki prompt'a kalan (12):** "Mülakata çağır" şimdilik yalnızca durumu `interview` yapıyor; S20 (mülakat planlama)
+  bu butona bağlanacak. Bildirimler yazılıyor ama ekranı 13'te.
+- **Dokümanda yapılan güncellemeler:** `modules/application.md` §4, §6; `modules/README.md`

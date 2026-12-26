@@ -21,8 +21,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [08](prompts/08-student-cv.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [09](prompts/09-company.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [10](prompts/10-posting.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
+| [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
 
-11 ve sonrasına (başvuru, mülakat, bildirim ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+12 ve sonrasına (mülakat, bildirim ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -143,7 +144,7 @@ prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
 
 **Gün sonu test durumu:** 130 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
-## 26 Aralık – Öğrenci CV'si, şirket yönetimi ve staj ilanları (Prompt 08, 09 ve 10)
+## 26 Aralık – Öğrenci CV'si, şirket yönetimi, staj ilanları ve başvurular (Prompt 08–11)
 
 **1. Öğrenci CV'si (08).** Öğrencinin CV'sini formlarla doldurduğu ekranları yazdık: kişisel bilgiler, eğitim, deneyim, yetenek,
 sertifika ve dil. Ekranın üstünde doluluk yüzdesi ve başvuru için eksik olanlar görünüyor.
@@ -154,7 +155,7 @@ Hepsi `lib/features/student_cv/` içinde:
 - `save_cv_item_use_case.dart`: beş bölümün kaydını tek sınıfla yapıyor
 - `cv_repository_impl.dart`: altı ayrı Firestore kaynağını tek CV'de birleştiriyor
 - `cv_profile_screen.dart`, `cv_section_form_screen.dart`: CV ekranı ve bölüm formları
-- `cv_readonly_view.dart`: şirketin göreceği, değiştirilemeyen CV (ekrana 11'de bağlanacak)
+- `cv_readonly_view.dart`: şirketin göreceği, değiştirilemeyen CV (11'de Aday Detayı ekranına bağlandı)
 - `lib/core/localization/turkish_date_picker_localizations.dart`: takvimi Türkçe gösteriyor
 
 **2. Şirket yönetimi (09).** Şirket yetkilisi bilgilerini girip onaya gönderiyor; kariyer merkezi onaylıyor ya da
@@ -166,8 +167,7 @@ gerekçesiyle reddediyor; reddedilen şirket düzeltip tekrar gönderebiliyor. H
 - `company_public_screen.dart`: herkese açık şirket sayfası
 
 **3. Staj ilanları (10).** Şirket ilan hazırlayıp yayınlıyor, kapatıyor ya da siliyor. Herkes ilanları arayıp filtreleyebiliyor,
-öğrenci ilan kaydedebiliyor, kariyer merkezi uygunsuz ilanı kaldırabiliyor. "Başvur" butonu görünüyor ama başvuru işlemi
-**henüz yok** (11'de yazılacak). Hepsi `lib/features/posting/` içinde:
+öğrenci ilan kaydedebiliyor, kariyer merkezi uygunsuz ilanı kaldırabiliyor. Hepsi `lib/features/posting/` içinde:
 - `posting.dart`: ilan başvuruya açık mı, kaç kişilik yer kaldı; bu hesaplar yalnızca burada
 - `posting_validators.dart`: başlık, süre, kontenjan ve son başvuru tarihi kontrolleri
 - `posting_repository_impl.dart`: ilan listesini 20'şer getiriyor; durumu ve şirketin ilan sayısını birlikte yazıyor
@@ -179,13 +179,26 @@ gerekçesiyle reddediyor; reddedilen şirket düzeltip tekrar gönderebiliyor. H
 `firestore.rules`'a bir kural ekledik: kariyer merkezinin kaldırdığı ilan yeniden yayınlanamaz. Gerçek projeye
 **henüz yüklenmedi**.
 
-**Telefonda gördüğümüz:** Son sürüm telefona kuruldu ve öğrenci hesabıyla giriş yapıldığını gördük; yani giriş gerçek
+**4. Başvurular (11).** Öğrenci ilana ön yazıyla başvuruyor, başvurusunun durumunu izliyor ve geri çekebiliyor. Şirket gelen
+başvuruları filtreliyor, adayın CV'sini görüyor; incelemeye alıyor, mülakata çağırıyor, kabul ediyor ya da gerekçeyle
+reddediyor. Hepsi `lib/features/application/` içinde:
+- `application_status_policy.dart`: hangi durumdan hangisine geçilebilir; butonlar ve kaydetme aynı tabloya bakıyor
+- `application.dart`: başvuru ID'sini ilan ve öğrenciden üretiyor; aynı ilana ikinci başvuru bu yüzden mümkün değil
+- `application_repository_impl.dart`: başvuru, kabul ve geri çekmeyi "ya hepsi ya hiçbiri" yazıyor; kabulde kontenjanı aynı
+  işlemin içinde kontrol ediyor, son kontenjan dolunca ilanı kapatıyor
+- `my_applications_screen.dart`, `application_detail_screen.dart`: öğrencinin başvuruları ve durum geçmişi
+- `company_applications_screen.dart`, `applicant_detail_screen.dart`: şirketin gelen başvuruları ve aday sayfası
+- `lib/core/data/firestore_transaction_runner.dart`: "önce oku, sonra yaz" işlemlerini çalıştırıyor
+
+"Mülakata çağır" şimdilik yalnızca durumu değiştiriyor; tarih ve yer girilen mülakat ekranı 12'de yazılacak.
+
+**Telefonda gördüğümüz:** 10'a kadar olan sürüm telefona kuruldu ve öğrenci hesabıyla giriş yapıldığını gördük; yani giriş gerçek
 Firebase ile çalışıyor.
 
-**Kalan:** Üçü de gerçek Firebase ile **henüz denenmedi**. Şehir, sektör ve üniversite listeleri gerçek veritabanında
-olmadığı için önce başlangıç verileri yüklenmeli.
+**Kalan:** Dördü de gerçek Firebase ile **henüz denenmedi**. Şehir, sektör ve üniversite listeleri gerçek veritabanında
+olmadığı için önce başlangıç verileri yüklenmeli. 11'i içeren sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
 
-**Gün sonu test durumu:** 263 Flutter testi ve 49 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+**Gün sonu test durumu:** 296 Flutter testi ve 53 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
 

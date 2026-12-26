@@ -4,5 +4,5 @@ import '../entities/audit_log.dart';
 /// Denetim kaydı yazma sözleşmesi – docs/modules/user-management.md (USR-R1, USR-R2).
 abstract interface class AuditLogRepository {
   /// Kaydı ana işlemin batch'ine ekler (ör. rol değişikliği + log aynı anda yazılır).
-  void addToBatch(BatchWriter batch, AuditLog log);
+  void addToBatch(WriteOperations batch, AuditLog log);
 }

@@ -8,6 +8,6 @@ class AuditLogRepositoryImpl implements AuditLogRepository {
   const AuditLogRepositoryImpl();
 
   @override
-  void addToBatch(BatchWriter batch, AuditLog log) =>
+  void addToBatch(WriteOperations batch, AuditLog log) =>
       batch.set(FirestoreCollections.auditLogs, null, auditLogToFirestore(log));
 }

@@ -13,9 +13,13 @@ import '../widgets/save_posting_button.dart';
 
 /// S07 – İlan Detayı.
 class PostingDetailScreen extends ConsumerWidget {
-  const PostingDetailScreen({super.key, required this.postingId});
+  const PostingDetailScreen({super.key, required this.postingId, required this.applyButtonBuilder});
 
   final String postingId;
+
+  /// "Başvur" butonu. Başvuru modülünden gelir ve router'da verilir; böylece ilan modülü başvuru
+  /// modülüne bağımlı olmaz (Dependency Inversion).
+  final Widget Function(Posting posting) applyButtonBuilder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,7 +46,7 @@ class PostingDetailScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            PostingActionBar(posting: posting),
+            PostingActionBar(posting: posting, applyButtonBuilder: applyButtonBuilder),
           ],
         ),
       ),

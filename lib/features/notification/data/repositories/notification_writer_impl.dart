@@ -8,6 +8,6 @@ class NotificationWriterImpl implements NotificationWriter {
   const NotificationWriterImpl();
 
   @override
-  void addToBatch(BatchWriter batch, AppNotification notification) =>
+  void addToBatch(WriteOperations batch, AppNotification notification) =>
       batch.set(FirestoreCollections.notifications, null, notificationToFirestore(notification));
 }

@@ -99,6 +99,20 @@ final sampleProfile = StudentProfile(
   grade: 3,
 );
 
+/// CV'si başvuruya hazır öğrenci.
+final completeProfile = StudentProfile(
+  userId: 'u1',
+  fullName: 'Ali Veli',
+  phone: '05551112233',
+  birthDate: DateTime(2004, 1, 15),
+  cityId: '06',
+  universityId: 'uni_odtu',
+  department: 'Bilgisayar Mühendisliği',
+  grade: 3,
+  completionRate: 80,
+  isCvComplete: true,
+);
+
 final sampleEducation = Education(
   id: 'e1',
   schoolName: 'ODTÜ',

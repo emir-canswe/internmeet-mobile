@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/application/presentation/screens/applicant_detail_screen.dart';
+import '../../features/application/presentation/screens/application_detail_screen.dart';
+import '../../features/application/presentation/screens/company_applications_screen.dart';
+import '../../features/application/presentation/screens/my_applications_screen.dart';
+import '../../features/application/presentation/widgets/apply_button.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -64,7 +69,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.postings, builder: (_, _) => const PostingListScreen()), // S06
       GoRoute(
         path: AppRoutes.postingDetail, // S07
-        builder: (_, state) => PostingDetailScreen(postingId: state.pathParameters['id']!),
+        builder: (_, state) => PostingDetailScreen(
+          postingId: state.pathParameters['id']!,
+          applyButtonBuilder: (posting) => ApplyButton(posting: posting),
+        ),
       ),
       GoRoute(path: AppRoutes.savedPostings, builder: (_, _) => const SavedPostingsScreen()), // S13
       GoRoute(path: AppRoutes.companyPostings, builder: (_, _) => const CompanyPostingsScreen()), // S16
@@ -72,6 +80,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.postingEdit, // S17
         builder: (_, state) => PostingFormScreen(postingId: state.pathParameters['id']),
+      ),
+      GoRoute(path: AppRoutes.myApplications, builder: (_, _) => const MyApplicationsScreen()), // S11
+      GoRoute(
+        path: AppRoutes.applicationDetail, // S12
+        builder: (_, state) => ApplicationDetailScreen(applicationId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.companyApplications, // S18
+        builder: (_, state) {
+          final postingId = state.uri.queryParameters['ilan'];
+          return CompanyApplicationsScreen(key: ValueKey(postingId), postingId: postingId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.applicantDetail, // S19
+        builder: (_, state) => ApplicantDetailScreen(applicationId: state.pathParameters['applicationId']!),
       ),
       GoRoute(path: AppRoutes.companyApprovals, builder: (_, _) => const CompanyApprovalsScreen()), // S21
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
@@ -113,11 +137,7 @@ class _ScreenInfo {
 /// Henüz yazılmamış ekranlar – docs/05 §6. Modüller yazıldıkça buradan çıkıp yukarıdaki listeye geçer.
 const _placeholders = <String, _ScreenInfo>{
   AppRoutes.home: _ScreenInfo('Ana Sayfa'), // S05
-  AppRoutes.myApplications: _ScreenInfo('Başvurularım'), // S11
-  AppRoutes.applicationDetail: _ScreenInfo('Başvuru Detayı', showNavigation: false), // S12
   AppRoutes.myInterviews: _ScreenInfo('Mülakatlarım'), // S14
-  AppRoutes.companyApplications: _ScreenInfo('Gelen Başvurular'), // S18
-  AppRoutes.applicantDetail: _ScreenInfo('Aday Detayı', showNavigation: false), // S19
   AppRoutes.interviewNew: _ScreenInfo('Mülakat Planla', showNavigation: false), // S20
   AppRoutes.interviewEdit: _ScreenInfo('Mülakatı Düzenle', showNavigation: false), // S20
   AppRoutes.reports: _ScreenInfo('Raporlar'), // S22

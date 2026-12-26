@@ -411,6 +411,42 @@ describe('Geçerli akışlar kabul edilir', () => {
     await assertFails(getDocs(collection(as('stu2'), 'users/stu1/saved_postings')));
     await assertSucceeds(deleteDoc(doc(as('stu1'), path)));
   });
+  it('EK-30 öğrenci başvurmadan önce ilanı, şirketi ve eski başvurusunu okuyabilir', async () => {
+    const mine = (uid, studentId) => getDocs(query(collection(as(uid), 'applications'),
+      where('studentId', '==', studentId), where('postingId', '==', 'postA'), limit(1)));
+    assert.equal((await assertSucceeds(mine('stu1', 'stu1'))).size, 0);
+    await assertFails(mine('stu1', 'stu2'));
+    await assertSucceeds(getDoc(doc(as('stu1'), 'internship_postings/postA')));
+    await assertSucceeds(getDoc(doc(as('stu1'), 'companies/compA')));
+    await assertSucceeds(applyBatch('stu1'));
+    assert.equal((await assertSucceeds(mine('stu1', 'stu1'))).size, 1);
+  });
+  it('EK-31 şirket ilana göre süzer; companyId koşulu olmayan sorgu reddedilir', async () => {
+    const apps = collection(as('ownerB'), 'applications');
+    const newest = [orderBy('createdAt', 'desc'), limit(50)];
+    await assertSucceeds(getDocs(query(apps, where('companyId', '==', 'compB'), where('postingId', '==', 'postB'), ...newest)));
+    await assertFails(getDocs(query(apps, where('postingId', '==', 'postB'), ...newest)));
+  });
+  it('EK-32 son kontenjan: kabul + ilan kapanır + yayındaki ilan sayısı azalır (POST-R3, POST-R6)', async () => {
+    await patch('applications/postB_stu2', { status: 'reviewing' });
+    await patch('internship_postings/postB', { quota: 1 });
+    await patch('companies/compB', { activePostingCount: 1 });
+    const db = as('ownerB');
+    const b = writeBatch(db);
+    b.update(doc(db, 'applications/postB_stu2'), { status: 'accepted', updatedAt: serverTimestamp() });
+    b.set(doc(collection(db, 'applications/postB_stu2/status_history')), { fromStatus: 'reviewing',
+      toStatus: 'accepted', changedBy: 'ownerB', changedByRole: 'company', note: null, changedAt: serverTimestamp() });
+    b.update(doc(db, 'internship_postings/postB'),
+      { acceptedCount: 1, status: 'closed', closedReason: 'quota_full', updatedAt: serverTimestamp() });
+    b.update(doc(db, 'companies/compB'), { activePostingCount: increment(-1), updatedAt: serverTimestamp() });
+    await assertSucceeds(b.commit());
+  });
+  it('EK-33 öğrenci geri çekerken kendi planlanmış mülakatlarını sorgular', async () => {
+    const scheduled = (uid) => getDocs(query(collection(as(uid), 'interviews'), where('studentId', '==', 'stu2'),
+      where('applicationId', '==', 'postB_stu2'), where('status', '==', 'scheduled')));
+    await assertSucceeds(scheduled('stu2'));
+    await assertFails(scheduled('stu1'));
+  });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
     await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),

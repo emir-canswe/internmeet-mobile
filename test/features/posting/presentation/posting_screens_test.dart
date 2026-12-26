@@ -7,6 +7,8 @@ import 'package:internmeet_mobile/core/errors/failure.dart';
 import 'package:internmeet_mobile/core/router/app_router.dart';
 import 'package:internmeet_mobile/core/router/app_routes.dart';
 import 'package:internmeet_mobile/core/session/session.dart';
+import 'package:internmeet_mobile/features/application/domain/usecases/watch_my_applications_use_case.dart';
+import 'package:internmeet_mobile/features/application/presentation/providers/application_providers.dart';
 import 'package:internmeet_mobile/features/auth/domain/entities/app_user.dart';
 import 'package:internmeet_mobile/features/auth/presentation/providers/current_user_provider.dart';
 import 'package:internmeet_mobile/features/company/domain/entities/company_status.dart';
@@ -34,6 +36,7 @@ import 'package:internmeet_mobile/features/system_data/domain/usecases/get_secto
 import 'package:internmeet_mobile/features/system_data/domain/usecases/get_skills_use_case.dart';
 import 'package:internmeet_mobile/features/system_data/presentation/providers/lookup_providers.dart';
 
+import '../../application/fake_application_repository.dart';
 import '../../company/fake_company_repository.dart';
 import '../../system_data/fake_lookup_repository.dart';
 import '../fake_posting_repository.dart';
@@ -85,6 +88,8 @@ void main() {
       currentUserProvider.overrideWith((ref) => Stream.value(user)),
       watchMyCompanyUseCaseProvider.overrideWithValue(WatchMyCompanyUseCase(companies)),
       myCvProvider.overrideWith((ref) => Stream.value(StudentCv(profile: profile))),
+      watchMyApplicationsUseCaseProvider
+          .overrideWithValue(WatchMyApplicationsUseCase(FakeApplicationRepository())),
       getSectorsUseCaseProvider.overrideWithValue(GetSectorsUseCase(lookups)),
       getCitiesUseCaseProvider.overrideWithValue(GetCitiesUseCase(lookups)),
       getSkillsUseCaseProvider.overrideWithValue(GetSkillsUseCase(lookups)),

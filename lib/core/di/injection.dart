@@ -2,6 +2,15 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../features/application/data/datasources/application_remote_data_source.dart';
+import '../../features/application/data/repositories/application_repository_impl.dart';
+import '../../features/application/domain/repositories/application_repository.dart';
+import '../../features/application/domain/usecases/apply_to_posting_use_case.dart';
+import '../../features/application/domain/usecases/change_application_status_use_case.dart';
+import '../../features/application/domain/usecases/watch_application_detail_use_case.dart';
+import '../../features/application/domain/usecases/watch_company_applications_use_case.dart';
+import '../../features/application/domain/usecases/watch_my_applications_use_case.dart';
+import '../../features/application/domain/usecases/withdraw_application_use_case.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -61,6 +70,7 @@ import '../../features/system_data/domain/usecases/set_lookup_item_active_use_ca
 import '../../features/user_management/data/repositories/audit_log_repository_impl.dart';
 import '../../features/user_management/domain/repositories/audit_log_repository.dart';
 import '../data/firestore_batch_writer.dart';
+import '../data/firestore_transaction_runner.dart';
 import '../utils/batch_writer.dart';
 
 /// Uygulamadaki nesnelerin kayıt yeri. Gerçek sınıflar burada kaydedilir; onları kullanan kod yalnızca
@@ -73,6 +83,7 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
   // Factory: her toplu yazma kendi BatchWriter'ını kullanır.
   sl.registerFactory<BatchWriter>(() => FirestoreBatchWriter(sl()));
+  sl.registerLazySingleton<TransactionRunner>(() => FirestoreTransactionRunner(sl()));
 
   // Diğer modüllerin toplu yazmalarına bildirim ve işlem kaydı ekleyen sınıflar
   sl.registerLazySingleton<NotificationWriter>(() => const NotificationWriterImpl());
@@ -84,6 +95,7 @@ Future<void> configureDependencies() async {
   _registerStudentCv();
   _registerCompany();
   _registerPosting();
+  _registerApplication();
 }
 
 void _registerAuth() {
@@ -155,4 +167,16 @@ void _registerPosting() {
     ..registerLazySingleton(() => UpdatePostingUseCase(sl()))
     ..registerLazySingleton(() => WatchCompanyPostingsUseCase(sl()))
     ..registerLazySingleton(() => WatchSavedPostingsUseCase(sl()));
+}
+
+void _registerApplication() {
+  sl
+    ..registerLazySingleton(() => ApplicationRemoteDataSource(sl()))
+    ..registerLazySingleton<ApplicationRepository>(() => ApplicationRepositoryImpl(sl(), sl(), sl()))
+    ..registerLazySingleton(() => ApplyToPostingUseCase(sl()))
+    ..registerLazySingleton(() => ChangeApplicationStatusUseCase(sl()))
+    ..registerLazySingleton(() => WatchApplicationDetailUseCase(sl()))
+    ..registerLazySingleton(() => WatchCompanyApplicationsUseCase(sl()))
+    ..registerLazySingleton(() => WatchMyApplicationsUseCase(sl()))
+    ..registerLazySingleton(() => WithdrawApplicationUseCase(sl()));
 }

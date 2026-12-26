@@ -20,20 +20,21 @@ features/application/
 │   ├── models/  application_model · status_history_model
 │   └── repositories/application_repository_impl.dart
 ├── domain/
-│   ├── entities/  application · application_status (enum) · status_history_entry
+│   ├── entities/  application · application_status (enum) · status_history_entry · application_detail · application_draft
 │   ├── repositories/application_repository.dart
 │   ├── services/application_status_policy.dart      # izin verilen geçişler – saf Dart
+│   ├── services/application_validators.dart         # ön yazı ve red gerekçesi
 │   └── usecases/
 │       ├── apply_to_posting_use_case.dart
 │       ├── withdraw_application_use_case.dart
 │       ├── watch_my_applications_use_case.dart
-│       ├── watch_posting_applications_use_case.dart  # şirket, filtreli
-│       ├── get_application_detail_use_case.dart       # + status_history
+│       ├── watch_company_applications_use_case.dart  # şirket, ilana göre
+│       ├── watch_application_detail_use_case.dart     # + status_history, canlı
 │       └── change_application_status_use_case.dart   # reviewing / interview / accepted / rejected
 └── presentation/
-    ├── providers/  my_applications_provider · company_applications_controller · application_detail_provider
+    ├── providers/  application_providers (listeler, detay) · application_action_controller (başvur, geri çek, karar ver)
     ├── screens/  my_applications_screen (S11) · application_detail_screen (S12) · company_applications_screen (S18) · applicant_detail_screen (S19)
-    └── widgets/  application_card · status_timeline · status_action_bar · cover_letter_sheet
+    └── widgets/  application_card · status_timeline · status_action_bar · cover_letter_sheet · rejection_sheet · apply_button (S07) · application_section
 ```
 
 ## 5. Ekranlar
@@ -41,13 +42,13 @@ S11, S12, S18, S19 – `05` §7.
 
 ## 6. İş Kuralları ve Backend İşlemleri
 
-### 6.1 Başvuru Yapma – `apply_to_posting_use_case` (tek batch, DB-03)
+### 6.1 Başvuru Yapma – `apply_to_posting_use_case` (tek transaction, DB-03)
 Ön kontroller (istemci, kullanıcıya anlamlı mesaj için):
 1. `isCvComplete == true` değilse → `ValidationFailure("Başvurmak için CV'nizi tamamlayın.")`
 2. `posting.isOpenForApplication == false` → `ValidationFailure("Bu ilan başvuruya kapalı.")`
-3. `applications/{postingId}_{uid}` varsa → `ValidationFailure("Bu ilana zaten başvurdunuz.")`
+3. Öğrencinin bu ilana başvurusu varsa (sorguyla bakılır; kurallar olmayan dokümanı okutmaz) → `ValidationFailure("Bu ilana zaten başvurdunuz.")`
 
-Batch:
+Transaction önce ilanı yeniden okur; ilan bu arada kapandıysa ya da dolduysa hiçbir şey yazılmaz.
 | # | Yazma |
 |---|---|
 | 1 | `applications/{postingId}_{uid}` oluştur (`status: pending`, denormalize alanlar) |
@@ -59,7 +60,8 @@ Batch:
 ### 6.2 Durum Değiştirme – `change_application_status_use_case` (DB-04, DB-05)
 - Geçiş `application_status_policy.canCompanyChange(from, to)` ile doğrulanır (`06` §3.1).
 - `rejected` için not (gerekçe) zorunlu.
-- Batch: başvuru `status` + `status_history` kaydı + öğrenciye bildirim (`application_status`).
+- Tek transaction: başvuru `status` + `status_history` kaydı + öğrenciye bildirim (`application_status`).
+- Başvurunun durumu ekrandakinden farklıysa (ör. öğrenci bu arada geri çekti) işlem yapılmaz.
 
 ### 6.3 Kabul Etme – **Transaction** (DB-02, FR-APP-07)
 ```
@@ -75,7 +77,7 @@ runTransaction:
 ```
 
 ### 6.4 Geri Çekme – `withdraw_application_use_case`
-- Yalnızca `pending`, `reviewing`, `interview` durumlarında. Batch: `status: withdrawn` + history + şirkete bildirim.
+- Yalnızca `pending`, `reviewing`, `interview` durumlarında. Tek transaction: `status: withdrawn` + history + şirkete bildirim.
 - Varsa planlanmış mülakat `cancelled` yapılır.
 
 | # | Ek kural |

@@ -31,6 +31,7 @@ class AppRoutes {
 
   static const myApplications = '/applications/mine';
   static const applicationDetail = '/applications/:id';
+  static String applicationDetailOf(String id) => '/applications/$id';
   static const savedPostings = '/saved';
   static const myInterviews = '/interviews/mine';
 
@@ -44,7 +45,11 @@ class AppRoutes {
   static const postingEdit = '/company/postings/:id/edit';
   static String postingEditOf(String id) => '/company/postings/$id/edit';
   static const companyApplications = '/company/applications';
+
+  /// Yalnızca verilen ilanın başvuruları.
+  static String companyApplicationsOf(String postingId) => '$companyApplications?ilan=$postingId';
   static const applicantDetail = '/company/applicants/:applicationId';
+  static String applicantDetailOf(String applicationId) => '/company/applicants/$applicationId';
   static const interviewNew = '/company/interviews/new';
   static const interviewEdit = '/company/interviews/:id';
 
