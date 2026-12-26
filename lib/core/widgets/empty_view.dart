@@ -10,6 +10,7 @@ class EmptyView extends StatelessWidget {
     this.icon = Icons.inbox_outlined,
     this.actionLabel,
     this.onAction,
+    this.compact = false,
   });
 
   final String message;
@@ -17,20 +18,24 @@ class EmptyView extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
+  /// Kart içinde kullanılırken daha küçük çizilir.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: EdgeInsets.all(compact ? AppSpacing.sm : AppSpacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 64, color: scheme.outline),
-            const SizedBox(height: AppSpacing.lg),
-            Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
+            Icon(icon, size: compact ? 36 : 64, color: scheme.outline),
+            SizedBox(height: compact ? AppSpacing.sm : AppSpacing.lg),
+            Text(message, textAlign: TextAlign.center, style: compact ? text.bodyMedium : text.bodyLarge),
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: AppSpacing.lg),
+              SizedBox(height: compact ? AppSpacing.sm : AppSpacing.lg),
               FilledButton.tonal(onPressed: onAction, child: Text(actionLabel!)),
             ],
           ],

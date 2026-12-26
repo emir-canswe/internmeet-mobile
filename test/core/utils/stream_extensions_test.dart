@@ -25,4 +25,26 @@ void main() {
     expect(inner['b']!.hasListener, isFalse);
     expect(outer.hasListener, isFalse);
   });
+
+  test('combineLatest hepsinden değer gelince başlar, sonra her değişikliği yayınlar', () async {
+    final a = StreamController<int?>();
+    final b = StreamController<int?>();
+    final received = <List<int?>>[];
+    final sub = combineLatest<int?>([a.stream, b.stream]).listen(received.add);
+
+    a.add(null);
+    await pumpEventQueue();
+    expect(received, isEmpty);
+    b.add(1);
+    await pumpEventQueue();
+    a.add(2);
+    await pumpEventQueue();
+    expect(received, [
+      [null, 1],
+      [2, 1],
+    ]);
+
+    await sub.cancel();
+    expect(a.hasListener || b.hasListener, isFalse);
+  });
 }

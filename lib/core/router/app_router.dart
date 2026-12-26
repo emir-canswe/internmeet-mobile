@@ -7,6 +7,9 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/settings_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/student_cv/domain/entities/cv_section.dart';
+import '../../features/student_cv/presentation/screens/cv_profile_screen.dart';
+import '../../features/student_cv/presentation/screens/cv_section_form_screen.dart';
 import '../../features/system_data/presentation/screens/system_data_screen.dart';
 import '../session/session.dart';
 import 'app_routes.dart';
@@ -30,12 +33,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (result.denied) _showDeniedMessage();
       return result.redirectTo;
     },
-    errorBuilder: (context, state) => const PlaceholderScreen(title: 'Sayfa bulunamadı', showNavigation: false),
+    errorBuilder: (_, _) => _notFound,
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()), // S01
       GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()), // S02
       GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()), // S03
       GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()), // S04
+      GoRoute(path: AppRoutes.cvProfile, builder: (_, _) => const CvProfileScreen()), // S09
+      GoRoute(path: AppRoutes.cvSection, builder: _buildCvSection), // S10
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
       GoRoute(path: AppRoutes.adminLookups, builder: (_, _) => const SystemDataScreen()), // S27
       for (final entry in _placeholders.entries)
@@ -49,6 +54,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+const _notFound = PlaceholderScreen(title: 'Sayfa bulunamadı', showNavigation: false);
+
+Widget _buildCvSection(BuildContext context, GoRouterState state) {
+  final section = CvSection.fromPath(state.pathParameters['section']);
+  if (section == null) return _notFound;
+  return CvSectionFormScreen(section: section, itemId: state.uri.queryParameters['id']);
+}
 
 void _showDeniedMessage() {
   WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -70,8 +83,6 @@ const _placeholders = <String, _ScreenInfo>{
   AppRoutes.postings: _ScreenInfo('İlanlar'), // S06
   AppRoutes.postingDetail: _ScreenInfo('İlan Detayı', showNavigation: false), // S07
   AppRoutes.companyPublic: _ScreenInfo('Şirket', showNavigation: false), // S08
-  AppRoutes.cvProfile: _ScreenInfo('CV Profili'), // S09
-  AppRoutes.cvSection: _ScreenInfo('CV Bölümü', showNavigation: false), // S10
   AppRoutes.myApplications: _ScreenInfo('Başvurularım'), // S11
   AppRoutes.applicationDetail: _ScreenInfo('Başvuru Detayı', showNavigation: false), // S12
   AppRoutes.savedPostings: _ScreenInfo('Kayıtlı İlanlar'), // S13

@@ -16,12 +16,13 @@ FR-CV-01..09, NFR-03, NFR-06
 features/student_cv/
 ├── data/
 │   ├── datasources/cv_remote_data_source.dart
-│   ├── models/  student_profile_model · education_model · experience_model · student_skill_model · certificate_model · student_language_model
+│   ├── models/cv_models.dart                        # altı doküman türünün dönüşümleri
 │   └── repositories/cv_repository_impl.dart
 ├── domain/
-│   ├── entities/  student_profile · education · experience · student_skill · certificate · student_language · student_cv (hepsini birleştiren)
+│   ├── entities/  student_profile · cv_item (ortak üst sınıf) · education · experience · student_skill
+│   │              certificate · student_language · student_cv (hepsini birleştiren) · cv_section (enum)
 │   ├── repositories/cv_repository.dart
-│   ├── services/cv_completion_calculator.dart       # saf Dart, test edilebilir
+│   ├── services/  cv_completion_calculator (CV-R2, CV-R3) · cv_validators (§8)      # saf Dart
 │   └── usecases/
 │       ├── watch_my_cv_use_case.dart                 # Stream<StudentCv>
 │       ├── get_student_cv_use_case.dart              # şirket için (studentId)
@@ -29,9 +30,11 @@ features/student_cv/
 │       ├── save_cv_item_use_case.dart                # generic: eğitim/deneyim/... ekle-güncelle
 │       └── delete_cv_item_use_case.dart
 └── presentation/
-    ├── providers/  my_cv_provider · cv_form_controller
+    ├── providers/  cv_providers (myCvProvider) · cv_form_controller
     ├── screens/  cv_profile_screen (S09) · cv_section_form_screen (S10)
-    └── widgets/  cv_section_card · completion_progress · cv_readonly_view (S19'da da kullanılır)
+    └── widgets/  cv_section_card · completion_progress · personal_info_view · cv_texts
+                  cv_readonly_view (S19'da da kullanılır)
+                  forms/  cv_form_layout (ortak düzen) · period_fields · altı bölümün formları
 ```
 
 ## 5. Ekranlar
@@ -40,13 +43,13 @@ S09 CV Profili, S10 CV Bölüm Formu – `05` §7. `cv_readonly_view` widget'ı 
 ## 6. İş Kuralları
 | # | Kural |
 |---|---|
-| CV-R1 | Profil dokümanı öğrenci ilk kez kişisel bilgileri kaydettiğinde oluşur (ID = uid). |
+| CV-R1 | Profil dokümanı öğrenci ilk kez kişisel bilgileri kaydettiğinde oluşur (ID = uid). Diğer bölümler bundan önce eklenemez. |
 | CV-R2 | **Doluluk oranı** (`cv_completion_calculator`): kişisel bilgiler %30, eğitim (≥1) %20, deneyim (≥1) %15, yetenek (≥3) %15, dil (≥1) %10, sertifika (≥1) %5, hakkımda dolu %5. |
 | CV-R3 | **`isCvComplete`** = kişisel bilgilerin zorunlu alanları dolu **ve** en az 1 eğitim. |
-| CV-R4 | Her CV kaydı eklendiğinde/silindiğinde `completionRate`, `isCvComplete`, `updatedAt` aynı **batch** içinde güncellenir. |
-| CV-R5 | Aynı yetenek iki kez eklenemez (doküman ID = `skillId`). |
+| CV-R4 | Her CV kaydı eklendiğinde/silindiğinde `completionRate`, `isCvComplete`, `updatedAt` aynı atomik işlemde güncellenir. Transaction kullanılır: batch bağlantı yokken süresiz bekler, transaction hata verir. |
+| CV-R5 | Aynı yetenek iki kez eklenemez (doküman ID = `skillId`); düzenlemede yalnızca seviyesi değişir. |
 | CV-R6 | `visibleToCompanyIds` bu modülde değiştirilmez; yalnızca başvuru modülü ekler (bkz. `application.md`). |
-| CV-R7 | Kişisel bilgilerde `fullName` değişirse `users.fullName` de batch ile güncellenir. |
+| CV-R7 | Kişisel bilgilerde `fullName` değişirse `users.fullName` de aynı atomik işlemde güncellenir. |
 
 ## 7. Yetkilendirme
 Öğrenci kendi CV'sinde tam CRUD; şirket yalnızca `visibleToCompanyIds` içindeyse okur; admin ve
@@ -59,8 +62,9 @@ kariyer merkezi okur – `06` §3, §6 `student_profiles` bloğu.
 | Doğum tarihi | 16–35 yaş arası |
 | Sınıf | 1–6 |
 | GNO | 0.00–4.00 (opsiyonel) |
-| Hakkımda | ≤ 500 karakter |
-| Başlangıç / bitiş | Bitiş, başlangıçtan önce olamaz; başlangıç gelecekte olamaz |
+| Hakkımda, deneyim açıklaması | ≤ 500 karakter |
+| Okul, bölüm, kurum, sertifika, dil adı | 1–100 karakter |
+| Başlangıç / bitiş | Bitiş, başlangıçtan önce olamaz; başlangıç gelecekte olamaz (sertifikanın veriliş tarihi de) |
 | LinkedIn / GitHub | Geçerli URL ve ilgili alan adı |
 
 ## 9. İlişkiler

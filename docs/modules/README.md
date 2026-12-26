@@ -20,7 +20,7 @@ modüle özel iş kurallarını, use case'leri ve test senaryolarını ekler.
 
 ## Kodlama Durumu
 Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olması kodlandığı anlamına gelmez.
-25 Aralık 2026 itibarıyla:
+26 Aralık 2026 itibarıyla:
 
 | Modül | Durum |
 |---|---|
@@ -28,7 +28,8 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 | Bildirimler | Yalnızca domain katmanı (sınıflar ve repository arayüzü) |
 | Kullanıcı Yönetimi | Yalnızca işlem kaydının (audit log) domain katmanı |
 | Sabit Veriler | Seçim alanları ve yönetim ekranı kodlandı, testleri geçti; gerçek veritabanı boş olduğu için henüz gerçek veriyle denenmedi |
-| Diğer 8 modül | Henüz başlanmadı |
+| Öğrenci CV | İki ekranı ve şirketin göreceği salt okunur görünüm kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
+| Diğer 7 modül | Henüz başlanmadı |
 
 ## Şablon
 1. Amaç ve kapsam

@@ -66,6 +66,8 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `EmptyView` | İllüstrasyon ikonu + açıklama + opsiyonel aksiyon butonu (ör. "İlanlara göz at") |
 | `AsyncValueView<T>` | Riverpod `AsyncValue`'yu otomatik olarak Loading / Error / Empty / Data'ya çevirir |
 | `AppTextField` | Etiket, hata mesajı, şifre göster/gizle desteği olan form alanı |
+| `AppDateField` | Dokununca Türkçe takvim açan tarih alanı |
+| `AppDropdownField<T>` | Az seçenekli açılır liste (ör. sınıf, dil seviyesi) |
 | `AppButton` | `isLoading` durumunda spinner gösteren, çift tıklamayı engelleyen buton |
 | `StatusChip` | Durum etiketi (§2.2) |
 | `PostingCard` | İlan kartı: başlık, şirket, şehir, çalışma şekli, kalan kontenjan, son tarih |

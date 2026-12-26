@@ -12,6 +12,14 @@ import '../../features/auth/domain/usecases/sign_in_use_case.dart';
 import '../../features/auth/domain/usecases/sign_out_use_case.dart';
 import '../../features/auth/domain/usecases/sign_up_use_case.dart';
 import '../../features/auth/domain/usecases/watch_current_user_use_case.dart';
+import '../../features/student_cv/data/datasources/cv_remote_data_source.dart';
+import '../../features/student_cv/data/repositories/cv_repository_impl.dart';
+import '../../features/student_cv/domain/repositories/cv_repository.dart';
+import '../../features/student_cv/domain/usecases/delete_cv_item_use_case.dart';
+import '../../features/student_cv/domain/usecases/get_student_cv_use_case.dart';
+import '../../features/student_cv/domain/usecases/save_cv_item_use_case.dart';
+import '../../features/student_cv/domain/usecases/save_personal_info_use_case.dart';
+import '../../features/student_cv/domain/usecases/watch_my_cv_use_case.dart';
 import '../../features/system_data/data/datasources/lookup_remote_data_source.dart';
 import '../../features/system_data/data/repositories/lookup_repository_impl.dart';
 import '../../features/system_data/domain/repositories/lookup_repository.dart';
@@ -34,6 +42,7 @@ Future<void> configureDependencies() async {
   // Her modül kendi data source, repository ve use case'lerini aşağıda kaydeder.
   _registerAuth();
   _registerSystemData();
+  _registerStudentCv();
 }
 
 void _registerAuth() {
@@ -59,4 +68,15 @@ void _registerSystemData() {
     ..registerLazySingleton(() => GetUniversitiesUseCase(sl()))
     ..registerLazySingleton(() => SaveLookupItemUseCase(sl()))
     ..registerLazySingleton(() => SetLookupItemActiveUseCase(sl()));
+}
+
+void _registerStudentCv() {
+  sl
+    ..registerLazySingleton(() => CvRemoteDataSource(sl()))
+    ..registerLazySingleton<CvRepository>(() => CvRepositoryImpl(sl()))
+    ..registerLazySingleton(() => WatchMyCvUseCase(sl()))
+    ..registerLazySingleton(() => GetStudentCvUseCase(sl()))
+    ..registerLazySingleton(() => SavePersonalInfoUseCase(sl()))
+    ..registerLazySingleton(() => SaveCvItemUseCase(sl()))
+    ..registerLazySingleton(() => DeleteCvItemUseCase(sl()));
 }

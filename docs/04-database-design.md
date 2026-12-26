@@ -109,7 +109,7 @@ Doküman ID = öğrencinin `uid`.
 | githubUrl | string? | | |
 | completionRate | int | ✔ | 0–100, CV doluluk oranı (FR-CV-07) |
 | isCvComplete | bool | ✔ | Zorunlu alanlar dolu mu (FR-CV-08) |
-| visibleToCompanyIds | array\<string> | ✔ | Başvurulan şirketler; bu şirketler CV'yi okuyabilir (FR-CV-09) |
+| visibleToCompanyIds | array\<string>? | | Başvurulan şirketler; bu şirketler CV'yi okuyabilir (FR-CV-09). İlk başvuruda oluşur; o zamana kadar hiçbir şirket okuyamaz (CV-R6) |
 | updatedAt | timestamp | ✔ | |
 
 ### 3.5 `educations` (alt koleksiyon)

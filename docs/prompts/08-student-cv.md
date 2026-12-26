@@ -29,10 +29,28 @@ doluluk oranı ve başvuru uygunluğu hesabı; şirket için salt okunur CV gör
 ```
 
 ## Kabul Kriterleri
-- [ ] Kişisel bilgi + 1 eğitim girilince doluluk %50 ve "CV tamam" görünüyor
-- [ ] Eğitim silinince `isCvComplete` false oluyor (Firestore'da kontrol)
-- [ ] Her bölüm boşken EmptyView + "Ekle" butonu var
-- [ ] T-CV-01..06 geçti
+- [x] Kişisel bilgi + 1 eğitim girilince doluluk %50 ve "CV tamam" görünüyor (widget testi)
+- [ ] Eğitim silinince `isCvComplete` false oluyor (testte doğrulandı; gerçek Firestore'da kontrol edilmedi)
+- [x] Her bölüm boşken EmptyView + "Ekle" butonu var
+- [x] T-CV-01..06 geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-26
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 176 Flutter testi (46'sı yeni) ve 43 güvenlik kuralı testi (1'i yeni) geçti, `flutter analyze`
+  temiz, Android derlemesi başarılı. Gerçek Firebase ile telefonda **henüz denenmedi**; şehir ve üniversite listeleri
+  için önce seed script'inin çalıştırılması gerekiyor.
+- **Oluşan dosyalar:** `lib/features/student_cv/`, `lib/core/widgets/app_date_field.dart`,
+  `lib/core/widgets/app_dropdown_field.dart`, `lib/core/localization/turkish_date_picker_localizations.dart`,
+  `lib/core/utils/app_date_format.dart`; testler `test/features/student_cv/` ve `test/core/localization/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - Batch yerine transaction: ikisi de "ya hepsi ya hiçbiri" yazar, ama transaction bağlantı yokken hata verir.
+  - Yetenekler tek tek ekleniyor (`LookupDropdown`), çünkü her yeteneğin kendi seviyesi var. `SkillMultiSelect` ilan
+    formunda kullanılacak.
+  - Altı dokümanın dönüşümü tek dosyada (`cv_models.dart`).
+- **Çözülen çelişki:** `04`, `visibleToCompanyIds` alanını zorunlu sayıyordu; CV-R6 bu modülün ona dokunmamasını istiyor.
+  Alan isteğe bağlı yapıldı, ilk başvuruda oluşacak. Alan yokken şirketin CV'yi okuyamadığı kural testiyle doğrulandı (EK-23).
+- **Eklenen yardımcı:** Flutter'ın tarih seçicisi İngilizce. Yeni paket eklememek için yalnızca onun metinlerini çeviren
+  küçük bir sınıf yazıldı.
+- **Dokümanda yapılan güncellemeler:** `04` §3.4, `05` §3, `modules/student-cv.md` §4, §6, §8

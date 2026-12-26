@@ -46,7 +46,7 @@ Her seferinde şu kurallara uy:
 | 05 | [security-rules.md](05-security-rules.md) | 06 | ✅ Tamamlandı |
 | 06 | [authentication.md](06-authentication.md) | modules/authentication | 🔶 Kodlandı; yeni kuralın yüklenmesi ve telefonda deneme kaldı |
 | 07 | [system-data.md](07-system-data.md) | modules/system-data | 🔶 Kodlandı; gerçek veriyi yüklemek ve telefonda deneme kaldı |
-| 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | ⏳ Bekliyor |
+| 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 09 | [company.md](09-company.md) | modules/company-management | ⏳ Bekliyor |
 | 10 | [posting.md](10-posting.md) | modules/internship-posting | ⏳ Bekliyor |
 | 11 | [application.md](11-application.md) | modules/application | ⏳ Bekliyor |

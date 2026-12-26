@@ -4,7 +4,7 @@ Bu dosya projede **gerçekten yapılmış** işleri gün gün anlatır. Planlana
 [prompts/](prompts/README.md) ve [modules/](modules/README.md) klasörlerindedir. Tarihler git geçmişinden ve
 prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 
-**Son güncelleme:** 25 Aralık 2026
+**Son güncelleme:** 26 Aralık 2026
 
 ## Kısa özet
 
@@ -18,8 +18,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [05](prompts/05-security-rules.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
 | [06](prompts/06-authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Yeni kuralı yüklemek ve gerçek Firebase ile denemek kaldı |
 | [07](prompts/07-system-data.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veriyi yüklemek ve telefonda denemek kaldı |
+| [08](prompts/08-student-cv.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 
-08 ve sonrasına (CV, şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+09 ve sonrasına (şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -139,6 +140,25 @@ prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
 - Gerçek veritabanı hâlâ boş, bu yüzden gerçek veriyle **henüz denenmedi**
 
 **Gün sonu test durumu:** 130 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+
+## 26 Aralık – Öğrenci CV'si (Prompt 08)
+
+**Ne yaptık:** Öğrencinin CV'sini formlarla doldurduğu ekranları yazdık: kişisel bilgiler, eğitim, deneyim, yetenek,
+sertifika ve dil. Ekranın üstünde doluluk yüzdesi ve başvuru için eksik olanlar görünüyor.
+
+**Nerede:** `lib/features/student_cv/`
+- `cv_completion_calculator.dart`: doluluk yüzdesini ve başvuruya uygunluğu hesaplıyor
+- `cv_validators.dart`: telefon, yaş, not ortalaması, tarih ve bağlantı kontrolleri
+- `save_cv_item_use_case.dart`: beş bölümün kaydını tek sınıfla yapıyor
+- `cv_repository_impl.dart`: altı ayrı Firestore kaynağını tek CV'de birleştiriyor
+- `cv_profile_screen.dart`, `cv_section_form_screen.dart`: CV ekranı ve bölüm formları
+- `cv_readonly_view.dart`: şirketin göreceği, değiştirilemeyen CV (ekrana 11'de bağlanacak)
+- `lib/core/localization/turkish_date_picker_localizations.dart`: takvimi Türkçe gösteriyor
+
+**Kalan:** Gerçek Firebase ile **henüz denenmedi**. Şehir ve üniversite listeleri gerçek veritabanında olmadığı için
+önce başlangıç verileri yüklenmeli.
+
+**Gün sonu test durumu:** 176 Flutter testi ve 43 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
 

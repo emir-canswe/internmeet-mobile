@@ -307,6 +307,28 @@ describe('Geçerli akışlar kabul edilir', () => {
     await assertSucceeds(updateDoc(doc(as('stu1'), 'users/stu1'), close));
     await assertSucceeds(updateDoc(doc(as('ownerA'), 'users/ownerA'), close));
   });
+  it('EK-23 öğrenci CV\'sini oluşturur: profil, users.fullName ve eğitim (CV-R4, CV-R7)', async () => {
+    await admin((db) => setDoc(doc(db, 'users/yeniOgr'), user('yeniOgr', 'student')));
+    const save = (uid) => {
+      const db = as(uid);
+      const { visibleToCompanyIds, ...data } = profile('yeniOgr', { fullName: 'Yeni Ad', updatedAt: serverTimestamp() });
+      const b = writeBatch(db);
+      b.set(doc(db, 'student_profiles/yeniOgr'), data, { merge: true });
+      b.update(doc(db, 'users/yeniOgr'), { fullName: 'Yeni Ad', updatedAt: serverTimestamp() });
+      return b.commit();
+    };
+    await assertFails(save('stu1')); // başkasının CV'si
+    await assertSucceeds(save('yeniOgr'));
+    // Başvurusu olmayan öğrencide visibleToCompanyIds alanı yoktur; şirket okuyamaz (CV-R6).
+    await assertFails(getDoc(doc(as('ownerB'), 'student_profiles/yeniOgr')));
+
+    const db = as('yeniOgr');
+    const b = writeBatch(db);
+    b.set(doc(db, 'student_profiles/yeniOgr/educations/e1'), { schoolName: 'Test' });
+    b.update(doc(db, 'student_profiles/yeniOgr'),
+      { completionRate: 50, isCvComplete: true, updatedAt: serverTimestamp() });
+    await assertSucceeds(b.commit());
+  });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
     await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),

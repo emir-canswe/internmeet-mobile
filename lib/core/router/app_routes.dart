@@ -22,6 +22,11 @@ class AppRoutes {
   // Öğrenci
   static const cvProfile = '/profile/cv';
   static const cvSection = '/profile/cv/:section';
+
+  /// CV bölüm formunun adresi; [id] verilirse o kayıt düzenlenir.
+  static String cvSectionOf(String section, {String? id}) =>
+      Uri(path: '$cvProfile/$section', queryParameters: id == null ? null : {'id': id}).toString();
+
   static const myApplications = '/applications/mine';
   static const applicationDetail = '/applications/:id';
   static const savedPostings = '/saved';
