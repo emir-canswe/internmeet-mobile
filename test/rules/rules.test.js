@@ -3,13 +3,14 @@
 //
 // Her testten önce veritabanı temizlenir ve aynı başlangıç verisi (seed) kurallar kapalıyken yazılır.
 // Sonra test, belirli bir kullanıcı gibi davranıp işlemin kabul / ret edildiğini kontrol eder.
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
   initializeTestEnvironment, assertFails, assertSucceeds,
 } = require('@firebase/rules-unit-testing');
 const {
-  doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where,
+  doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit,
   writeBatch, serverTimestamp, increment, arrayUnion, Timestamp,
 } = require('firebase/firestore');
 
@@ -363,6 +364,52 @@ describe('Geçerli akışlar kabul edilir', () => {
     b.update(doc(db, 'companies/compA'), { name: 'Yeni Ad', updatedAt: serverTimestamp() });
     mine.forEach((d) => b.update(d.ref, { companyName: 'Yeni Ad', updatedAt: serverTimestamp() }));
     await assertSucceeds(b.commit());
+  });
+  it('EK-26 şirket ilanı ve sayacı birlikte yayınlar, kapatır, siler (POST-R3, POST-R9)', async () => {
+    const change = (uid, comp, postingData, countChange) => {
+      const db = as(uid);
+      const b = writeBatch(db);
+      const ref = doc(db, postingData.path);
+      if (postingData.remove) b.delete(ref); else b.update(ref, { ...postingData.set, updatedAt: serverTimestamp() });
+      b.update(doc(db, `companies/${comp}`), { activePostingCount: increment(countChange), updatedAt: serverTimestamp() });
+      return b.commit();
+    };
+    const publish = { status: 'published', closedReason: null, publishedAt: serverTimestamp() };
+    await assertSucceeds(change('ownerA', 'compA', { path: 'internship_postings/draftA', set: publish }, 1));
+    await assertSucceeds(change('ownerA', 'compA',
+      { path: 'internship_postings/draftA', set: { status: 'closed', closedReason: 'by_company' } }, -1));
+    await assertSucceeds(change('ownerA', 'compA', { path: 'internship_postings/draftA', set: publish }, 1));
+    await assertSucceeds(change('ownerA', 'compA', { path: 'internship_postings/draftA', remove: true }, -1));
+    await assertFails(deleteDoc(doc(as('ownerB'), 'internship_postings/postB'))); // başvurusu var
+    // Onaysız şirket taslak yazar ama yayınlayamaz (POST-R2).
+    await assertSucceeds(setDoc(doc(as('ownerP'), 'internship_postings/draftP'),
+      posting('compP', 'draft', { createdBy: 'ownerP', ...now() })));
+    await assertFails(change('ownerP', 'compP', { path: 'internship_postings/draftP', set: publish }, 1));
+  });
+  it('EK-27 kariyer merkezinin kaldırdığı ilanı şirket yeniden yayınlayamaz (FR-POST-07)', async () => {
+    await patch('internship_postings/postA', { status: 'closed', closedReason: 'by_career_center' });
+    const ref = doc(as('ownerA'), 'internship_postings/postA');
+    await assertFails(updateDoc(ref, { status: 'published', closedReason: null, updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { closedReason: 'by_company', updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(ref, { companyName: 'Yeni Ad', updatedAt: serverTimestamp() }));
+  });
+  it('EK-28 misafir arama, filtre ve şirket ilanı sorgularını yapar; kapalı ilanı okuyamaz', async () => {
+    await patch('internship_postings/postA', { publishedAt: serverTimestamp() });
+    const published = [collection(guest(), 'internship_postings'), where('status', '==', 'published')];
+    const found = await assertSucceeds(getDocs(query(...published, where('searchKeywords', 'array-contains', 'mobil'),
+      where('cityId', '==', '06'), where('sectorId', '==', 'sec_software'), where('workMode', '==', 'onsite'),
+      orderBy('publishedAt', 'desc'), limit(20))));
+    assert.equal(found.size, 1);
+    await assertSucceeds(getDocs(query(...published, where('companyId', '==', 'compA'))));
+    await assertFails(getDoc(doc(guest(), 'internship_postings/draftA')));
+  });
+  it('EK-29 öğrenci ilanı kaydeder ve kaldırır; başkasının kayıtlarını göremez (POST-R12)', async () => {
+    const path = 'users/stu1/saved_postings/postA';
+    await assertSucceeds(setDoc(doc(as('stu1'), path), { postingId: 'postA', postingTitle: 'Mobil Stajyer',
+      companyName: 'Test A.Ş.', cityName: 'Ankara', deadline: fromNow(10), savedAt: serverTimestamp() }));
+    await assertSucceeds(getDocs(query(collection(as('stu1'), 'users/stu1/saved_postings'), orderBy('savedAt', 'desc'))));
+    await assertFails(getDocs(collection(as('stu2'), 'users/stu1/saved_postings')));
+    await assertSucceeds(deleteDoc(doc(as('stu1'), path)));
   });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));

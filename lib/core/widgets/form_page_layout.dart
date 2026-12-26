@@ -7,6 +7,9 @@ import 'app_button.dart';
 import 'app_snack_bar.dart';
 import 'confirm_dialog.dart';
 
+/// Formun ikinci kaydetme seçeneği (ör. "Taslak kaydet").
+typedef FormPageAction = ({String label, Future<Failure?> Function() onSave, String successMessage});
+
 /// Tam sayfa formların ortak düzeni: doğrulama, kaydet butonu ve "kaydedilmedi" uyarısı (docs/05 §3.2).
 class FormPageLayout extends StatefulWidget {
   const FormPageLayout({
@@ -18,6 +21,8 @@ class FormPageLayout extends StatefulWidget {
     required this.onLeave,
     this.submitLabel = 'Kaydet',
     this.successMessage = 'Kaydedildi.',
+    this.isSubmitEnabled = true,
+    this.secondaryAction,
   });
 
   /// [enabled], kayıt sürerken false olur.
@@ -33,6 +38,10 @@ class FormPageLayout extends StatefulWidget {
   final String submitLabel;
   final String successMessage;
 
+  /// false ise ana buton pasif görünür (ör. onaysız şirkette "Yayınla").
+  final bool isSubmitEnabled;
+  final FormPageAction? secondaryAction;
+
   @override
   State<FormPageLayout> createState() => _FormPageLayoutState();
 }
@@ -41,14 +50,13 @@ class _FormPageLayoutState extends State<FormPageLayout> {
   final _formKey = GlobalKey<FormState>();
   bool _isDirty = false;
 
-  Future<void> _save() async {
+  Future<void> _save(Future<Failure?> Function() onSave, String successMessage) async {
     if (!_formKey.currentState!.validate()) {
       showAppSnackBar(context, 'Lütfen işaretli alanları düzeltin.', isError: true);
       return;
     }
     FocusScope.of(context).unfocus();
-    final successMessage = widget.successMessage; // kayıt sırasında veri yenilenip değişebilir
-    final failure = await widget.onSave();
+    final failure = await onSave();
     if (!mounted) return;
     showAppSnackBar(context, failure?.message ?? successMessage, isError: failure != null);
     if (failure != null) return;
@@ -89,7 +97,18 @@ class _FormPageLayoutState extends State<FormPageLayout> {
                 spacing: AppSpacing.lg,
                 children: [
                   ...widget.fieldsBuilder(!widget.isLoading),
-                  AppButton(label: widget.submitLabel, isLoading: widget.isLoading, onPressed: _save),
+                  AppButton(
+                    label: widget.submitLabel,
+                    isLoading: widget.isLoading,
+                    // Değerler basıldığı anda alınır; kayıt sırasında veri yenilenip değişebilir.
+                    onPressed: widget.isSubmitEnabled ? () => _save(widget.onSave, widget.successMessage) : null,
+                  ),
+                  if (widget.secondaryAction case final action?)
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+                      onPressed: widget.isLoading ? null : () => _save(action.onSave, action.successMessage),
+                      child: Text(action.label),
+                    ),
                 ],
               ),
             ),

@@ -404,6 +404,8 @@ service cloud.firestore {
                in [resource.data.acceptedCount, resource.data.acceptedCount + 1]
             && request.resource.data.acceptedCount <= request.resource.data.quota     // DB-02
             && updatedNow()
+            && (resource.data.get('closedReason', null) != 'by_career_center'
+                || keeps(['status', 'closedReason']))                                  // FR-POST-07
             && (request.resource.data.status != 'published'
                 || company(resource.data.companyId).status == 'approved');            // DB-08
       }

@@ -24,6 +24,23 @@ import '../../features/company/domain/usecases/watch_companies_by_status_use_cas
 import '../../features/company/domain/usecases/watch_my_company_use_case.dart';
 import '../../features/notification/data/repositories/notification_writer_impl.dart';
 import '../../features/notification/domain/repositories/notification_writer.dart';
+import '../../features/posting/data/datasources/posting_remote_data_source.dart';
+import '../../features/posting/data/datasources/saved_posting_remote_data_source.dart';
+import '../../features/posting/data/repositories/posting_repository_impl.dart';
+import '../../features/posting/data/repositories/saved_posting_repository_impl.dart';
+import '../../features/posting/domain/repositories/posting_repository.dart';
+import '../../features/posting/domain/repositories/saved_posting_repository.dart';
+import '../../features/posting/domain/usecases/change_posting_status_use_case.dart';
+import '../../features/posting/domain/usecases/create_posting_use_case.dart';
+import '../../features/posting/domain/usecases/delete_posting_use_case.dart';
+import '../../features/posting/domain/usecases/get_company_published_postings_use_case.dart';
+import '../../features/posting/domain/usecases/get_posting_by_id_use_case.dart';
+import '../../features/posting/domain/usecases/get_published_postings_use_case.dart';
+import '../../features/posting/domain/usecases/remove_posting_by_career_center_use_case.dart';
+import '../../features/posting/domain/usecases/toggle_saved_posting_use_case.dart';
+import '../../features/posting/domain/usecases/update_posting_use_case.dart';
+import '../../features/posting/domain/usecases/watch_company_postings_use_case.dart';
+import '../../features/posting/domain/usecases/watch_saved_postings_use_case.dart';
 import '../../features/student_cv/data/datasources/cv_remote_data_source.dart';
 import '../../features/student_cv/data/repositories/cv_repository_impl.dart';
 import '../../features/student_cv/domain/repositories/cv_repository.dart';
@@ -66,6 +83,7 @@ Future<void> configureDependencies() async {
   _registerSystemData();
   _registerStudentCv();
   _registerCompany();
+  _registerPosting();
 }
 
 void _registerAuth() {
@@ -116,4 +134,25 @@ void _registerCompany() {
     ..registerLazySingleton(() => WatchCompaniesByStatusUseCase(sl()))
     ..registerLazySingleton(() => ApproveCompanyUseCase(sl()))
     ..registerLazySingleton(() => RejectCompanyUseCase(sl()));
+}
+
+void _registerPosting() {
+  sl
+    ..registerLazySingleton(() => PostingRemoteDataSource(sl()))
+    ..registerLazySingleton(() => SavedPostingRemoteDataSource(sl()))
+    ..registerLazySingleton<PostingRepository>(
+        () => PostingRepositoryImpl(sl(), sl(), sl(), () => sl<BatchWriter>()))
+    ..registerLazySingleton<SavedPostingRepository>(
+        () => SavedPostingRepositoryImpl(sl(), () => sl<BatchWriter>()))
+    ..registerLazySingleton(() => ChangePostingStatusUseCase(sl()))
+    ..registerLazySingleton(() => CreatePostingUseCase(sl()))
+    ..registerLazySingleton(() => DeletePostingUseCase(sl()))
+    ..registerLazySingleton(() => GetCompanyPublishedPostingsUseCase(sl()))
+    ..registerLazySingleton(() => GetPostingByIdUseCase(sl()))
+    ..registerLazySingleton(() => GetPublishedPostingsUseCase(sl()))
+    ..registerLazySingleton(() => RemovePostingByCareerCenterUseCase(sl()))
+    ..registerLazySingleton(() => ToggleSavedPostingUseCase(sl()))
+    ..registerLazySingleton(() => UpdatePostingUseCase(sl()))
+    ..registerLazySingleton(() => WatchCompanyPostingsUseCase(sl()))
+    ..registerLazySingleton(() => WatchSavedPostingsUseCase(sl()));
 }

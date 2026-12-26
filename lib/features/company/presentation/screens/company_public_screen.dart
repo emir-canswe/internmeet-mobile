@@ -5,16 +5,19 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/breakpoints.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/async_value_view.dart';
-import '../../../../core/widgets/empty_view.dart';
 import '../../domain/entities/company.dart';
 import '../providers/company_providers.dart';
 import '../widgets/company_details.dart';
 
 /// S08 – Onaylı şirketin herkese açık sayfası (FR-COMP-05).
 class CompanyPublicScreen extends ConsumerWidget {
-  const CompanyPublicScreen({super.key, required this.companyId});
+  const CompanyPublicScreen({super.key, required this.companyId, required this.postings});
 
   final String companyId;
+
+  /// Şirketin açık ilanları. İlan modülünden gelir ve router'da verilir; böylece şirket modülü
+  /// ilan modülüne bağımlı olmaz (Dependency Inversion).
+  final Widget postings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,11 +42,7 @@ class CompanyPublicScreen extends ConsumerWidget {
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  // İlan kartları ilan modülüyle (Prompt 10) buraya gelecek; şimdilik yalnızca sayısı gösterilir.
-                  if (company.activePostingCount == 0)
-                    const EmptyView(message: 'Bu şirketin şu an açık ilanı yok.', icon: Icons.work_outline, compact: true)
-                  else
-                    Text('${company.activePostingCount} açık ilan var.'),
+                  postings,
                 ],
               ),
             ),

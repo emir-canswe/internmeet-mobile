@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
 /// İşlem sonucunu ekranın altında gösterir – docs/05 §1 "Geri bildirim".
-void showAppSnackBar(BuildContext context, String message, {bool isError = false}) {
+/// [actionLabel] verilirse yanında buton olur (ör. "Geri al").
+void showAppSnackBar(BuildContext context, String message, {bool isError = false, String? actionLabel, VoidCallback? onAction}) {
   final scheme = Theme.of(context).colorScheme;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         backgroundColor: isError ? scheme.error : null,
+        persist: false, // butonu olsa da kendiliğinden kapansın
+        action: actionLabel == null ? null : SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
         content: Row(
           children: [
             Icon(

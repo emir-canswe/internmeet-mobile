@@ -11,6 +11,7 @@ class AppRoutes {
   static const forgotPassword = '/forgot-password';
   static const postings = '/postings';
   static const postingDetail = '/postings/:id';
+  static String postingDetailOf(String id) => '/postings/$id';
   static const companyPublic = '/companies/:id';
   static String companyPublicOf(String id) => '/companies/$id';
 
@@ -41,6 +42,7 @@ class AppRoutes {
   static const companyPostings = '/company/postings';
   static const postingNew = '/company/postings/new';
   static const postingEdit = '/company/postings/:id/edit';
+  static String postingEditOf(String id) => '/company/postings/$id/edit';
   static const companyApplications = '/company/applications';
   static const applicantDetail = '/company/applicants/:applicationId';
   static const interviewNew = '/company/interviews/new';

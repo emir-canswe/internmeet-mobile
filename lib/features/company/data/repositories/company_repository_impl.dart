@@ -7,6 +7,7 @@ import '../../../../core/errors/failure.dart';
 import '../../../../core/errors/firebase_error_mapper.dart';
 import '../../../../core/utils/batch_writer.dart';
 import '../../../../core/utils/result.dart';
+import '../../../../core/utils/search_keyword_builder.dart';
 import '../../../notification/domain/entities/app_notification.dart';
 import '../../../notification/domain/entities/notification_factory.dart';
 import '../../../notification/domain/repositories/notification_writer.dart';
@@ -84,7 +85,10 @@ class CompanyRepositoryImpl implements CompanyRepository {
 
     for (final posting in await _remote.fetchPostings(company.id)) {
       final changes = {
-        if (nameChanged) 'companyName': info.name.trim(),
+        if (nameChanged) ...{
+          'companyName': info.name.trim(),
+          'searchKeywords': SearchKeywordBuilder.build(posting.data['title'] as String? ?? '', info.name), // POST-R4
+        },
         if (sectorChanged && posting.data['sectorId'] == old.sectorId) ...{
           'sectorId': info.sectorId,
           'sectorName': info.sectorName,

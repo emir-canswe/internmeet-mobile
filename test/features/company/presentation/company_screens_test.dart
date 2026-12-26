@@ -20,16 +20,24 @@ import 'package:internmeet_mobile/features/company/domain/usecases/update_compan
 import 'package:internmeet_mobile/features/company/domain/usecases/watch_companies_by_status_use_case.dart';
 import 'package:internmeet_mobile/features/company/domain/usecases/watch_my_company_use_case.dart';
 import 'package:internmeet_mobile/features/company/presentation/providers/company_providers.dart';
+import 'package:internmeet_mobile/features/posting/domain/entities/posting_status.dart';
+import 'package:internmeet_mobile/features/posting/domain/usecases/get_company_published_postings_use_case.dart';
+import 'package:internmeet_mobile/features/posting/presentation/providers/posting_providers.dart';
 import 'package:internmeet_mobile/features/system_data/domain/usecases/get_cities_use_case.dart';
 import 'package:internmeet_mobile/features/system_data/domain/usecases/get_sectors_use_case.dart';
 import 'package:internmeet_mobile/features/system_data/presentation/providers/lookup_providers.dart';
 
+import '../../posting/fake_posting_repository.dart';
 import '../../system_data/fake_lookup_repository.dart';
 import '../fake_company_repository.dart';
 
 void main() {
   late FakeCompanyRepository repository;
-  setUp(() => repository = FakeCompanyRepository());
+  late FakePostingRepository postings;
+  setUp(() {
+    repository = FakeCompanyRepository();
+    postings = FakePostingRepository();
+  });
 
   AppUser user(AppRole role, String? companyId) => AppUser(
         uid: 'owner1',
@@ -69,6 +77,8 @@ void main() {
       getCompanyByIdUseCaseProvider.overrideWithValue(GetCompanyByIdUseCase(repository)),
       watchCompaniesByStatusUseCaseProvider.overrideWithValue(WatchCompaniesByStatusUseCase(repository)),
       approveCompanyUseCaseProvider.overrideWithValue(ApproveCompanyUseCase(repository)),
+      getCompanyPublishedPostingsUseCaseProvider
+          .overrideWithValue(GetCompanyPublishedPostingsUseCase(postings)),
       rejectCompanyUseCaseProvider.overrideWithValue(RejectCompanyUseCase(repository)),
     ]);
     addTearDown(container.dispose);
@@ -232,6 +242,17 @@ void main() {
       expect(find.text('Bu şirketin şu an açık ilanı yok.'), findsOneWidget);
       expect(find.text('1234567890'), findsNothing);
       expect(find.text('Çankaya, Ankara'), findsNothing);
+    });
+
+    testWidgets('şirketin açık ilanları listelenir; kapalı olan görünmez', (tester) async {
+      repository.companies.add(sampleCompany(CompanyStatus.approved));
+      postings.postings.addAll([
+        samplePosting(id: 'p1', title: 'Flutter Stajyeri'),
+        samplePosting(id: 'p2', title: 'Kapalı İlan', status: PostingStatus.closed),
+      ]);
+      await open(tester, AppRoutes.companyPublicOf('c1'), role: AppRole.guest);
+      expect(find.text('Flutter Stajyeri'), findsOneWidget);
+      expect(find.text('Kapalı İlan'), findsNothing);
     });
 
     testWidgets('onaysız şirkette anlaşılır mesaj', (tester) async {

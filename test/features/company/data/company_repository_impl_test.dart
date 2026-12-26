@@ -155,15 +155,16 @@ void main() {
 
     test('ad bütün ilanlarda, şehir yalnızca eski şehri taşıyan ilanlarda değişir (COMP-R7)', () async {
       postings({
-        'p1': {'cityId': '06', 'sectorId': 'sec_software'},
+        'p1': {'title': 'Flutter Stajyeri', 'cityId': '06', 'sectorId': 'sec_software'},
         'p2': {'cityId': '35', 'sectorId': 'sec_finance'},
       });
       final info = sampleInfo(name: 'Yeni Ad', city: ('34', 'İstanbul'));
       expect(failureOf(await repository.update(sampleCompany(CompanyStatus.approved), info)), isNull);
       expect(batch.commits, 1);
       expect(batch.writes['internship_postings/p1'],
-          allOf(containsPair('companyName', 'Yeni Ad'), containsPair('cityId', '34'), containsPair('cityName', 'İstanbul')));
-      expect(batch.writes['internship_postings/p2']!.keys, unorderedEquals(['companyName', 'updatedAt']));
+          allOf(containsPair('companyName', 'Yeni Ad'),
+              containsPair('searchKeywords', ['flutter', 'stajyeri', 'yeni', 'ad']), containsPair('cityId', '34'), containsPair('cityName', 'İstanbul')));
+      expect(batch.writes['internship_postings/p2']!.keys, unorderedEquals(['companyName', 'searchKeywords', 'updatedAt']));
     });
 
     test('değişmesi gerekmeyen ilana yazılmaz', () async {
