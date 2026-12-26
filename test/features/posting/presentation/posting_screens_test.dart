@@ -384,4 +384,12 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('küçük ekranda ilanı olmayan onaysız şirket (NFR-04)', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(tester, AppRoutes.companyPostings,
+        role: AppRole.company, company: CompanyStatus.pending, size: const Size(320, 568));
+    expect(tester.takeException(), isNull);
+  });
 }
