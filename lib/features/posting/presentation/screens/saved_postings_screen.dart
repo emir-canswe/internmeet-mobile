@@ -58,6 +58,7 @@ class _SavedPostingsScreenState extends ConsumerState<SavedPostingsScreen> {
         (postings) => postings.where((posting) => !_hiddenIds.contains(posting.postingId)).toList());
     return AppScaffold(
       title: 'Kayıtlı İlanlar',
+      showNavigation: false,
       body: AsyncValueView<List<SavedPosting>>(
         value: saved,
         onRetry: () => ref.invalidate(savedPostingsProvider),

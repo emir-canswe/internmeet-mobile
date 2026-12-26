@@ -68,7 +68,7 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `AppTextField` | Etiket, hata mesajı, şifre göster/gizle desteği olan form alanı |
 | `AppDateField` | Dokununca Türkçe takvim açan tarih alanı |
 | `AppDropdownField<T>` | Az seçenekli açılır liste (ör. sınıf, dil seviyesi) |
-| `FormPageLayout` | Tam sayfa form düzeni: doğrulama, kaydet butonu, "kaydedilmedi" uyarısı |
+| `FormPageLayout` | Tam sayfa form düzeni: doğrulama, kaydet butonu, isteğe bağlı ikinci buton ("Taslak kaydet"), "kaydedilmedi" uyarısı |
 | `InfoRow` | Etiket–değer satırı |
 | `AppButton` | `isLoading` durumunda spinner gösteren, çift tıklamayı engelleyen buton |
 | `StatusChip` | Durum etiketi (§2.2) |
@@ -116,7 +116,7 @@ Veri gösteren **her ekran** dört durumu ele alır:
 ### 5.1 Rol Bazlı Alt Menü
 | Rol | Sekme 1 | Sekme 2 | Sekme 3 | Sekme 4 | Sekme 5 |
 |---|---|---|---|---|---|
-| student | Ana Sayfa | İlanlar | Başvurularım | Bildirimler | Profil (CV) |
+| student | Ana Sayfa | İlanlar | Başvurular | Bildirimler | Profil (CV) |
 | company | Ana Sayfa | İlanlarım | Başvurular | Bildirimler | Şirketim |
 | career_center | Ana Sayfa | Şirket Onayları | İlanlar | Raporlar | Bildirimler |
 | admin | Ana Sayfa | Kullanıcılar | Şirket Onayları | Raporlar | Yönetim |
@@ -288,12 +288,12 @@ flowchart TD
 ### S16 – İlanlarım
 - Sekmeler: Yayında / Taslak / Kapalı. Kart: başlık, başvuru sayısı, kontenjan doluluk (`acceptedCount/quota`), son tarih.
 - Kart menüsü: Düzenle, Yayına al / Kapat, Sil (yalnızca başvurusu yoksa).
-- FAB: **Yeni ilan** (şirket onaylı değilse pasif + açıklama).
+- FAB: **Yeni ilan**. Şirket onaylı değilse taslak hazırlanabilir (POST-R2) ve ekranda açıklama görünür; şirket bilgisi hiç girilmemişse şirket profiline yönlendirilir.
 - Empty: "Henüz ilan oluşturmadınız." + **İlk ilanını oluştur**.
 
 ### S17 – İlan Oluştur / Düzenle
 - Alanlar `04` §3.12'ye göre; yetenekler çoklu seçim (arama destekli).
-- Butonlar: **Taslak kaydet**, **Yayınla**.
+- Butonlar: **Taslak kaydet**, **Yayınla** (şirket onaylı değilse pasif + açıklama). Yayındaki ilanda yalnızca **Kaydet**.
 - Validasyon: son tarih bugünden sonra, kontenjan ≥ 1, kontenjan mevcut kabul sayısından az olamaz.
 
 ### S18 – Gelen Başvurular

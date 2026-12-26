@@ -409,10 +409,11 @@ erDiagram
 
 | Ekran | Sorgu | Gereken indeks |
 |---|---|---|
-| İlan listesi | `internship_postings` where `status == published` orderBy `publishedAt desc` | status ASC, publishedAt DESC |
-| İlan filtresi | + where `cityId ==` / `sectorId ==` / `workMode ==` | status, cityId, publishedAt DESC (her filtre için benzer) |
+| İlan listesi | `internship_postings` where `status == published` orderBy `publishedAt desc` | status ASC, publishedAt DESC. Süresi dolanlar okunduktan sonra elenir |
+| İlan filtresi | + where `cityId ==` / `sectorId ==` / `workMode ==` | status, cityId, publishedAt DESC (her filtre için benzer). `internshipType` için indeks yok, okunduktan sonra elenir |
 | İlan arama | where `searchKeywords array-contains` kelime, `status == published` | searchKeywords, status, publishedAt DESC |
 | Şirketin ilanları | where `companyId ==` orderBy `createdAt desc` | companyId ASC, createdAt DESC |
+| Şirket sayfasındaki ilanlar | where `status == published`, `companyId ==` | gerekmez (sıralama uygulamada) |
 | Başvurularım | `applications` where `studentId ==` orderBy `createdAt desc` | studentId ASC, createdAt DESC |
 | İlana gelen başvurular | where `postingId ==` + opsiyonel `status ==` orderBy `createdAt desc` | postingId, status, createdAt DESC |
 | Şirketin tüm başvuruları | where `companyId ==` orderBy `createdAt desc` | companyId ASC, createdAt DESC |

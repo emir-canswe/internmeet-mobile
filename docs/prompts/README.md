@@ -48,7 +48,7 @@ Her seferinde şu kurallara uy:
 | 07 | [system-data.md](07-system-data.md) | modules/system-data | 🔶 Kodlandı; gerçek veriyi yüklemek ve telefonda deneme kaldı |
 | 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 09 | [company.md](09-company.md) | modules/company-management | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
-| 10 | [posting.md](10-posting.md) | modules/internship-posting | ⏳ Bekliyor |
+| 10 | [posting.md](10-posting.md) | modules/internship-posting | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 11 | [application.md](11-application.md) | modules/application | ⏳ Bekliyor |
 | 12 | [interview.md](12-interview.md) | modules/interview | ⏳ Bekliyor |
 | 13 | [notification.md](13-notification.md) | modules/notification | ⏳ Bekliyor |

@@ -120,4 +120,5 @@ Ayarlar ekranını (S24) tamamla.
 - **Dokümanda yapılan güncellemeler:** `04` DB-06, `05` S24, `06` §3 ve §6, `modules/authentication.md` §4 ve §10
 - **Açık sorular:**
   - Tema seçimi uygulama kapanınca sıfırlanıyor. Kalıcı olması için `shared_preferences` paketi gerekir.
-  - Şirket hesabını silince yayındaki ilanları açık kalıyor. Dokümanda bir kural yok (08/09'da karar verilmeli).
+  - Şirket hesabını silince yayındaki ilanları açık kalıyor. Dokümanda bir kural yok. 10'da
+    otomatik kapatma eklenmedi; bu ilanları kariyer merkezi yayından kaldırabilir (FR-POST-07).

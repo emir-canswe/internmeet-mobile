@@ -27,7 +27,7 @@ List<NavDestination> destinationsFor(AppRole role) {
       return const [
         home,
         NavDestination('İlanlar', Icons.work_outline, Icons.work, AppRoutes.postings),
-        NavDestination('Başvurularım', Icons.assignment_outlined, Icons.assignment, AppRoutes.myApplications),
+        NavDestination('Başvurular', Icons.assignment_outlined, Icons.assignment, AppRoutes.myApplications),
         notifications,
         NavDestination('Profil', Icons.person_outline, Icons.person, AppRoutes.cvProfile),
       ];

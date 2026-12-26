@@ -69,7 +69,8 @@ runTransaction:
   tx.update(applicationRef, status: accepted)
   tx.set(historyRef, ...)
   tx.update(postingRef, acceptedCount: +1,
-            ve acceptedCount + 1 == quota ise status: closed, closedReason: quota_full)
+            ve acceptedCount + 1 == quota ise status: closed, closedReason: quota_full
+            + companies.activePostingCount: -1 (POST-R3))
   tx.set(notificationRef, ...)
 ```
 

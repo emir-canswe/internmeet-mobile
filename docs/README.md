@@ -20,8 +20,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [07](prompts/07-system-data.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veriyi yüklemek ve telefonda denemek kaldı |
 | [08](prompts/08-student-cv.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [09](prompts/09-company.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [10](prompts/10-posting.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
 
-10 ve sonrasına (ilan, başvuru, mülakat ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+11 ve sonrasına (başvuru, mülakat, bildirim ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -142,7 +143,7 @@ prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
 
 **Gün sonu test durumu:** 130 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
-## 26 Aralık – Öğrenci CV'si ve şirket yönetimi (Prompt 08 ve 09)
+## 26 Aralık – Öğrenci CV'si, şirket yönetimi ve staj ilanları (Prompt 08, 09 ve 10)
 
 **1. Öğrenci CV'si (08).** Öğrencinin CV'sini formlarla doldurduğu ekranları yazdık: kişisel bilgiler, eğitim, deneyim, yetenek,
 sertifika ve dil. Ekranın üstünde doluluk yüzdesi ve başvuru için eksik olanlar görünüyor.
@@ -162,12 +163,29 @@ gerekçesiyle reddediyor; reddedilen şirket düzeltip tekrar gönderebiliyor. H
 - `company_info.dart`: şirketin değiştirebildiği alanlar; onay durumu burada yok
 - `company_profile_screen.dart`: şirketin kendi sayfası ve durum kutusu
 - `company_approvals_screen.dart`, `company_review_sheet.dart`: kariyer merkezinin onay ekranı
-- `company_public_screen.dart`: herkese açık şirket sayfası (ilan listesi 10'da eklenecek)
+- `company_public_screen.dart`: herkese açık şirket sayfası
 
-**Kalan:** İkisi de gerçek Firebase ile **henüz denenmedi**. Şehir, sektör ve üniversite listeleri gerçek veritabanında
+**3. Staj ilanları (10).** Şirket ilan hazırlayıp yayınlıyor, kapatıyor ya da siliyor. Herkes ilanları arayıp filtreleyebiliyor,
+öğrenci ilan kaydedebiliyor, kariyer merkezi uygunsuz ilanı kaldırabiliyor. "Başvur" butonu görünüyor ama başvuru işlemi
+**henüz yok** (11'de yazılacak). Hepsi `lib/features/posting/` içinde:
+- `posting.dart`: ilan başvuruya açık mı, kaç kişilik yer kaldı; bu hesaplar yalnızca burada
+- `posting_validators.dart`: başlık, süre, kontenjan ve son başvuru tarihi kontrolleri
+- `posting_repository_impl.dart`: ilan listesini 20'şer getiriyor; durumu ve şirketin ilan sayısını birlikte yazıyor
+- `posting_list_screen.dart`, `posting_detail_screen.dart`: ilan listesi ve ilan detayı
+- `company_postings_screen.dart`, `posting_form_screen.dart`: şirketin ilanları ve ilan formu
+- `saved_postings_screen.dart`: öğrencinin kaydettiği ilanlar
+- `lib/core/utils/search_keyword_builder.dart`: aramada kullanılan kelimeleri üretiyor
+
+`firestore.rules`'a bir kural ekledik: kariyer merkezinin kaldırdığı ilan yeniden yayınlanamaz. Gerçek projeye
+**henüz yüklenmedi**.
+
+**Telefonda gördüğümüz:** Son sürüm telefona kuruldu ve öğrenci hesabıyla giriş yapıldığını gördük; yani giriş gerçek
+Firebase ile çalışıyor.
+
+**Kalan:** Üçü de gerçek Firebase ile **henüz denenmedi**. Şehir, sektör ve üniversite listeleri gerçek veritabanında
 olmadığı için önce başlangıç verileri yüklenmeli.
 
-**Gün sonu test durumu:** 208 Flutter testi ve 45 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+**Gün sonu test durumu:** 263 Flutter testi ve 49 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
 

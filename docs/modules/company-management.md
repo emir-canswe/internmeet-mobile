@@ -48,7 +48,7 @@ S08 Şirket Sayfası, S15 Şirket Profili, S21 Şirket Onayları – `05` §7.
 | COMP-R4 | **Onay (tek batch):** `status = approved`, `reviewedBy`, `reviewedAt` + şirket sahibine bildirim + `audit_logs` (`company.approved`). Yazmadan önce şirketin hâlâ `pending` olduğu kontrol edilir. |
 | COMP-R5 | **Red (tek batch):** `status = rejected`, `rejectionReason` (zorunlu, ≥ 10 karakter) + bildirim + audit log. |
 | COMP-R6 | Reddedilen şirket bilgilerini düzenleyip "Tekrar gönder" dediğinde `status` tekrar `pending` olur. *(Rules: şirket yalnızca `rejected → pending` geçişini yapabilir.)* |
-| COMP-R7 | Şirket adı değişirse bütün ilanlardaki `companyName` batch ile güncellenir (DB-10). İlanın kendi sektörü ve şehri vardır; bunlar yalnızca şirketin **eski değerini** taşıyan ilanlarda değişir. |
+| COMP-R7 | Şirket adı değişirse bütün ilanlardaki `companyName` ve arama kelimeleri (`searchKeywords`) batch ile güncellenir (DB-10). İlanın kendi sektörü ve şehri vardır; bunlar yalnızca şirketin **eski değerini** taşıyan ilanlarda değişir. |
 
 ## 7. Yetkilendirme
 `06` §3 ve §6 `companies`, `company_members` blokları. Kariyer merkezi ve admin yalnızca onay alanlarını değiştirebilir.
