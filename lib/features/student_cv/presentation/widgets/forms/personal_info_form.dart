@@ -60,9 +60,9 @@ class _PersonalInfoFormState extends ConsumerState<PersonalInfoForm> {
         department: _department.text.trim(),
         grade: _grade!,
         gpa: CvValidators.parseGpa(_gpa.text),
-        about: CvValidators.emptyToNull(_about.text),
-        linkedinUrl: CvValidators.normalizeUrl(_linkedin.text),
-        githubUrl: CvValidators.normalizeUrl(_github.text),
+        about: Validators.emptyToNull(_about.text),
+        linkedinUrl: Validators.normalizeUrl(_linkedin.text),
+        githubUrl: Validators.normalizeUrl(_github.text),
       );
 
   @override

@@ -7,7 +7,7 @@ import 'notification_type.dart';
 /// Bildirim metinlerinin tek kaynağı – docs/modules/notification.md §6 (NOT-R1 … NOT-R6).
 ///
 /// Diğer modüller (company, posting, application, interview) bildirimi kendileri yazmaz;
-/// buradan üretip `NotificationRepository.addToBatch` ile ana işlemle aynı batch'e ekler.
+/// buradan üretip `NotificationWriter.addToBatch` ile ana işlemle aynı batch'e ekler.
 /// Böylece metin değişirse tek dosya değişir (Single Responsibility).
 abstract final class NotificationFactory {
   static final DateFormat _dateTime = DateFormat('dd.MM.yyyy HH:mm');

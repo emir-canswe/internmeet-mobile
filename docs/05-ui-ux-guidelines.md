@@ -68,6 +68,8 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `AppTextField` | Etiket, hata mesajı, şifre göster/gizle desteği olan form alanı |
 | `AppDateField` | Dokununca Türkçe takvim açan tarih alanı |
 | `AppDropdownField<T>` | Az seçenekli açılır liste (ör. sınıf, dil seviyesi) |
+| `FormPageLayout` | Tam sayfa form düzeni: doğrulama, kaydet butonu, "kaydedilmedi" uyarısı |
+| `InfoRow` | Etiket–değer satırı |
 | `AppButton` | `isLoading` durumunda spinner gösteren, çift tıklamayı engelleyen buton |
 | `StatusChip` | Durum etiketi (§2.2) |
 | `PostingCard` | İlan kartı: başlık, şirket, şehir, çalışma şekli, kalan kontenjan, son tarih |
@@ -251,7 +253,7 @@ flowchart TD
 - Kariyer merkezi: **Yayından kaldır** (ConfirmDialog).
 
 ### S08 – Şirket Sayfası
-- Logo, ad, sektör, şehir, çalışan sayısı, web sitesi, açıklama, şirketin yayındaki ilanları.
+- Şirketin baş harfi (logo yükleme kapsam dışı), ad, sektör, şehir, çalışan sayısı, web sitesi, açıklama, şirketin yayındaki ilanları.
 - Empty (ilan yok): "Bu şirketin şu an açık ilanı yok."
 
 ### S09 – CV Profili
@@ -281,7 +283,7 @@ flowchart TD
 - Empty: "Planlanmış mülakatınız yok."
 
 ### S15 – Şirket Profili
-- Alanlar `04` §3.10'a göre. Durum banner'ı: Onay bekliyor (gri) / Onaylı (yeşil) / Reddedildi (kırmızı + gerekçe + **Düzenleyip tekrar gönder**).
+- Şirket yoksa kayıt formu (**Onaya gönder**); varsa bilgiler + **Bilgileri düzenle**. Alanlar `04` §3.10'a göre. Durum banner'ı: Onay bekliyor (gri) / Onaylı (yeşil) / Reddedildi (kırmızı + gerekçe + **Düzenleyip tekrar gönder**).
 
 ### S16 – İlanlarım
 - Sekmeler: Yayında / Taslak / Kapalı. Kart: başlık, başvuru sayısı, kontenjan doluluk (`acceptedCount/quota`), son tarih.

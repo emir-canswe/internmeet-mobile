@@ -47,7 +47,7 @@ Her seferinde şu kurallara uy:
 | 06 | [authentication.md](06-authentication.md) | modules/authentication | 🔶 Kodlandı; yeni kuralın yüklenmesi ve telefonda deneme kaldı |
 | 07 | [system-data.md](07-system-data.md) | modules/system-data | 🔶 Kodlandı; gerçek veriyi yüklemek ve telefonda deneme kaldı |
 | 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
-| 09 | [company.md](09-company.md) | modules/company-management | ⏳ Bekliyor |
+| 09 | [company.md](09-company.md) | modules/company-management | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 10 | [posting.md](10-posting.md) | modules/internship-posting | ⏳ Bekliyor |
 | 11 | [application.md](11-application.md) | modules/application | ⏳ Bekliyor |
 | 12 | [interview.md](12-interview.md) | modules/interview | ⏳ Bekliyor |
@@ -58,7 +58,7 @@ Her seferinde şu kurallara uy:
 | 17 | [role-management.md](17-role-management.md) | modules/role-management | ⏳ Bekliyor |
 | 18 | [testing.md](18-testing.md) | tümü | ⏳ Bekliyor |
 
-> Not: Bildirim modülü (13) diğer modüllerin batch'lerinde kullanıldığı için `NotificationRepository.addToBatch`
+> Not: Bildirim modülü (13) diğer modüllerin batch'lerinde kullanıldığı için `NotificationWriter.addToBatch`
 > ve `NotificationFactory` **03 – core-infrastructure** adımında iskelet olarak oluşturulur; 13. adımda ekranı tamamlanır.
 > Aynı şekilde `AuditLogRepository.addToBatch` 03. adımda iskelet olarak oluşturulur.
 

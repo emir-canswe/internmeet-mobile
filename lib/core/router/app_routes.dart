@@ -12,6 +12,7 @@ class AppRoutes {
   static const postings = '/postings';
   static const postingDetail = '/postings/:id';
   static const companyPublic = '/companies/:id';
+  static String companyPublicOf(String id) => '/companies/$id';
 
   // Giriş yapmış tüm roller
   static const home = '/home';
@@ -34,6 +35,9 @@ class AppRoutes {
 
   // Şirket
   static const companyProfile = '/company/profile';
+
+  /// Aynı sayfanın düzenleme formu.
+  static const companyProfileEdit = '$companyProfile?duzenle=1';
   static const companyPostings = '/company/postings';
   static const postingNew = '/company/postings/new';
   static const postingEdit = '/company/postings/:id/edit';

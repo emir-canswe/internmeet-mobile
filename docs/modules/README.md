@@ -25,11 +25,12 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 | Modül | Durum |
 |---|---|
 | Kimlik Doğrulama | Bütün ekranları kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. Tema seçimi kalıcı değil |
-| Bildirimler | Yalnızca domain katmanı (sınıflar ve repository arayüzü) |
-| Kullanıcı Yönetimi | Yalnızca işlem kaydının (audit log) domain katmanı |
+| Bildirimler | Domain katmanı ve bildirimi diğer işlemlerle birlikte yazan sınıf; ekranı yok |
+| Kullanıcı Yönetimi | Yalnızca işlem kaydını (audit log) yazan kısım; ekranları yok |
 | Sabit Veriler | Seçim alanları ve yönetim ekranı kodlandı, testleri geçti; gerçek veritabanı boş olduğu için henüz gerçek veriyle denenmedi |
 | Öğrenci CV | İki ekranı ve şirketin göreceği salt okunur görünüm kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
-| Diğer 7 modül | Henüz başlanmadı |
+| Şirket Yönetimi | Üç ekranı kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. Şirket sayfasındaki ilan listesi 10'da eklenecek |
+| Diğer 6 modül | Henüz başlanmadı |
 
 ## Şablon
 1. Amaç ve kapsam

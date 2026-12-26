@@ -52,11 +52,10 @@ class CvValidators {
   static String? endDate(DateTime? end, {required DateTime? start}) =>
       end != null && start != null && end.isBefore(start) ? 'Bitiş, başlangıçtan önce olamaz.' : null;
 
-  static String? url(String? value) => _isUrl(value) ? null : 'Geçerli bir bağlantı girin.';
   static String? linkedin(String? value) =>
-      _isUrl(value, domain: 'linkedin.com') ? null : 'Geçerli bir LinkedIn bağlantısı girin.';
+      Validators.isUrl(value, domain: 'linkedin.com') ? null : 'Geçerli bir LinkedIn bağlantısı girin.';
   static String? github(String? value) =>
-      _isUrl(value, domain: 'github.com') ? null : 'Geçerli bir GitHub bağlantısı girin.';
+      Validators.isUrl(value, domain: 'github.com') ? null : 'Geçerli bir GitHub bağlantısı girin.';
 
   // ---------- Yazılanı kayda hazırlama ----------
 
@@ -64,15 +63,6 @@ class CvValidators {
 
   /// Türkçe klavyede ondalık ayıracı virgüldür: "3,25" de kabul edilir.
   static double? parseGpa(String? value) => double.tryParse((value ?? '').trim().replaceAll(',', '.'));
-
-  /// Boş metin yerine null kaydedilir.
-  static String? emptyToNull(String? value) => (value ?? '').trim().isEmpty ? null : value!.trim();
-
-  /// "github.com/ali" yazılırsa başına https:// eklenir.
-  static String? normalizeUrl(String? value) {
-    final text = emptyToNull(value);
-    return text == null || text.contains('://') ? text : 'https://$text';
-  }
 
   // ---------- Kaydın tamamı (use case'ler) ----------
 
@@ -104,21 +94,11 @@ class CvValidators {
         Certificate() => name(item.name, 'Sertifika adı') ??
             name(item.issuer, 'Veren kurum') ??
             pastDate(item.issueDate) ??
-            url(item.credentialUrl),
+            Validators.url(item.credentialUrl),
         StudentLanguage() => name(item.language, 'Dil'),
       };
 
   static String? _optionalGpa(double? value) => value == null ? null : gpa('$value');
 
   static bool _gpaInRange(double? value) => value != null && value >= 0 && value <= 4;
-
-  /// Bağlantılar zorunlu değildir; boşsa geçerlidir.
-  static bool _isUrl(String? value, {String? domain}) {
-    final text = normalizeUrl(value);
-    if (text == null) return true;
-    final uri = Uri.tryParse(text);
-    if (uri == null || !(uri.isScheme('https') || uri.isScheme('http')) || text.contains(_space)) return false;
-    final host = uri.host.toLowerCase();
-    return domain == null ? host.contains('.') : host == domain || host.endsWith('.$domain');
-  }
 }

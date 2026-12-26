@@ -329,6 +329,41 @@ describe('Geçerli akışlar kabul edilir', () => {
       { completionRate: 50, isCvComplete: true, updatedAt: serverTimestamp() });
     await assertSucceeds(b.commit());
   });
+  it('EK-24 kariyer merkezi kararı bildirim ve işlem kaydıyla birlikte yazar (COMP-R4, COMP-R5)', async () => {
+    const review = (status, rejectionReason) => {
+      const db = as('career1');
+      const b = writeBatch(db);
+      b.update(doc(db, 'companies/compP'), { status, rejectionReason, reviewedBy: 'career1',
+        reviewedAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      b.set(doc(collection(db, 'notifications')), notification('ownerP', 'career1',
+        { type: 'company_review', relatedType: 'company', relatedId: 'compP', createdAt: serverTimestamp() }));
+      b.set(doc(collection(db, 'audit_logs')), { actorId: 'career1', actorRole: 'career_center',
+        action: `company.${status}`, targetType: 'company', targetId: 'compP',
+        details: { companyName: 'Test A.Ş.' }, createdAt: serverTimestamp() });
+      return b.commit();
+    };
+    await assertSucceeds(getDocs(query(collection(as('career1'), 'companies'), where('status', '==', 'pending'))));
+    await assertFails(review('rejected', 'kısa'));
+    await assertSucceeds(review('rejected', 'Vergi numarası hatalı.'));
+    // Şirket düzeltip yeniden gönderir (COMP-R6), sonra onaylanır.
+    await assertSucceeds(updateDoc(doc(as('ownerP'), 'companies/compP'),
+      { taxNumber: '9876543210', status: 'pending', updatedAt: serverTimestamp() }));
+    await assertSucceeds(review('approved', null));
+    await assertSucceeds(getDoc(doc(guest(), 'companies/compP')));
+  });
+  it('EK-25 şirket adını 30 ilanındaki kopyalarla birlikte değiştirir (COMP-R7)', async () => {
+    await admin((db) => {
+      const b = writeBatch(db);
+      for (let i = 0; i < 30; i++) b.set(doc(db, `internship_postings/a${i}`), posting('compA', 'published'));
+      return b.commit();
+    });
+    const db = as('ownerA');
+    const mine = await getDocs(query(collection(db, 'internship_postings'), where('companyId', '==', 'compA')));
+    const b = writeBatch(db);
+    b.update(doc(db, 'companies/compA'), { name: 'Yeni Ad', updatedAt: serverTimestamp() });
+    mine.forEach((d) => b.update(d.ref, { companyName: 'Yeni Ad', updatedAt: serverTimestamp() }));
+    await assertSucceeds(b.commit());
+  });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
     await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),

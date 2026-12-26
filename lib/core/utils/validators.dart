@@ -6,6 +6,7 @@ class Validators {
   static final _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
   static final _letter = RegExp(r'[a-zA-ZçğıöşüÇĞİÖŞÜ]');
   static final _digit = RegExp(r'[0-9]');
+  static final _space = RegExp(r'\s');
 
   static String? fullName(String? value) {
     final length = (value ?? '').trim().length;
@@ -27,4 +28,25 @@ class Validators {
 
   static String? passwordRepeat(String? value, String password) =>
       value == password ? null : 'Şifreler eşleşmiyor.';
+
+  /// İsteğe bağlı bağlantı; boşsa geçerlidir. [domain] verilirse o alan adında olmalıdır.
+  static bool isUrl(String? value, {String? domain}) {
+    final text = normalizeUrl(value);
+    if (text == null) return true;
+    final uri = Uri.tryParse(text);
+    if (uri == null || !(uri.isScheme('https') || uri.isScheme('http')) || text.contains(_space)) return false;
+    final host = uri.host.toLowerCase();
+    return domain == null ? host.contains('.') : host == domain || host.endsWith('.$domain');
+  }
+
+  static String? url(String? value) => isUrl(value) ? null : 'Geçerli bir bağlantı girin.';
+
+  /// Boş metin yerine null kaydedilir.
+  static String? emptyToNull(String? value) => (value ?? '').trim().isEmpty ? null : value!.trim();
+
+  /// "github.com/ali" yazılırsa başına https:// eklenir.
+  static String? normalizeUrl(String? value) {
+    final text = emptyToNull(value);
+    return text == null || text.contains('://') ? text : 'https://$text';
+  }
 }

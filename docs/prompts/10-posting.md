@@ -27,7 +27,9 @@
 6. Ekranlar: S06 (arama + filtre bottom sheet'i + sonsuz kaydırma), S07 (05 §7 S07'deki bütün durumlara
    göre alttaki buton değişsin; "Başvur" şimdilik ApplyButton'da placeholder callback olsun), S13,
    S16 (3 sekme) ve S17 (taslak kaydet / yayınla).
-7. T-POST-01..04, T-POST-06 ve T-POST-07 testlerini yaz.
+7. 09'dan kalan iki iş: S08'de şirketin yayındaki ilanlarını listele; şirket adı değişince (COMP-R7)
+   ilanların searchKeywords alanını da yenile.
+8. T-POST-01..04, T-POST-06 ve T-POST-07 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

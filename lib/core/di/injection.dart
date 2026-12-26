@@ -12,6 +12,18 @@ import '../../features/auth/domain/usecases/sign_in_use_case.dart';
 import '../../features/auth/domain/usecases/sign_out_use_case.dart';
 import '../../features/auth/domain/usecases/sign_up_use_case.dart';
 import '../../features/auth/domain/usecases/watch_current_user_use_case.dart';
+import '../../features/company/data/datasources/company_remote_data_source.dart';
+import '../../features/company/data/repositories/company_repository_impl.dart';
+import '../../features/company/domain/repositories/company_repository.dart';
+import '../../features/company/domain/usecases/approve_company_use_case.dart';
+import '../../features/company/domain/usecases/create_company_use_case.dart';
+import '../../features/company/domain/usecases/get_company_by_id_use_case.dart';
+import '../../features/company/domain/usecases/reject_company_use_case.dart';
+import '../../features/company/domain/usecases/update_company_use_case.dart';
+import '../../features/company/domain/usecases/watch_companies_by_status_use_case.dart';
+import '../../features/company/domain/usecases/watch_my_company_use_case.dart';
+import '../../features/notification/data/repositories/notification_writer_impl.dart';
+import '../../features/notification/domain/repositories/notification_writer.dart';
 import '../../features/student_cv/data/datasources/cv_remote_data_source.dart';
 import '../../features/student_cv/data/repositories/cv_repository_impl.dart';
 import '../../features/student_cv/domain/repositories/cv_repository.dart';
@@ -29,6 +41,10 @@ import '../../features/system_data/domain/usecases/get_skills_use_case.dart';
 import '../../features/system_data/domain/usecases/get_universities_use_case.dart';
 import '../../features/system_data/domain/usecases/save_lookup_item_use_case.dart';
 import '../../features/system_data/domain/usecases/set_lookup_item_active_use_case.dart';
+import '../../features/user_management/data/repositories/audit_log_repository_impl.dart';
+import '../../features/user_management/domain/repositories/audit_log_repository.dart';
+import '../data/firestore_batch_writer.dart';
+import '../utils/batch_writer.dart';
 
 /// Uygulamadaki nesnelerin kayıt yeri. Gerçek sınıflar burada kaydedilir; onları kullanan kod yalnızca
 /// soyut sınıfı bilir (Dependency Inversion).
@@ -38,11 +54,18 @@ Future<void> configureDependencies() async {
   // Dış servisler (Firebase)
   sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
+  // Factory: her toplu yazma kendi BatchWriter'ını kullanır.
+  sl.registerFactory<BatchWriter>(() => FirestoreBatchWriter(sl()));
+
+  // Diğer modüllerin toplu yazmalarına bildirim ve işlem kaydı ekleyen sınıflar
+  sl.registerLazySingleton<NotificationWriter>(() => const NotificationWriterImpl());
+  sl.registerLazySingleton<AuditLogRepository>(() => const AuditLogRepositoryImpl());
 
   // Her modül kendi data source, repository ve use case'lerini aşağıda kaydeder.
   _registerAuth();
   _registerSystemData();
   _registerStudentCv();
+  _registerCompany();
 }
 
 void _registerAuth() {
@@ -79,4 +102,18 @@ void _registerStudentCv() {
     ..registerLazySingleton(() => SavePersonalInfoUseCase(sl()))
     ..registerLazySingleton(() => SaveCvItemUseCase(sl()))
     ..registerLazySingleton(() => DeleteCvItemUseCase(sl()));
+}
+
+void _registerCompany() {
+  sl
+    ..registerLazySingleton(() => CompanyRemoteDataSource(sl()))
+    ..registerLazySingleton<CompanyRepository>(
+        () => CompanyRepositoryImpl(sl(), sl(), sl(), () => sl<BatchWriter>()))
+    ..registerLazySingleton(() => CreateCompanyUseCase(sl()))
+    ..registerLazySingleton(() => UpdateCompanyUseCase(sl()))
+    ..registerLazySingleton(() => WatchMyCompanyUseCase(sl()))
+    ..registerLazySingleton(() => GetCompanyByIdUseCase(sl()))
+    ..registerLazySingleton(() => WatchCompaniesByStatusUseCase(sl()))
+    ..registerLazySingleton(() => ApproveCompanyUseCase(sl()))
+    ..registerLazySingleton(() => RejectCompanyUseCase(sl()));
 }

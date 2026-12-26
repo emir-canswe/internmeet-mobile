@@ -14,12 +14,13 @@ FR-COMP-01..05, FR-CAR-01..02, FR-NOT-03, FR-ADM-06
 ```
 features/company/
 ├── data/
-│   ├── datasources/company_remote_data_source.dart
-│   ├── models/  company_model · company_member_model
-│   └── repositories/company_repository_impl.dart
+│   ├── datasources/company_remote_data_source.dart   # yalnızca okuma; yazmalar BatchWriter ile
+│   ├── models/company_model.dart                     # companies + company_members alanları
+│   └── repositories/company_repository_impl.dart     # COMP-R1..R7
 ├── domain/
-│   ├── entities/  company · company_status (enum)
+│   ├── entities/  company · company_info (şirketin girdiği alanlar) · company_status (enum) · company_review (karar)
 │   ├── repositories/company_repository.dart
+│   ├── services/company_validators.dart              # §8
 │   └── usecases/
 │       ├── create_company_use_case.dart
 │       ├── update_company_use_case.dart
@@ -29,9 +30,10 @@ features/company/
 │       ├── approve_company_use_case.dart
 │       └── reject_company_use_case.dart
 └── presentation/
-    ├── providers/  my_company_provider · company_approval_controller
+    ├── providers/  company_providers (myCompanyProvider ...) · company_form_controller · company_approval_controller
     ├── screens/  company_profile_screen (S15) · company_public_screen (S08) · company_approvals_screen (S21)
-    └── widgets/  company_status_banner · company_review_sheet
+    └── widgets/  company_status_banner · company_review_sheet · company_form · company_details · company_header
+                  company_list_tab
 ```
 
 ## 5. Ekranlar
@@ -42,11 +44,11 @@ S08 Şirket Sayfası, S15 Şirket Profili, S21 Şirket Onayları – `05` §7.
 |---|---|
 | COMP-R1 | **Şirket oluşturma (tek batch):** `companies` (status `pending`, ownerId = uid) + `company_members/{companyId}_{uid}` (memberRole `owner`) + `users/{uid}.companyId`. |
 | COMP-R2 | Bir kullanıcı yalnızca bir şirkete bağlı olabilir (`users.companyId` doluysa oluşturma engellenir). |
-| COMP-R3 | Şirket `status`, `rejectionReason`, `reviewedBy`, `reviewedAt` alanlarını değiştiremez. |
-| COMP-R4 | **Onay (tek batch):** `status = approved`, `reviewedBy`, `reviewedAt` + şirket sahibine bildirim + `audit_logs` (`company.approved`). |
+| COMP-R3 | Şirket `status`, `rejectionReason`, `reviewedBy`, `reviewedAt` alanlarını değiştiremez. Form yalnızca `CompanyInfo` gönderir; bu alanlar onda yoktur. |
+| COMP-R4 | **Onay (tek batch):** `status = approved`, `reviewedBy`, `reviewedAt` + şirket sahibine bildirim + `audit_logs` (`company.approved`). Yazmadan önce şirketin hâlâ `pending` olduğu kontrol edilir. |
 | COMP-R5 | **Red (tek batch):** `status = rejected`, `rejectionReason` (zorunlu, ≥ 10 karakter) + bildirim + audit log. |
 | COMP-R6 | Reddedilen şirket bilgilerini düzenleyip "Tekrar gönder" dediğinde `status` tekrar `pending` olur. *(Rules: şirket yalnızca `rejected → pending` geçişini yapabilir.)* |
-| COMP-R7 | Şirket adı, sektör veya şehir değişirse şirkete ait ilanlardaki denormalize alanlar batch ile güncellenir (DB-10). |
+| COMP-R7 | Şirket adı değişirse bütün ilanlardaki `companyName` batch ile güncellenir (DB-10). İlanın kendi sektörü ve şehri vardır; bunlar yalnızca şirketin **eski değerini** taşıyan ilanlarda değişir. |
 
 ## 7. Yetkilendirme
 `06` §3 ve §6 `companies`, `company_members` blokları. Kariyer merkezi ve admin yalnızca onay alanlarını değiştirebilir.
@@ -59,7 +61,9 @@ S08 Şirket Sayfası, S15 Şirket Profili, S21 Şirket Onayları – `05` §7.
 | Web sitesi | Geçerli URL (opsiyonel) |
 | Açıklama | 30–2000 karakter |
 | Sektör, şehir, çalışan sayısı | Zorunlu seçim |
-| Red gerekçesi | ≥ 10 karakter |
+| Adres | 5–200 karakter |
+| Yetkilinin unvanı (yalnızca ilk kayıtta) | 2–60 karakter |
+| Red gerekçesi | 10–1000 karakter |
 
 ## 9. İlişkiler
 - **Kullandığı:** `auth`, `system_data` (sektör, şehir), `notification`, `user_management` (audit log servisi).

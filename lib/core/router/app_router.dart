@@ -7,6 +7,9 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/settings_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/company/presentation/screens/company_approvals_screen.dart';
+import '../../features/company/presentation/screens/company_profile_screen.dart';
+import '../../features/company/presentation/screens/company_public_screen.dart';
 import '../../features/student_cv/domain/entities/cv_section.dart';
 import '../../features/student_cv/presentation/screens/cv_profile_screen.dart';
 import '../../features/student_cv/presentation/screens/cv_section_form_screen.dart';
@@ -41,6 +44,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()), // S04
       GoRoute(path: AppRoutes.cvProfile, builder: (_, _) => const CvProfileScreen()), // S09
       GoRoute(path: AppRoutes.cvSection, builder: _buildCvSection), // S10
+      GoRoute(
+        path: AppRoutes.companyPublic, // S08
+        builder: (_, state) => CompanyPublicScreen(companyId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.companyProfile, // S15
+        builder: (_, state) => CompanyProfileScreen(isEditing: state.uri.queryParameters.containsKey('duzenle')),
+      ),
+      GoRoute(path: AppRoutes.companyApprovals, builder: (_, _) => const CompanyApprovalsScreen()), // S21
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
       GoRoute(path: AppRoutes.adminLookups, builder: (_, _) => const SystemDataScreen()), // S27
       for (final entry in _placeholders.entries)
@@ -82,12 +94,10 @@ const _placeholders = <String, _ScreenInfo>{
   AppRoutes.home: _ScreenInfo('Ana Sayfa'), // S05
   AppRoutes.postings: _ScreenInfo('İlanlar'), // S06
   AppRoutes.postingDetail: _ScreenInfo('İlan Detayı', showNavigation: false), // S07
-  AppRoutes.companyPublic: _ScreenInfo('Şirket', showNavigation: false), // S08
   AppRoutes.myApplications: _ScreenInfo('Başvurularım'), // S11
   AppRoutes.applicationDetail: _ScreenInfo('Başvuru Detayı', showNavigation: false), // S12
   AppRoutes.savedPostings: _ScreenInfo('Kayıtlı İlanlar'), // S13
   AppRoutes.myInterviews: _ScreenInfo('Mülakatlarım'), // S14
-  AppRoutes.companyProfile: _ScreenInfo('Şirket Profili'), // S15
   AppRoutes.companyPostings: _ScreenInfo('İlanlarım'), // S16
   AppRoutes.postingNew: _ScreenInfo('Yeni İlan', showNavigation: false), // S17
   AppRoutes.postingEdit: _ScreenInfo('İlanı Düzenle', showNavigation: false), // S17
@@ -95,7 +105,6 @@ const _placeholders = <String, _ScreenInfo>{
   AppRoutes.applicantDetail: _ScreenInfo('Aday Detayı', showNavigation: false), // S19
   AppRoutes.interviewNew: _ScreenInfo('Mülakat Planla', showNavigation: false), // S20
   AppRoutes.interviewEdit: _ScreenInfo('Mülakatı Düzenle', showNavigation: false), // S20
-  AppRoutes.companyApprovals: _ScreenInfo('Şirket Onayları'), // S21
   AppRoutes.reports: _ScreenInfo('Raporlar'), // S22
   AppRoutes.notifications: _ScreenInfo('Bildirimler'), // S23
   AppRoutes.adminUsers: _ScreenInfo('Kullanıcı Yönetimi'), // S25

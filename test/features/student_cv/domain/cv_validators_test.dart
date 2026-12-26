@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:internmeet_mobile/core/utils/validators.dart';
 import 'package:internmeet_mobile/features/student_cv/domain/entities/cv_item.dart';
 import 'package:internmeet_mobile/features/student_cv/domain/services/cv_validators.dart';
 
@@ -64,8 +65,8 @@ void main() {
     }
     expect(CvValidators.github('github.com/ali'), isNull);
     expect(CvValidators.github('https://github.com.sahte.net/ali'), isNotNull);
-    expect(CvValidators.normalizeUrl(' github.com/ali '), 'https://github.com/ali');
-    expect(CvValidators.url('javascript://x.y'), isNotNull);
+    expect(Validators.normalizeUrl(' github.com/ali '), 'https://github.com/ali');
+    expect(Validators.url('javascript://x.y'), isNotNull);
   });
 
   test('hakkımda en fazla 500 karakter', () {

@@ -15,7 +15,8 @@
 
 Bildirim modülünü tamamlayalım, domain'i 03. adımda kurmuştuk.
 
-1. data → NotificationRemoteDataSource, NotificationModel, NotificationRepositoryImpl (addToBatch dahil).
+1. data → NotificationRemoteDataSource, NotificationModel, NotificationRepositoryImpl. (addToBatch 09'da
+   NotificationWriter olarak yazıldı.)
    Okunmamış sayısını count() aggregate ile al.
 2. use case'ler: watch_my_notifications (30'ar sayfalama), watch_unread_count, mark_as_read,
    mark_all_as_read (batch), delete_notification.

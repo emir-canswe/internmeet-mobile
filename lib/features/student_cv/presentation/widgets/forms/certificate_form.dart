@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../core/utils/validators.dart';
 import '../../../../../core/widgets/app_date_field.dart';
 import '../../../../../core/widgets/app_text_field.dart';
 import '../../../domain/entities/cv_item.dart';
@@ -36,7 +37,7 @@ class _CertificateFormState extends State<CertificateForm> {
         name: _name.text.trim(),
         issuer: _issuer.text.trim(),
         issueDate: _issueDate!,
-        credentialUrl: CvValidators.normalizeUrl(_url.text),
+        credentialUrl: Validators.normalizeUrl(_url.text),
       );
 
   @override
@@ -71,7 +72,7 @@ class _CertificateFormState extends State<CertificateForm> {
         AppTextField(
           label: 'Doğrulama linki (isteğe bağlı)',
           controller: _url,
-          validator: CvValidators.url,
+          validator: Validators.url,
           keyboardType: TextInputType.url,
           textInputAction: TextInputAction.done,
           prefixIcon: Icons.link,

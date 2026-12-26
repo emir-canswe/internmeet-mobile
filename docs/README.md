@@ -19,8 +19,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [06](prompts/06-authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Yeni kuralı yüklemek ve gerçek Firebase ile denemek kaldı |
 | [07](prompts/07-system-data.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veriyi yüklemek ve telefonda denemek kaldı |
 | [08](prompts/08-student-cv.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [09](prompts/09-company.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 
-09 ve sonrasına (şirket, ilan, başvuru ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+10 ve sonrasına (ilan, başvuru, mülakat ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -141,12 +142,12 @@ prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
 
 **Gün sonu test durumu:** 130 Flutter testi ve 42 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
-## 26 Aralık – Öğrenci CV'si (Prompt 08)
+## 26 Aralık – Öğrenci CV'si ve şirket yönetimi (Prompt 08 ve 09)
 
-**Ne yaptık:** Öğrencinin CV'sini formlarla doldurduğu ekranları yazdık: kişisel bilgiler, eğitim, deneyim, yetenek,
+**1. Öğrenci CV'si (08).** Öğrencinin CV'sini formlarla doldurduğu ekranları yazdık: kişisel bilgiler, eğitim, deneyim, yetenek,
 sertifika ve dil. Ekranın üstünde doluluk yüzdesi ve başvuru için eksik olanlar görünüyor.
 
-**Nerede:** `lib/features/student_cv/`
+Hepsi `lib/features/student_cv/` içinde:
 - `cv_completion_calculator.dart`: doluluk yüzdesini ve başvuruya uygunluğu hesaplıyor
 - `cv_validators.dart`: telefon, yaş, not ortalaması, tarih ve bağlantı kontrolleri
 - `save_cv_item_use_case.dart`: beş bölümün kaydını tek sınıfla yapıyor
@@ -155,10 +156,18 @@ sertifika ve dil. Ekranın üstünde doluluk yüzdesi ve başvuru için eksik ol
 - `cv_readonly_view.dart`: şirketin göreceği, değiştirilemeyen CV (ekrana 11'de bağlanacak)
 - `lib/core/localization/turkish_date_picker_localizations.dart`: takvimi Türkçe gösteriyor
 
-**Kalan:** Gerçek Firebase ile **henüz denenmedi**. Şehir ve üniversite listeleri gerçek veritabanında olmadığı için
-önce başlangıç verileri yüklenmeli.
+**2. Şirket yönetimi (09).** Şirket yetkilisi bilgilerini girip onaya gönderiyor; kariyer merkezi onaylıyor ya da
+gerekçesiyle reddediyor; reddedilen şirket düzeltip tekrar gönderebiliyor. Hepsi `lib/features/company/` içinde:
+- `company_repository_impl.dart`: şirket kaydını, kararı, bildirimi ve işlem kaydını tek seferde yazıyor
+- `company_info.dart`: şirketin değiştirebildiği alanlar; onay durumu burada yok
+- `company_profile_screen.dart`: şirketin kendi sayfası ve durum kutusu
+- `company_approvals_screen.dart`, `company_review_sheet.dart`: kariyer merkezinin onay ekranı
+- `company_public_screen.dart`: herkese açık şirket sayfası (ilan listesi 10'da eklenecek)
 
-**Gün sonu test durumu:** 176 Flutter testi ve 43 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+**Kalan:** İkisi de gerçek Firebase ile **henüz denenmedi**. Şehir, sektör ve üniversite listeleri gerçek veritabanında
+olmadığı için önce başlangıç verileri yüklenmeli.
+
+**Gün sonu test durumu:** 208 Flutter testi ve 45 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
 ---
 

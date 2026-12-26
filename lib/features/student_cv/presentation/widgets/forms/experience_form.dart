@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../core/utils/validators.dart';
 import '../../../../../core/widgets/app_dropdown_field.dart';
 import '../../../../../core/widgets/app_text_field.dart';
 import '../../../domain/entities/cv_item.dart';
@@ -39,7 +40,7 @@ class _ExperienceFormState extends State<ExperienceForm> {
         type: _type!,
         title: _title.text.trim(),
         organization: _organization.text.trim(),
-        description: CvValidators.emptyToNull(_description.text),
+        description: Validators.emptyToNull(_description.text),
         startDate: _period.start!,
         endDate: _period.end,
       );

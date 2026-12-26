@@ -14,10 +14,11 @@ FR-NOT-01..06
 ## 4. Klasör Yapısı ve Sınıflar
 ```
 features/notification/
-├── data/   datasources/notification_remote_data_source · models/notification_model · repositories/notification_repository_impl
+├── data/   datasources/notification_remote_data_source · models/notification_model
+│           repositories/  notification_repository_impl · notification_writer_impl
 ├── domain/
 │   ├── entities/  app_notification · notification_type
-│   ├── repositories/notification_repository.dart
+│   ├── repositories/  notification_repository · notification_writer (addToBatch)
 │   ├── factories/notification_factory.dart          # olay → başlık/metin üretimi (tek yer)
 │   └── usecases/  watch_my_notifications · watch_unread_count · mark_as_read · mark_all_as_read · delete_notification
 └── presentation/
@@ -27,7 +28,8 @@ features/notification/
 ```
 
 **Önemli tasarım kararı:** Bildirim oluşturma ayrı bir use case değildir. Diğer modüller kendi batch'lerine
-bildirimi eklemek için `NotificationFactory` + `NotificationRepository.addToBatch(batch, notification)` kullanır.
+bildirimi eklemek için `NotificationFactory` + `NotificationWriter.addToBatch(batch, notification)` kullanır. Bildirim üreten modüller,
+bildirimleri okuyan `NotificationRepository`'yi bilmez (Interface Segregation).
 Böylece olay ve bildirimi atomik olarak birlikte yazılır (yarım kalmaz).
 
 ## 5. Ekranlar
