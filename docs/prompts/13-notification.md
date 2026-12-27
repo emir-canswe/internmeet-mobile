@@ -28,9 +28,23 @@ Bildirim modülünü tamamlayalım, domain'i 03. adımda kurmuştuk.
 ```
 
 ## Kabul Kriterleri
-- [ ] Başvuru durumu değişince öğrencinin rozet sayısı anında artıyor
-- [ ] Bildirime dokununca ilgili başvuru detayı açılıyor
-- [ ] T-NOT testleri geçti
+_Testlerle doğrulandı; gerçek Firebase'de henüz denenmedi._
+- [x] Başvuru durumu değişince öğrencinin rozet sayısı anında artıyor
+- [x] Bildirime dokununca ilgili başvuru detayı açılıyor
+- [x] T-NOT testleri geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-27
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 335 Flutter testi ve 60 güvenlik kuralı testi (2'si yeni: EK-39, EK-40) geçti, kod analizi temiz,
+  Android derlemesi başarılı. Gerçek Firebase'de **henüz denenmedi**; telefon bağlı olmadığı için bu sürüm kurulmadı.
+- **Oluşan dosyalar:** `lib/features/notification/` (data, use case'ler, ekran), `lib/core/widgets/unread_badge.dart`,
+  `lib/core/session/unread_notifications.dart`; testler `test/features/notification/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - Okunmamış sayısı `count()` ile değil canlı sorguyla alınıyor. `count()` sonucu canlı değildir; kabul kriteri ise sayının
+    anında artmasını istiyor. Kota için en fazla 10 kayıt okunuyor, rozet "9+" yazıyor.
+  - `UnreadBadge` `core/widgets/` içinde; `AppScaffold` bildirim modülüne bağımlı olmadan kullanıyor.
+  - Göreli zaman `intl` ile değil `AppDateFormat.relative` ile yazıldı; `intl` böyle bir metin üretmiyor.
+- **Düzeltilen küçük hata:** Şirketin başvuru listesinde "Daha fazla göster" listeyi başa döndürüyordu; artık yer korunuyor.
+- **Dokümanda yapılan güncellemeler:** `modules/notification.md` §4, §6; `modules/README.md`

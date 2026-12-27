@@ -7,6 +7,7 @@ import '../constants/breakpoints.dart';
 import '../router/app_routes.dart';
 import '../router/nav_destinations.dart';
 import '../session/session.dart';
+import 'unread_badge.dart';
 
 /// Rol bazlı alt menü + app bar iskeleti – docs/05 §3, §4, §5.1.
 /// < 840dp: alt NavigationBar, ≥ 840dp: sol NavigationRail.
@@ -71,8 +72,8 @@ class AppScaffold extends ConsumerWidget {
                   destinations: [
                     for (final d in destinations)
                       NavigationRailDestination(
-                        icon: Icon(d.icon),
-                        selectedIcon: Icon(d.selectedIcon),
+                        icon: _iconOf(d, d.icon),
+                        selectedIcon: _iconOf(d, d.selectedIcon),
                         label: Text(d.label),
                       ),
                   ],
@@ -92,11 +93,19 @@ class AppScaffold extends ConsumerWidget {
             onDestinationSelected: onSelect,
             destinations: [
               for (final d in destinations)
-                NavigationDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selectedIcon), label: d.label),
+                NavigationDestination(
+                  icon: _iconOf(d, d.icon),
+                  selectedIcon: _iconOf(d, d.selectedIcon),
+                  label: d.label,
+                ),
             ],
           ),
         );
       },
     );
   }
+
+  /// Bildirimler sekmesinde okunmamış sayısı da görünür (FR-NOT-06).
+  static Widget _iconOf(NavDestination destination, IconData icon) =>
+      destination.route == AppRoutes.notifications ? UnreadBadge(child: Icon(icon)) : Icon(icon);
 }

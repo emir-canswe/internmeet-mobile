@@ -41,8 +41,16 @@ import '../../features/interview/domain/usecases/schedule_interview_use_case.dar
 import '../../features/interview/domain/usecases/update_interview_use_case.dart';
 import '../../features/interview/domain/usecases/watch_application_interviews_use_case.dart';
 import '../../features/interview/domain/usecases/watch_my_interviews_use_case.dart';
+import '../../features/notification/data/datasources/notification_remote_data_source.dart';
+import '../../features/notification/data/repositories/notification_repository_impl.dart';
 import '../../features/notification/data/repositories/notification_writer_impl.dart';
+import '../../features/notification/domain/repositories/notification_repository.dart';
 import '../../features/notification/domain/repositories/notification_writer.dart';
+import '../../features/notification/domain/usecases/delete_notification_use_case.dart';
+import '../../features/notification/domain/usecases/mark_all_notifications_as_read_use_case.dart';
+import '../../features/notification/domain/usecases/mark_notification_as_read_use_case.dart';
+import '../../features/notification/domain/usecases/watch_my_notifications_use_case.dart';
+import '../../features/notification/domain/usecases/watch_unread_count_use_case.dart';
 import '../../features/posting/data/datasources/posting_remote_data_source.dart';
 import '../../features/posting/data/datasources/saved_posting_remote_data_source.dart';
 import '../../features/posting/data/repositories/posting_repository_impl.dart';
@@ -107,6 +115,7 @@ Future<void> configureDependencies() async {
   _registerPosting();
   _registerApplication();
   _registerInterview();
+  _registerNotification();
 }
 
 void _registerAuth() {
@@ -203,4 +212,16 @@ void _registerInterview() {
     ..registerLazySingleton(() => UpdateInterviewUseCase(sl()))
     ..registerLazySingleton(() => WatchApplicationInterviewsUseCase(sl()))
     ..registerLazySingleton(() => WatchMyInterviewsUseCase(sl()));
+}
+
+void _registerNotification() {
+  sl
+    ..registerLazySingleton(() => NotificationRemoteDataSource(sl()))
+    ..registerLazySingleton<NotificationRepository>(
+        () => NotificationRepositoryImpl(sl(), () => sl<BatchWriter>()))
+    ..registerLazySingleton(() => DeleteNotificationUseCase(sl()))
+    ..registerLazySingleton(() => MarkAllNotificationsAsReadUseCase(sl()))
+    ..registerLazySingleton(() => MarkNotificationAsReadUseCase(sl()))
+    ..registerLazySingleton(() => WatchMyNotificationsUseCase(sl()))
+    ..registerLazySingleton(() => WatchUnreadCountUseCase(sl()));
 }

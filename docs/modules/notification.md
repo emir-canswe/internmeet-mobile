@@ -17,15 +17,17 @@ features/notification/
 ├── data/   datasources/notification_remote_data_source · models/notification_model
 │           repositories/  notification_repository_impl · notification_writer_impl
 ├── domain/
-│   ├── entities/  app_notification · notification_type
+│   ├── entities/  app_notification · notification_type · notification_factory (olay → başlık/metin, tek yer)
 │   ├── repositories/  notification_repository · notification_writer (addToBatch)
-│   ├── factories/notification_factory.dart          # olay → başlık/metin üretimi (tek yer)
-│   └── usecases/  watch_my_notifications · watch_unread_count · mark_as_read · mark_all_as_read · delete_notification
+│   └── usecases/  watch_my_notifications · watch_unread_count · mark_notification_as_read ·
+│                 mark_all_notifications_as_read · delete_notification
 └── presentation/
-    ├── providers/  notifications_provider · unread_count_provider
+    ├── notification_route.dart                      # dokununca açılacak sayfa
+    ├── providers/  notification_providers · notification_action_controller
     ├── screens/  notifications_screen (S23)
-    └── widgets/  notification_tile · unread_badge
+    └── widgets/  notification_tile
 ```
+Rozet `core/widgets/unread_badge.dart`'tadır; core bu modülü tanımasın diye sayı `main.dart`'ta bağlanır.
 
 **Önemli tasarım kararı:** Bildirim oluşturma ayrı bir use case değildir. Diğer modüller kendi batch'lerine
 bildirimi eklemek için `NotificationFactory` + `NotificationWriter.addToBatch(batch, notification)` kullanır. Bildirim üreten modüller,
@@ -46,7 +48,8 @@ S23 Bildirimler – `05` §7. Okunmamış rozeti `AppScaffold` alt menüsünde.
 | NOT-R6 | İlan kariyer merkezince kaldırıldı | Şirket sahibi | "İlanınız yayından kaldırıldı" / "{ilan}" |
 
 - Dokunma → `isRead = true` → `relatedType` / `relatedId`'ye göre yönlendirme.
-- Liste 30'ar sayfalanır; okunmamış sayısı `count()` aggregate sorgusu ile.
+- Liste 30'ar sayfalanır; okunmamış sayısı canlı sorgudur ve en fazla 10 kayıt okur (rozet "9+" yazar).
+- `interview` bildirimi S14'ü açar; tek mülakatın ayrı sayfası yoktur.
 
 ## 7. Yetkilendirme
 Herkes yalnızca kendi bildirimlerini okur, okundu işaretler, siler; yalnızca `isRead` güncellenebilir – `06` §6.

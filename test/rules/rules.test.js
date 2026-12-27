@@ -497,6 +497,21 @@ describe('Geçerli akışlar kabul edilir', () => {
     await assertFails(list('ownerA', ofApp, where('companyId', '==', 'compB')));
     await assertFails(list('stu1', ofApp));
   });
+  it('EK-39 bildirim listesi ve okunmamışlar yalnızca sahibine açıktır', async () => {
+    const list = (uid, ...rest) =>
+      getDocs(query(collection(as(uid), 'notifications'), where('userId', '==', 'stu1'), ...rest));
+    await assertSucceeds(list('stu1', orderBy('createdAt', 'desc'), limit(30)));
+    assert.equal((await assertSucceeds(list('stu1', where('isRead', '==', false), limit(10)))).size, 1);
+    await assertFails(list('stu2', limit(30)));
+  });
+  it('EK-40 bildirimde yalnızca isRead değişir; sahibi silebilir', async () => {
+    const ref = (uid) => doc(as(uid), 'notifications/n1');
+    await assertFails(updateDoc(ref('stu1'), { isRead: true, title: 'Değişti' }));
+    await assertFails(updateDoc(ref('stu2'), { isRead: true }));
+    await assertSucceeds(updateDoc(ref('stu1'), { isRead: true }));
+    await assertFails(deleteDoc(ref('stu2')));
+    await assertSucceeds(deleteDoc(ref('stu1')));
+  });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
     await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),

@@ -60,6 +60,7 @@ class _CompanyApplicationsScreenState extends ConsumerState<CompanyApplicationsS
           Expanded(
             child: AsyncValueView<List<Application>>(
               value: ref.watch(provider),
+              keepPreviousData: true,
               onRetry: () => ref.invalidate(provider),
               data: (applications) => _ApplicationList(
                 applications: [

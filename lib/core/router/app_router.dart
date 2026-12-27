@@ -18,6 +18,7 @@ import '../../features/company/presentation/screens/company_public_screen.dart';
 import '../../features/interview/presentation/screens/interview_form_screen.dart';
 import '../../features/interview/presentation/screens/my_interviews_screen.dart';
 import '../../features/interview/presentation/widgets/application_interviews.dart';
+import '../../features/notification/presentation/screens/notifications_screen.dart';
 import '../../features/posting/presentation/screens/company_postings_screen.dart';
 import '../../features/posting/presentation/screens/posting_detail_screen.dart';
 import '../../features/posting/presentation/screens/posting_form_screen.dart';
@@ -119,6 +120,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => InterviewFormScreen.edit(interviewId: state.pathParameters['id']!),
       ),
       GoRoute(path: AppRoutes.companyApprovals, builder: (_, _) => const CompanyApprovalsScreen()), // S21
+      GoRoute(path: AppRoutes.notifications, builder: (_, _) => const NotificationsScreen()), // S23
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
       GoRoute(path: AppRoutes.adminLookups, builder: (_, _) => const SystemDataScreen()), // S27
       for (final entry in _placeholders.entries)
@@ -150,7 +152,6 @@ void _showDeniedMessage() {
 const _placeholders = <String, String>{
   AppRoutes.home: 'Ana Sayfa', // S05
   AppRoutes.reports: 'Raporlar', // S22
-  AppRoutes.notifications: 'Bildirimler', // S23
   AppRoutes.adminUsers: 'Kullanıcı Yönetimi', // S25
   AppRoutes.adminRoles: 'Rol ve Yetkiler', // S26
   AppRoutes.adminAuditLogs: 'İşlem Kayıtları', // S28

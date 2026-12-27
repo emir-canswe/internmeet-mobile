@@ -25,7 +25,7 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 | Modül | Durum |
 |---|---|
 | Kimlik Doğrulama | Bütün ekranları kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. Tema seçimi kalıcı değil |
-| Bildirimler | Domain katmanı ve bildirimi diğer işlemlerle birlikte yazan sınıf; ekranı yok |
+| Bildirimler | Ekranı ve menüdeki rozeti kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
 | Kullanıcı Yönetimi | Yalnızca işlem kaydını (audit log) yazan kısım; ekranları yok |
 | Sabit Veriler | Seçim alanları ve yönetim ekranı kodlandı, testleri geçti; gerçek veritabanı boş olduğu için henüz gerçek veriyle denenmedi |
 | Öğrenci CV | İki ekranı ve şirketin göreceği salt okunur görünüm kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |

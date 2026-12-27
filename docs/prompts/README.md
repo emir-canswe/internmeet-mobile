@@ -51,7 +51,7 @@ Her seferinde şu kurallara uy:
 | 10 | [posting.md](10-posting.md) | modules/internship-posting | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 11 | [application.md](11-application.md) | modules/application | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 12 | [interview.md](12-interview.md) | modules/interview | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
-| 13 | [notification.md](13-notification.md) | modules/notification | ⏳ Bekliyor |
+| 13 | [notification.md](13-notification.md) | modules/notification | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 14 | [dashboard.md](14-dashboard.md) | modules/dashboard | ⏳ Bekliyor |
 | 15 | [reporting.md](15-reporting.md) | modules/reporting | ⏳ Bekliyor |
 | 16 | [user-management.md](16-user-management.md) | modules/user-management | ⏳ Bekliyor |

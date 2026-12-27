@@ -16,6 +16,7 @@ class AsyncValueView<T> extends StatelessWidget {
     this.isEmpty,
     this.empty,
     this.onRetry,
+    this.keepPreviousData = false,
   });
 
   final AsyncValue<T> value;
@@ -29,9 +30,13 @@ class AsyncValueView<T> extends StatelessWidget {
 
   final VoidCallback? onRetry;
 
+  /// true ise liste uzatılırken eski kayıtlar ekranda kalır ("Daha fazla göster").
+  final bool keepPreviousData;
+
   @override
   Widget build(BuildContext context) {
     return value.when(
+      skipLoadingOnReload: keepPreviousData,
       loading: () => const LoadingView(),
       error: (error, _) => ErrorView(message: messageOf(error), onRetry: onRetry),
       data: (d) {

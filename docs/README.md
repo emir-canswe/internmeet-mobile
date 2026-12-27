@@ -23,8 +23,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [10](prompts/10-posting.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
 | [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
 | [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Yeni kuralı yüklemek, gerçek Firebase ile denemek ve telefona kurmak kaldı |
+| [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
 
-13 ve sonrasına (bildirim, ana sayfa, rapor ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+14 ve sonrasına (ana sayfa, rapor, kullanıcı yönetimi ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -201,9 +202,9 @@ olmadığı için önce başlangıç verileri yüklenmeli. 11'i içeren sürüm 
 
 **Gün sonu test durumu:** 296 Flutter testi ve 53 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
-## 27 Aralık – Mülakatlar (Prompt 12)
+## 27 Aralık – Mülakatlar ve bildirimler (Prompt 12 ve 13)
 
-**Ne yaptık:** Şirket "Mülakata çağır" deyince mülakat formu açılıyor; tarih, saat, süre, tür ve link ya da adres giriyor. Planlanmış
+**1. Mülakatlar (12).** Şirket "Mülakata çağır" deyince mülakat formu açılıyor; tarih, saat, süre, tür ve link ya da adres giriyor. Planlanmış
 mülakatı düzenleyebiliyor, iptal edebiliyor ve saati geçince sonucunu yazabiliyor. Öğrenci mülakatlarını "Yaklaşan" ve
 "Geçmiş" olarak görüyor; linke dokununca kopyalanıyor. Hepsi `lib/features/interview/` içinde:
 - `interview_validators.dart`: tarih gelecekte mi, süre 15-180 dakika mı, link ya da adres girilmiş mi
@@ -217,10 +218,18 @@ mülakatı düzenleyebiliyor, iptal edebiliyor ve saati geçince sonucunu yazabi
 `firestore.rules`'a aynı kontrolleri ekledik: geçmiş tarihli ya da linksiz mülakat, saati gelmeden sonuç ve iptal edilmiş mülakatı
 değiştirmek sunucuda da engelleniyor. Gerçek projeye **henüz yüklenmedi**.
 
-**Kalan:** Gerçek Firebase ile **henüz denenmedi**. Sürüm derlendi ama telefon bağlı olmadığı için kurulmadı. Bildirimler
-kaydediliyor, ancak gösterecek ekran henüz yok (13).
+**2. Bildirimler (13).** Önceki adımlarda kaydedilen bildirimleri gösteren ekranı yazdık. Kullanıcı bildirime dokununca bildirim
+okundu oluyor ve ilgili sayfa açılıyor; kaydırarak silebiliyor, hepsini birden okundu yapabiliyor. Alt menüde okunmamış
+sayısı görünüyor. Hepsi `lib/features/notification/` içinde:
+- `notifications_screen.dart`, `notification_tile.dart`: bildirim listesi ve tek bildirimin görünümü
+- `notification_route.dart`: bildirime dokununca hangi sayfanın açılacağı
+- `notification_repository_impl.dart`: bildirimleri 30'ar okuyor, okundu yapıyor ve siliyor
+- `lib/core/widgets/unread_badge.dart`: menüdeki kırmızı sayı
 
-**Test durumu:** 322 Flutter testi ve 58 güvenlik kuralı testi geçti, kod analizi hatasız.
+**Kalan:** İkisi de gerçek Firebase ile **henüz denenmedi**. Son sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
+Uygulama kapalıyken telefona bildirim gelmez; bu, dokümanda kapsam dışıdır.
+
+**Test durumu:** 335 Flutter testi ve 60 güvenlik kuralı testi geçti, kod analizi hatasız.
 
 ---
 
