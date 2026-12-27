@@ -7,6 +7,8 @@ import 'package:internmeet_mobile/core/errors/failure.dart';
 import 'package:internmeet_mobile/core/router/app_router.dart';
 import 'package:internmeet_mobile/core/router/app_routes.dart';
 import 'package:internmeet_mobile/core/session/session.dart';
+import 'package:internmeet_mobile/features/auth/domain/entities/app_user.dart';
+import 'package:internmeet_mobile/features/auth/presentation/providers/current_user_provider.dart';
 import 'package:internmeet_mobile/features/system_data/domain/entities/lookup_item.dart';
 import 'package:internmeet_mobile/features/system_data/domain/usecases/get_cities_use_case.dart';
 import 'package:internmeet_mobile/features/system_data/domain/usecases/get_sectors_use_case.dart';
@@ -28,6 +30,8 @@ void main() {
   ProviderContainer createContainer() {
     final container = ProviderContainer(overrides: [
       sessionProvider.overrideWithValue(const Session(role: AppRole.admin, userId: 'a1')),
+      currentUserProvider.overrideWith((ref) => Stream.value(const AppUser(
+          uid: 'a1', email: 'test@test.com', fullName: 'Ali Veli', role: AppRole.admin, isActive: true))),
       getSectorsUseCaseProvider.overrideWithValue(GetSectorsUseCase(repository)),
       getCitiesUseCaseProvider.overrideWithValue(GetCitiesUseCase(repository)),
       getUniversitiesUseCaseProvider.overrideWithValue(GetUniversitiesUseCase(repository)),

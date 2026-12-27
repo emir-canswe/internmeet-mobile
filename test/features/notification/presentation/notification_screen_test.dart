@@ -11,6 +11,8 @@ import 'package:internmeet_mobile/core/session/unread_notifications.dart';
 import 'package:internmeet_mobile/features/application/domain/entities/application_status.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/watch_application_detail_use_case.dart';
 import 'package:internmeet_mobile/features/application/presentation/providers/application_providers.dart';
+import 'package:internmeet_mobile/features/auth/domain/entities/app_user.dart';
+import 'package:internmeet_mobile/features/auth/presentation/providers/current_user_provider.dart';
 import 'package:internmeet_mobile/features/interview/domain/usecases/watch_application_interviews_use_case.dart';
 import 'package:internmeet_mobile/features/interview/presentation/providers/interview_providers.dart';
 import 'package:internmeet_mobile/features/notification/domain/entities/notification_type.dart';
@@ -36,6 +38,8 @@ void main() {
     addTearDown(tester.view.reset);
     final container = ProviderContainer(overrides: [
       sessionProvider.overrideWithValue(const Session(role: AppRole.student, userId: 'u1')),
+      currentUserProvider.overrideWith((ref) => Stream.value(const AppUser(
+          uid: 'u1', email: 'test@test.com', fullName: 'Ali Veli', role: AppRole.student, isActive: true))),
       unreadNotificationCountProvider.overrideWith(unreadCountFromNotifications), // main.dart'taki gibi
       watchMyNotificationsUseCaseProvider.overrideWithValue(WatchMyNotificationsUseCase(repository)),
       watchUnreadCountUseCaseProvider.overrideWithValue(WatchUnreadCountUseCase(repository)),

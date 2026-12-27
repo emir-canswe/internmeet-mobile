@@ -13,15 +13,16 @@ Yalnızca okuma: `student_profiles`, `applications`, `interviews`, `internship_p
 ## 4. Klasör Yapısı ve Sınıflar
 ```
 features/dashboard/
-├── domain/
-│   ├── entities/  student_dashboard · company_dashboard · staff_dashboard
-│   └── usecases/  get_student_dashboard · get_company_dashboard · get_staff_dashboard
+├── domain/usecases/get_latest_open_postings_use_case.dart   # öğrenciye önerilen ilanlar
 └── presentation/
-    ├── providers/dashboard_provider.dart             # role göre doğru use case
+    ├── providers/dashboard_providers.dart
     ├── screens/home_screen.dart (S05)                # role göre doğru görünüm
-    └── widgets/  student_home_view · company_home_view · career_center_home_view · admin_home_view · stat_card · quick_action_tile
+    └── widgets/  student_home_view · company_home_view · career_center_home_view · admin_home_view
+                  home_layout · home_section · stat_card · system_stat_card · quick_action_tile
 ```
-`data/` katmanı yoktur: use case'ler diğer feature'ların repository arayüzlerini kullanır (Open/Closed – yeni rol görünümü eklemek mevcut görünümleri değiştirmez).
+`data/` katmanı yoktur: kartlar diğer modüllerin provider ve use case'lerini kullanır (Open/Closed – yeni rol görünümü eklemek
+mevcut görünümleri değiştirmez). Bütün sayfayı tek seferde getiren bir use case yoktur; öyle olsaydı tek hata bütün
+sayfayı düşürürdü (DASH-R2). Başvuru özeti ve sistem sayıları `report` modülündendir.
 
 ## 5. Ekran
 S05 – rol bazlı içerik tablosu `05` §7 S05.

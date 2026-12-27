@@ -14,9 +14,9 @@ Yalnızca okuma. Sayılar Firestore **aggregate sorguları** (`count()`) ile hes
 features/report/
 ├── data/   datasources/report_remote_data_source · repositories/report_repository_impl
 ├── domain/
-│   ├── entities/  system_stats · company_stats · student_stats · chart_item (label, value)
+│   ├── entities/  system_count · company_stats · student_stats · chart_item (label, value)
 │   ├── repositories/report_repository.dart
-│   └── usecases/  get_system_stats · get_company_stats · get_student_stats
+│   └── usecases/  get_system_count · get_new_application_count · get_company_stats
 └── presentation/
     ├── providers/report_provider.dart
     ├── screens/reports_screen.dart (S22)

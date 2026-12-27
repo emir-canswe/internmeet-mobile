@@ -17,6 +17,7 @@ class AsyncValueView<T> extends StatelessWidget {
     this.empty,
     this.onRetry,
     this.keepPreviousData = false,
+    this.compact = false,
   });
 
   final AsyncValue<T> value;
@@ -33,12 +34,15 @@ class AsyncValueView<T> extends StatelessWidget {
   /// true ise liste uzatılırken eski kayıtlar ekranda kalır ("Daha fazla göster").
   final bool keepPreviousData;
 
+  /// Kart içinde kullanılırken hata görünümü küçük çizilir.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     return value.when(
       skipLoadingOnReload: keepPreviousData,
       loading: () => const LoadingView(),
-      error: (error, _) => ErrorView(message: messageOf(error), onRetry: onRetry),
+      error: (error, _) => ErrorView(message: messageOf(error), onRetry: onRetry, compact: compact),
       data: (d) {
         if (isEmpty != null && isEmpty!(d)) {
           return empty ?? const EmptyView(message: 'Gösterilecek kayıt yok.');

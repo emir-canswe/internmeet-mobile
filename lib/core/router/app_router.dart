@@ -15,6 +15,7 @@ import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/company/presentation/screens/company_approvals_screen.dart';
 import '../../features/company/presentation/screens/company_profile_screen.dart';
 import '../../features/company/presentation/screens/company_public_screen.dart';
+import '../../features/dashboard/presentation/screens/home_screen.dart';
 import '../../features/interview/presentation/screens/interview_form_screen.dart';
 import '../../features/interview/presentation/screens/my_interviews_screen.dart';
 import '../../features/interview/presentation/widgets/application_interviews.dart';
@@ -57,6 +58,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()), // S02
       GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()), // S03
       GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()), // S04
+      GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()), // S05
       GoRoute(path: AppRoutes.cvProfile, builder: (_, _) => const CvProfileScreen()), // S09
       GoRoute(path: AppRoutes.cvSection, builder: _buildCvSection), // S10
       GoRoute(
@@ -150,7 +152,6 @@ void _showDeniedMessage() {
 
 /// Henüz yazılmamış ekranlar – docs/05 §6. Modüller yazıldıkça buradan çıkıp yukarıdaki listeye geçer.
 const _placeholders = <String, String>{
-  AppRoutes.home: 'Ana Sayfa', // S05
   AppRoutes.reports: 'Raporlar', // S22
   AppRoutes.adminUsers: 'Kullanıcı Yönetimi', // S25
   AppRoutes.adminRoles: 'Rol ve Yetkiler', // S26

@@ -31,6 +31,7 @@ import '../../features/company/domain/usecases/reject_company_use_case.dart';
 import '../../features/company/domain/usecases/update_company_use_case.dart';
 import '../../features/company/domain/usecases/watch_companies_by_status_use_case.dart';
 import '../../features/company/domain/usecases/watch_my_company_use_case.dart';
+import '../../features/dashboard/domain/usecases/get_latest_open_postings_use_case.dart';
 import '../../features/interview/data/datasources/interview_remote_data_source.dart';
 import '../../features/interview/data/repositories/interview_repository_impl.dart';
 import '../../features/interview/domain/repositories/interview_repository.dart';
@@ -68,6 +69,11 @@ import '../../features/posting/domain/usecases/toggle_saved_posting_use_case.dar
 import '../../features/posting/domain/usecases/update_posting_use_case.dart';
 import '../../features/posting/domain/usecases/watch_company_postings_use_case.dart';
 import '../../features/posting/domain/usecases/watch_saved_postings_use_case.dart';
+import '../../features/report/data/datasources/report_remote_data_source.dart';
+import '../../features/report/data/repositories/report_repository_impl.dart';
+import '../../features/report/domain/repositories/report_repository.dart';
+import '../../features/report/domain/usecases/get_new_application_count_use_case.dart';
+import '../../features/report/domain/usecases/get_system_count_use_case.dart';
 import '../../features/student_cv/data/datasources/cv_remote_data_source.dart';
 import '../../features/student_cv/data/repositories/cv_repository_impl.dart';
 import '../../features/student_cv/domain/repositories/cv_repository.dart';
@@ -116,6 +122,8 @@ Future<void> configureDependencies() async {
   _registerApplication();
   _registerInterview();
   _registerNotification();
+  _registerReport();
+  _registerDashboard();
 }
 
 void _registerAuth() {
@@ -225,3 +233,14 @@ void _registerNotification() {
     ..registerLazySingleton(() => WatchMyNotificationsUseCase(sl()))
     ..registerLazySingleton(() => WatchUnreadCountUseCase(sl()));
 }
+
+void _registerReport() {
+  sl
+    ..registerLazySingleton(() => ReportRemoteDataSource(sl()))
+    ..registerLazySingleton<ReportRepository>(() => ReportRepositoryImpl(sl()))
+    ..registerLazySingleton(() => GetSystemCountUseCase(sl()))
+    ..registerLazySingleton(() => GetNewApplicationCountUseCase(sl()));
+}
+
+/// Ana sayfanın kendi verisi yoktur; diğer modüllerin repository'lerini kullanır.
+void _registerDashboard() => sl.registerLazySingleton(() => GetLatestOpenPostingsUseCase(sl()));

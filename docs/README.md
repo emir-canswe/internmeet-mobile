@@ -24,8 +24,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
 | [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Yeni kuralı yüklemek, gerçek Firebase ile denemek ve telefona kurmak kaldı |
 | [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
+| [14](prompts/14-dashboard.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
 
-14 ve sonrasına (ana sayfa, rapor, kullanıcı yönetimi ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+15 ve sonrasına (rapor, kullanıcı ve rol yönetimi ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -202,7 +203,7 @@ olmadığı için önce başlangıç verileri yüklenmeli. 11'i içeren sürüm 
 
 **Gün sonu test durumu:** 296 Flutter testi ve 53 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
-## 27 Aralık – Mülakatlar ve bildirimler (Prompt 12 ve 13)
+## 27 Aralık – Mülakatlar, bildirimler ve ana sayfa (Prompt 12, 13 ve 14)
 
 **1. Mülakatlar (12).** Şirket "Mülakata çağır" deyince mülakat formu açılıyor; tarih, saat, süre, tür ve link ya da adres giriyor. Planlanmış
 mülakatı düzenleyebiliyor, iptal edebiliyor ve saati geçince sonucunu yazabiliyor. Öğrenci mülakatlarını "Yaklaşan" ve
@@ -226,10 +227,18 @@ sayısı görünüyor. Hepsi `lib/features/notification/` içinde:
 - `notification_repository_impl.dart`: bildirimleri 30'ar okuyor, okundu yapıyor ve siliyor
 - `lib/core/widgets/unread_badge.dart`: menüdeki kırmızı sayı
 
-**Kalan:** İkisi de gerçek Firebase ile **henüz denenmedi**. Son sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
+**3. Ana sayfa (14).** Giriş yapan herkes kendi rolüne göre bir ana sayfa görüyor. Öğrenci CV doluluğunu, başvuru özetini, yaklaşan
+mülakatını ve son ilanları; şirket onay durumunu, yeni başvuru sayısını ve ilanlarına gelen başvuruları; kariyer merkezi ve
+admin genel sayıları görüyor. Aşağı çekince sayfa yenileniyor. Hepsi `lib/features/dashboard/` içinde:
+- `home_screen.dart`: role göre doğru sayfayı seçiyor
+- `student_home_view.dart`, `company_home_view.dart`, `career_center_home_view.dart`, `admin_home_view.dart`: dört ana sayfa
+- `stat_card.dart`: sayı kartı; biri yüklenemezse diğerleri çalışmaya devam ediyor
+- `lib/features/report/`: sayıları sunucuda saydıran sınıflar; raporlar ekranı (15) da bunları kullanacak
+
+**Kalan:** Üçü de gerçek Firebase ile **henüz denenmedi**. Son sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
 Uygulama kapalıyken telefona bildirim gelmez; bu, dokümanda kapsam dışıdır.
 
-**Test durumu:** 335 Flutter testi ve 60 güvenlik kuralı testi geçti, kod analizi hatasız.
+**Test durumu:** 350 Flutter testi ve 61 güvenlik kuralı testi geçti, kod analizi hatasız.
 
 ---
 

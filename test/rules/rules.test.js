@@ -10,7 +10,7 @@ const {
   initializeTestEnvironment, assertFails, assertSucceeds,
 } = require('@firebase/rules-unit-testing');
 const {
-  doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit,
+  doc, getDoc, getCountFromServer, getDocs, setDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit,
   writeBatch, serverTimestamp, increment, arrayUnion, Timestamp,
 } = require('firebase/firestore');
 
@@ -511,6 +511,18 @@ describe('Geçerli akışlar kabul edilir', () => {
     await assertSucceeds(updateDoc(ref('stu1'), { isRead: true }));
     await assertFails(deleteDoc(ref('stu2')));
     await assertSucceeds(deleteDoc(ref('stu1')));
+  });
+  it('EK-41 ana sayfa sayıları: personel hepsini, şirket yalnızca kendininkini sayar', async () => {
+    const count = (uid, name, ...rest) => getCountFromServer(query(collection(as(uid), name), ...rest));
+    for (const uid of ['career1', 'admin1']) {
+      for (const name of ['users', 'companies', 'internship_postings', 'applications']) {
+        await assertSucceeds(count(uid, name));
+      }
+    }
+    for (const name of ['users', 'companies', 'applications']) await assertFails(count('stu1', name));
+    const newOf = (uid) => count(uid, 'applications', where('companyId', '==', 'compB'), where('status', '==', 'pending'));
+    assert.equal((await assertSucceeds(newOf('ownerB'))).data().count, 1);
+    await assertFails(newOf('ownerA'));
   });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));

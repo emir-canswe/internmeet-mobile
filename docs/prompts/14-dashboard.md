@@ -24,8 +24,21 @@ diğer feature'ların repository arayüzlerini kullan.
 ```
 
 ## Kabul Kriterleri
-- [ ] 4 rolle giriş yapıldığında her biri kendi ana sayfasını görüyor
-- [ ] T-DASH testleri geçti
+_Testlerle doğrulandı; gerçek Firebase'de henüz denenmedi._
+- [x] 4 rolle giriş yapıldığında her biri kendi ana sayfasını görüyor
+- [x] T-DASH testleri geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-27
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 350 Flutter testi ve 61 güvenlik kuralı testi (1'i yeni: EK-41) geçti, kod analizi temiz, Android
+  derlemesi başarılı. Gerçek Firebase'de **henüz denenmedi**; telefon bağlı olmadığı için bu sürüm kurulmadı.
+- **Oluşan dosyalar:** `lib/features/dashboard/`, `lib/features/report/` (yalnızca sayılar); testler `test/features/dashboard/`,
+  `test/features/report/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - 3 use case + 3 entity yerine her kart kendi verisini okuyor. Bütün sayfayı getiren tek use case, bir hata olunca bütün
+    kartları düşürürdü (DASH-R2 ile çelişiyor).
+  - Sayılar `report` modülüne yazıldı; 15'te aynı sınıflar kullanılacak, tekrar yazılmayacak.
+- **Bilinen sınır:** `count()` sayıları canlı değildir; sayfa yeniden açılınca ya da aşağı çekilince yenilenir.
+- **Dokümanda yapılan güncellemeler:** `modules/dashboard.md` §4, `modules/reporting.md` §4, `modules/README.md`
