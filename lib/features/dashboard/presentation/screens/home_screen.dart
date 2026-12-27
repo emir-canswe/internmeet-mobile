@@ -19,6 +19,7 @@ class HomeScreen extends ConsumerWidget {
     final user = ref.watch(currentUserProvider).value;
     return AppScaffold(
       title: 'Ana Sayfa',
+      isHome: true,
       body: switch (user?.role) {
         AppRole.student => StudentHomeView(user: user!),
         AppRole.company => CompanyHomeView(user: user!),

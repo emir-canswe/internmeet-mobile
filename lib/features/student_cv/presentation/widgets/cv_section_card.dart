@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/empty_view.dart';
+import '../../../../core/widgets/icon_badge.dart';
 import '../../domain/entities/cv_item.dart';
 import '../../domain/entities/cv_section.dart';
 import '../../domain/entities/student_cv.dart';
@@ -22,61 +24,50 @@ class CvSectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final items = cv.itemsOf(section);
     final isPersonal = section == CvSection.personal;
     final isEmpty = isPersonal ? cv.profile == null : items.isEmpty;
 
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: scheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Icon(section.icon, color: scheme.primary),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(section.title, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                  ),
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              IconBadge(section.icon, size: 36),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(section.title, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                 ),
-                if (onAdd != null && !isEmpty)
-                  TextButton.icon(
-                    onPressed: onAdd,
-                    icon: Icon(isPersonal ? Icons.edit_outlined : Icons.add, size: 18),
-                    label: Text(isPersonal ? 'Düzenle' : 'Ekle'),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            if (isEmpty)
-              EmptyView(
-                message: section.emptyMessage,
-                icon: section.icon,
-                actionLabel: 'Ekle',
-                onAction: onAdd,
-                compact: true,
-              )
-            else if (isPersonal)
-              PersonalInfoView(profile: cv.profile!)
-            else
-              for (final (index, item) in items.indexed) ...[
-                if (index > 0) const Divider(height: AppSpacing.lg),
-                _ItemRow(item: item, onEdit: onEdit, onDelete: onDelete),
-              ],
-          ],
-        ),
+              ),
+              if (onAdd != null && !isEmpty)
+                TextButton.icon(
+                  onPressed: onAdd,
+                  icon: Icon(isPersonal ? Icons.edit_outlined : Icons.add, size: 18),
+                  label: Text(isPersonal ? 'Düzenle' : 'Ekle'),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          if (isEmpty)
+            EmptyView(
+              message: section.emptyMessage,
+              icon: section.icon,
+              actionLabel: 'Ekle',
+              onAction: onAdd,
+              compact: true,
+            )
+          else if (isPersonal)
+            PersonalInfoView(profile: cv.profile!)
+          else
+            for (final (index, item) in items.indexed) ...[
+              if (index > 0) const Divider(height: AppSpacing.lg),
+              _ItemRow(item: item, onEdit: onEdit, onDelete: onDelete),
+            ],
+        ],
       ),
     );
   }

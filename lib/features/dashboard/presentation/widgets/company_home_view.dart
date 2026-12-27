@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
+import '../../../../core/widgets/icon_badge.dart';
 import '../../../../core/widgets/stat_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../company/domain/entities/company.dart';
@@ -84,7 +86,7 @@ class CompanyHomeView extends ConsumerWidget {
             isEmpty: (postings) => postings.isEmpty,
             empty: const EmptyView(message: 'Yayında ilanınız yok.', icon: Icons.work_outline, compact: true),
             data: (postings) => Column(
-              spacing: AppSpacing.sm,
+              spacing: AppSpacing.md,
               children: [for (final posting in postings) _PostingRow(posting)],
             ),
           ),
@@ -134,15 +136,29 @@ class _PostingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return ListTile(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
-      title: Text(posting.info.title),
-      subtitle: Text('${posting.applicationCount} başvuru · ${posting.acceptedCount} kabul'),
-      trailing: const Icon(Icons.chevron_right),
+    final text = Theme.of(context).textTheme;
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
       onTap: () => context.go(AppRoutes.companyApplicationsOf(posting.id)),
+      child: Row(
+        spacing: AppSpacing.md,
+        children: [
+          const IconBadge(Icons.work_outline),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(posting.info.title, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  '${posting.applicationCount} başvuru · ${posting.acceptedCount} kabul',
+                  style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.chevron_right, color: scheme.onSurfaceVariant),
+        ],
+      ),
     );
   }
 }

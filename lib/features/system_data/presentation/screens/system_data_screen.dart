@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/app_scaffold.dart';
+import '../../../../core/widgets/app_tab_bar.dart';
 import '../../domain/entities/lookup_item.dart';
 import '../providers/lookup_providers.dart';
 import '../widgets/lookup_form_sheet.dart';
@@ -64,11 +65,10 @@ class _SystemDataScreenState extends ConsumerState<SystemDataScreen> with Single
       ),
       body: Column(
         children: [
-          TabBar(
+          AppTabBar(
             controller: _tabs,
             isScrollable: true,
-            tabAlignment: TabAlignment.start,
-            tabs: const [Tab(text: 'Sektörler'), Tab(text: 'Şehirler'), Tab(text: 'Üniversiteler'), Tab(text: 'Yetenekler')],
+            labels: const ['Sektörler', 'Şehirler', 'Üniversiteler', 'Yetenekler'],
           ),
           Expanded(
             child: TabBarView(

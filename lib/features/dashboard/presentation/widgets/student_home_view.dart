@@ -35,6 +35,7 @@ class StudentHomeView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return HomeLayout(
       user: user,
+      headerAction: const _SearchShortcut(),
       onRefresh: () => ref
         ..invalidate(myCvProvider)
         ..invalidate(myApplicationsProvider)
@@ -143,5 +144,41 @@ class _ApplicationStats extends ConsumerWidget {
       card('Kabul', Icons.check_circle_outline, (stats) => stats.accepted),
       card('Red', Icons.cancel_outlined, (stats) => stats.rejected),
     ]);
+  }
+}
+
+/// Arama kutusu görünümlü kısayol; ilan listesini açar.
+class _SearchShortcut extends StatelessWidget {
+  const _SearchShortcut();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: Theme.of(context).cardTheme.color,
+        borderRadius: BorderRadius.circular(AppSpacing.controlRadius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.go(AppRoutes.postings),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: 14),
+            child: Row(
+              spacing: AppSpacing.md,
+              children: [
+                Icon(Icons.search, color: scheme.primary),
+                Expanded(
+                  child: Text(
+                    'Staj ilanı ara',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

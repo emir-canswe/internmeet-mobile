@@ -10,12 +10,12 @@ import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/bottom_action_bar.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
-import '../../../../core/widgets/status_chip.dart';
 import '../../domain/entities/application.dart';
 import '../../domain/entities/application_detail.dart';
 import '../../domain/services/application_status_policy.dart';
 import '../providers/application_action_controller.dart';
 import '../providers/application_providers.dart';
+import '../widgets/application_header.dart';
 import '../widgets/application_section.dart';
 import '../widgets/status_timeline.dart';
 
@@ -66,21 +66,21 @@ class _Content extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: Breakpoints.medium),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.xl,
+            spacing: AppSpacing.lg,
             children: [
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(application.postingTitle, style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(application.companyName, style: text.bodyLarge),
-                  const SizedBox(height: AppSpacing.md),
-                  StatusChip(status: application.status.code),
-                  TextButton.icon(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    onPressed: () => context.push(AppRoutes.postingDetailOf(application.postingId)),
-                    icon: const Icon(Icons.work_outline),
-                    label: const Text('İlanı gör'),
+                  ApplicationHeader(
+                    avatarName: application.companyName,
+                    title: application.postingTitle,
+                    subtitle: application.companyName,
+                    status: application.status,
+                    action: TextButton.icon(
+                      onPressed: () => context.push(AppRoutes.postingDetailOf(application.postingId)),
+                      icon: const Icon(Icons.work_outline, size: 18),
+                      label: const Text('İlanı gör'),
+                    ),
                   ),
                   interviews,
                 ],

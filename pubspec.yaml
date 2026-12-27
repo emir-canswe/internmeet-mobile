@@ -48,6 +48,20 @@ flutter:
   # Material simgeleri uygulamaya eklenir (Icons sınıfı).
   uses-material-design: true
 
+  # Uygulamanın yazı tipi; lisansı (SIL OFL 1.1) assets/fonts/OFL.txt dosyasında.
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+
   # Resim gibi dosyalar eklemek için örnek:
   # assets:
   #   - images/a_dot_burr.jpeg

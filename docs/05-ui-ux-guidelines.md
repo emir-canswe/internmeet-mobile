@@ -22,9 +22,11 @@
 ## 2. Görsel Dil
 
 ### 2.1 Tema
-- **Material 3**, **beyaz–mavi** tema (`core/theme/app_theme.dart`): ana renk `#1456D9`, zemin beyaz, yardımcı
-  yüzeyler çok açık mavi. Koyu tema aynı maviden üretilir. Uygulama varsayılan olarak **açık temayla** açılır.
-- Mavi başlık alanı (giriş ekranları, splash) `BrandColors`'tan gelir (`core/theme/brand_colors.dart`).
+- **Material 3**, **beyaz–mavi** tema (`core/theme/app_theme.dart`): ana renk `#1456D9`, sayfa zemini çok açık
+  mavi (`#F4F7FD`), kartlar beyaz ve hafif gölgeli. Koyu temada kartlar gölge yerine ince kenarlıkla ayrılır.
+  Uygulama varsayılan olarak **açık temayla** açılır.
+- Mavi başlık alanı (giriş ekranları, splash, ana sayfa, Ayarlar'daki profil kartı) `BrandColors`'tan gelir (`core/theme/brand_colors.dart`).
+- Uygulama simgesi: mavi zemin üzerinde beyaz mezuniyet kepi (`AppLogo` ile aynı kep). Telefondaki adı **InternMeet**.
 - Buton ve form alanı köşe yarıçapı 14 (`AppSpacing.controlRadius`).
 - Renkler ekranlarda sabit kodlanmaz; her zaman `Theme.of(context).colorScheme` üzerinden alınır.
 
@@ -48,13 +50,13 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 ### 2.3 Tipografi ve Boşluk
 | Öğe | Değer |
 |---|---|
-| Yazı tipi | Sistem varsayılanı (Roboto / SF Pro) |
+| Yazı tipi | Plus Jakarta Sans (`assets/fonts/`, ücretsiz SIL OFL 1.1 lisansı) |
 | Ekran başlığı | `titleLarge` |
 | Kart başlığı | `titleMedium` |
 | Gövde metni | `bodyMedium` |
 | Boşluk ölçeği | 4 – 8 – 12 – 16 – 24 – 32 (`core/constants/app_spacing.dart`) |
 | Ekran kenar boşluğu | 16 |
-| Kart köşe yarıçapı | 12 |
+| Kart köşe yarıçapı | 18 (`AppSpacing.cardRadius`) |
 | Minimum dokunma alanı | 48 × 48 dp |
 
 ---
@@ -79,6 +81,12 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `ConfirmDialog` | Silme, geri çekme, reddetme gibi geri alınamaz işlemler için onay |
 | `RoleGate` | Yetki yoksa içeriği gizler (bkz. `06` §5) |
 | `SearchFilterBar` | Arama kutusu + filtre butonu (filtreler bottom sheet'te) |
+| `AppCard` | Uygulamadaki standart kart: köşe, gölge / kenarlık ve dokunma davranışı |
+| `IconBadge` | Açık mavi yuvarlak köşeli kutuda simge |
+| `InitialsAvatar` | Kişi ya da şirketin baş harfleri (ör. "Test Yazılım A.Ş." → "TY") |
+| `AppTabBar` | Seçili sekmesi mavi dolgulu sekme çubuğu |
+| `IconHalo` | İç içe iki açık daire içinde simge (boş, hata ve "gönderildi" görünümleri) |
+| `StatCard` / `StatGrid` | Ana sayfa ve raporlardaki sayı kartı |
 | `AppLogo` | Uygulama logosu (beyaz kare içinde mavi mezuniyet kepi) |
 | `FormSheet` | Alttan açılan form düzeni (başlık, hata mesajı, klavye boşluğu); işlem sürerken kapatılamaz |
 | `showAppSnackBar` | İşlem sonucu mesajı; hatada kırmızı |

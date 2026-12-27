@@ -40,6 +40,7 @@ class ApplicationInterviews extends ConsumerWidget {
       padding: const EdgeInsets.only(top: AppSpacing.xl),
       child: ApplicationSection(
         title: 'Mülakat',
+        isCard: false,
         child: AsyncValueView<List<Interview>>(
           value: interviews,
           onRetry: () => ref.invalidate(applicationInterviewsProvider(filter)),

@@ -6,6 +6,7 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/icon_halo.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../providers/forgot_password_controller.dart';
@@ -87,13 +88,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: CircleAvatar(
-            radius: 40,
-            backgroundColor: scheme.primaryContainer,
-            child: Icon(Icons.mark_email_read_outlined, size: 40, color: scheme.primary),
-          ),
-        ),
+        const Center(child: IconHalo(icon: Icons.mark_email_read_outlined, size: 104)),
         const SizedBox(height: AppSpacing.xl),
         Text(
           'Sıfırlama bağlantısı e-postanıza gönderildi',

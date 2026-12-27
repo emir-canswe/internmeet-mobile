@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_scaffold.dart';
+import '../../../../core/widgets/app_tab_bar.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../company/domain/entities/company.dart';
@@ -51,7 +52,7 @@ class CompanyPostingsScreen extends ConsumerWidget {
           ),
           data: (company) => Column(
             children: [
-              TabBar(tabs: [for (final tab in _tabs) Tab(text: tab.label)]),
+              AppTabBar(labels: [for (final tab in _tabs) tab.label]),
               Expanded(
                 child: AsyncValueView<List<Posting>>(
                   value: ref.watch(myPostingsProvider),

@@ -72,9 +72,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         isEmpty: (notifications) => notifications.every((item) => _deletedIds.contains(item.id)),
         empty: const EmptyView(message: 'Bildiriminiz yok.', icon: Icons.notifications_none),
         data: (notifications) => ListView(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.lg),
           children: [
             for (final notification in notifications)
-              if (!_deletedIds.contains(notification.id)) _row(notification),
+              if (!_deletedIds.contains(notification.id))
+                Padding(padding: const EdgeInsets.only(bottom: AppSpacing.md), child: _row(notification)),
             // Liste sınıra ulaştıysa arkasında başka bildirim olabilir.
             if (notifications.length >= limit)
               Padding(
@@ -96,7 +98,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       key: ValueKey(notification.id),
       direction: DismissDirection.endToStart,
       background: Container(
-        color: scheme.errorContainer,
+        decoration: BoxDecoration(
+          color: scheme.errorContainer,
+          borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+        ),
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
         child: Icon(Icons.delete_outline, color: scheme.onErrorContainer, semanticLabel: 'Sil'),

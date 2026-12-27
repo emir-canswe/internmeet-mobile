@@ -36,7 +36,7 @@ class AdminHomeView extends ConsumerWidget {
         HomeSection(
           title: 'Hızlı erişim',
           child: Column(
-            spacing: AppSpacing.sm,
+            spacing: AppSpacing.md,
             children: [
               QuickActionTile(
                 label: 'Kullanıcı yönetimi',

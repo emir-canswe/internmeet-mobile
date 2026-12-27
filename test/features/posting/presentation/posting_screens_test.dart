@@ -183,6 +183,8 @@ void main() {
       await tester.scrollUntilVisible(find.textContaining('Tekrar dene'), 400, scrollable: list);
       expect(find.text('Staj İlanı 20'), findsOneWidget);
       repository.nextFailure = null;
+      await tester.ensureVisible(find.textContaining('Tekrar dene'));
+      await tester.pumpAndSettle();
       await tap(tester, find.textContaining('Tekrar dene'));
       await tester.scrollUntilVisible(find.text('Staj İlanı 25'), 400, scrollable: list);
     });

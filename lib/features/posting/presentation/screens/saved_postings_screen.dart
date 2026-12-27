@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/app_date_format.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
+import '../../../../core/widgets/initials_avatar.dart';
 import '../../domain/entities/saved_posting.dart';
 import '../providers/saved_postings_provider.dart';
 
@@ -89,6 +91,7 @@ class _SavedPostingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
     return Dismissible(
       key: ValueKey(posting.postingId),
       direction: DismissDirection.endToStart,
@@ -102,28 +105,33 @@ class _SavedPostingCard extends StatelessWidget {
         ),
         child: Icon(Icons.bookmark_remove_outlined, color: scheme.onErrorContainer),
       ),
-      child: Card(
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        color: scheme.surfaceContainerLow,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-          side: BorderSide(color: scheme.outlineVariant),
-        ),
-        child: ListTile(
-          title: Text(posting.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-          subtitle: Text(
-            '${posting.companyName} · ${posting.cityName}\n'
-            '${posting.isExpired ? 'Süresi doldu' : 'Son başvuru: ${AppDateFormat.date(posting.deadline)}'}',
-          ),
-          trailing: IconButton(
-            tooltip: 'Kayıtlılardan çıkar',
-            color: scheme.primary,
-            icon: const Icon(Icons.bookmark),
-            onPressed: () => onRemove(posting),
-          ),
-          onTap: () => context.push(AppRoutes.postingDetailOf(posting.postingId)),
+      child: AppCard(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.xs, AppSpacing.md),
+        onTap: () => context.push(AppRoutes.postingDetailOf(posting.postingId)),
+        child: Row(
+          children: [
+            InitialsAvatar(posting.companyName),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(posting.title, style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                  Text(
+                    '${posting.companyName} · ${posting.cityName}\n'
+                    '${posting.isExpired ? 'Süresi doldu' : 'Son başvuru: ${AppDateFormat.date(posting.deadline)}'}',
+                    style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: 'Kayıtlılardan çıkar',
+              color: scheme.primary,
+              icon: const Icon(Icons.bookmark),
+              onPressed: () => onRemove(posting),
+            ),
+          ],
         ),
       ),
     );

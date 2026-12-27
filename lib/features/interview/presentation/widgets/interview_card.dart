@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/utils/app_date_format.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/status_chip.dart';
 import '../../domain/entities/interview.dart';
@@ -30,57 +31,90 @@ class InterviewCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final info = interview.info;
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: scheme.surfaceContainerLow,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.sm,
-            children: [
-              Wrap(
-                spacing: AppSpacing.md,
-                runSpacing: AppSpacing.xs,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    AppDateFormat.dateTime(info.scheduledAt),
-                    style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+    return AppCard(
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.md,
+        children: [
+          _DateTile(info.scheduledAt),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.sm,
+              children: [
+                Wrap(
+                  spacing: AppSpacing.md,
+                  runSpacing: AppSpacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      AppDateFormat.dateTime(info.scheduledAt),
+                      style: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    StatusChip(status: interview.status.code),
+                  ],
+                ),
+                if (showPosting) ...[
+                  Text(interview.postingTitle, style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                  _IconLine(Icons.business_outlined, interview.companyName),
+                ],
+                _IconLine(Icons.schedule, '${info.durationMinutes} dakika · ${info.type.displayName}'),
+                if (info.meetingLink case final link?)
+                  InkWell(
+                    onTap: () => _copyLink(context, link),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                      child: _IconLine(Icons.copy, link, color: scheme.primary, semanticLabel: 'Linki kopyala'),
+                    ),
                   ),
-                  StatusChip(status: interview.status.code),
+                if (info.location case final location?) _IconLine(Icons.place_outlined, location),
+                if (info.note case final note?) _IconLine(Icons.notes, note),
+                if (showResult && interview.result != null) ...[
+                  const Divider(),
+                  Text('Sonuç: ${interview.result!.displayName}',
+                      style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                  if (interview.evaluation case final evaluation?) Text(evaluation, style: text.bodyMedium),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Takvim yaprağı gibi gün ve ay. Tarih yanda da yazdığı için ekran okuyucu atlar.
+class _DateTile extends StatelessWidget {
+  const _DateTile(this.date);
+
+  final DateTime date;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: 52,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: scheme.primary,
+            borderRadius: BorderRadius.circular(AppSpacing.controlRadius),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            // Kutu sabit genişlikte olduğu için yazısı büyütülmez.
+            child: MediaQuery.withNoTextScaling(
+              child: Column(
+                children: [
+                  Text('${date.day}',
+                      style: TextStyle(color: scheme.onPrimary, fontSize: 20, fontWeight: FontWeight.w800, height: 1.2)),
+                  Text(AppDateFormat.months[date.month - 1].substring(0, 3),
+                      style: TextStyle(color: scheme.onPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
                 ],
               ),
-              if (showPosting) ...[
-                Text(interview.postingTitle, style: text.bodyLarge),
-                _IconLine(Icons.business_outlined, interview.companyName),
-              ],
-              _IconLine(Icons.schedule, '${info.durationMinutes} dakika · ${info.type.displayName}'),
-              if (info.meetingLink case final link?)
-                InkWell(
-                  onTap: () => _copyLink(context, link),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                    child: _IconLine(Icons.copy, link, color: scheme.primary, semanticLabel: 'Linki kopyala'),
-                  ),
-                ),
-              if (info.location case final location?) _IconLine(Icons.place_outlined, location),
-              if (info.note case final note?) _IconLine(Icons.notes, note),
-              if (showResult && interview.result != null) ...[
-                const Divider(),
-                Text('Sonuç: ${interview.result!.displayName}',
-                    style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
-                if (interview.evaluation case final evaluation?) Text(evaluation, style: text.bodyMedium),
-              ],
-            ],
+            ),
           ),
         ),
       ),

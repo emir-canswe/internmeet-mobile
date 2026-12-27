@@ -4,6 +4,7 @@ import '../constants/app_spacing.dart';
 import '../constants/breakpoints.dart';
 import '../errors/failure.dart';
 import 'app_button.dart';
+import 'app_card.dart';
 import 'app_snack_bar.dart';
 import 'confirm_dialog.dart';
 
@@ -96,7 +97,13 @@ class _FormPageLayoutState extends State<FormPageLayout> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: AppSpacing.lg,
                 children: [
-                  ...widget.fieldsBuilder(!widget.isLoading),
+                  AppCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppSpacing.lg,
+                      children: widget.fieldsBuilder(!widget.isLoading),
+                    ),
+                  ),
                   AppButton(
                     label: widget.submitLabel,
                     isLoading: widget.isLoading,

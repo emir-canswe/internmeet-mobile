@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/utils/app_date_format.dart';
+import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/icon_badge.dart';
 import '../../domain/entities/app_notification.dart';
 import '../../domain/entities/notification_type.dart';
 
@@ -25,46 +27,36 @@ class NotificationTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final isUnread = !notification.isRead;
-    return Material(
-      color: isUnread ? scheme.primaryContainer.withValues(alpha: 0.35) : scheme.surface,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen, vertical: AppSpacing.md),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.md,
-            children: [
-              CircleAvatar(
-                backgroundColor: scheme.primaryContainer,
-                foregroundColor: scheme.onPrimaryContainer,
-                child: Icon(iconOf(notification.type)),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.xs,
-                  children: [
-                    Text(
-                      notification.title,
-                      style: text.titleSmall?.copyWith(fontWeight: isUnread ? FontWeight.w700 : FontWeight.w500),
-                    ),
-                    Text(notification.body, style: text.bodyMedium),
-                    Text(
-                      AppDateFormat.relative(notification.createdAt ?? DateTime.now()),
-                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                    ),
-                  ],
+    return AppCard(
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.md,
+        children: [
+          IconBadge(iconOf(notification.type), color: isUnread ? null : scheme.onSurfaceVariant),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
+              children: [
+                Text(
+                  notification.title,
+                  style: text.titleSmall?.copyWith(fontWeight: isUnread ? FontWeight.w700 : FontWeight.w500),
                 ),
-              ),
-              if (isUnread)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.sm),
-                  child: Icon(Icons.circle, size: 10, color: scheme.primary, semanticLabel: 'Okunmadı'),
+                Text(notification.body, style: text.bodyMedium),
+                Text(
+                  AppDateFormat.relative(notification.createdAt ?? DateTime.now()),
+                  style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
-            ],
+              ],
+            ),
           ),
-        ),
+          if (isUnread)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.sm),
+              child: Icon(Icons.circle, size: 10, color: scheme.primary, semanticLabel: 'Okunmadı'),
+            ),
+        ],
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/icon_badge.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/theme/status_colors.dart';
 import '../../domain/entities/company.dart';
@@ -39,9 +40,10 @@ class CompanyStatusBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        // Şeffaf renk, gri görünmesin diye kart renginin üzerine karıştırılır.
+        color: Color.alphaBlend(color.withValues(alpha: 0.08), Theme.of(context).cardTheme.color!),
         borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        border: Border.all(color: color.withValues(alpha: 0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -49,7 +51,7 @@ class CompanyStatusBanner extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: color),
+              IconBadge(icon, color: color),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(

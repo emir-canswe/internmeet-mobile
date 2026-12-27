@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/app_date_format.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../company/domain/entities/company.dart';
 import '../../domain/entities/posting.dart';
 import '../../domain/entities/posting_status.dart';
@@ -30,56 +31,44 @@ class CompanyPostingCard extends ConsumerWidget {
         ? PostingClosedReason.deadline.displayName
         : posting.closedReason?.displayName;
 
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: scheme.surfaceContainerLow,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
-      child: InkWell(
-        onTap: () => context.push(AppRoutes.postingDetailOf(posting.id)),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.xs, AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return AppCard(
+      onTap: () => context.push(AppRoutes.postingDetailOf(posting.id)),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.xs, AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(info.title, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                  ),
-                  _menu(context, ref),
-                ],
+              Expanded(
+                child: Text(info.title, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
               ),
-              if (warning != null) ...[
-                Text(warning, style: text.labelLarge?.copyWith(color: scheme.error)),
-                const SizedBox(height: AppSpacing.sm),
-              ],
-              Wrap(
-                spacing: AppSpacing.lg,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  Text('Başvuru: ${posting.applicationCount}', style: muted),
-                  Text('Kontenjan: ${posting.acceptedCount}/${info.quota}', style: muted),
-                  Text('Son başvuru: ${AppDateFormat.date(info.deadline)}', style: muted),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Padding(
-                padding: const EdgeInsets.only(right: AppSpacing.md),
-                child: LinearProgressIndicator(
-                  value: info.quota == 0 ? 0 : posting.acceptedCount / info.quota,
-                  minHeight: 6,
-                  borderRadius: BorderRadius.circular(3),
-                  semanticsLabel: 'Kontenjan doluluğu',
-                ),
-              ),
+              _menu(context, ref),
             ],
           ),
-        ),
+          if (warning != null) ...[
+            Text(warning, style: text.labelLarge?.copyWith(color: scheme.error)),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          Wrap(
+            spacing: AppSpacing.lg,
+            runSpacing: AppSpacing.xs,
+            children: [
+              Text('Başvuru: ${posting.applicationCount}', style: muted),
+              Text('Kontenjan: ${posting.acceptedCount}/${info.quota}', style: muted),
+              Text('Son başvuru: ${AppDateFormat.date(info.deadline)}', style: muted),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.md),
+            child: LinearProgressIndicator(
+              value: info.quota == 0 ? 0 : posting.acceptedCount / info.quota,
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(3),
+              semanticsLabel: 'Kontenjan doluluğu',
+            ),
+          ),
+        ],
       ),
     );
   }

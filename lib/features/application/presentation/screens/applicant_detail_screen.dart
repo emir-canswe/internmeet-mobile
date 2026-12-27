@@ -5,12 +5,12 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/breakpoints.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/async_value_view.dart';
-import '../../../../core/widgets/status_chip.dart';
 import '../../../student_cv/domain/entities/student_cv.dart';
 import '../../../student_cv/presentation/widgets/cv_readonly_view.dart';
 import '../../domain/entities/application.dart';
 import '../../domain/entities/application_detail.dart';
 import '../providers/application_providers.dart';
+import '../widgets/application_header.dart';
 import '../widgets/application_section.dart';
 import '../widgets/status_action_bar.dart';
 import '../widgets/status_timeline.dart';
@@ -62,16 +62,17 @@ class _Content extends ConsumerWidget {
           constraints: const BoxConstraints(maxWidth: Breakpoints.medium),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.xl,
+            spacing: AppSpacing.lg,
             children: [
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(application.studentName, style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(application.postingTitle, style: text.bodyLarge),
-                  const SizedBox(height: AppSpacing.md),
-                  StatusChip(status: application.status.code),
+                  ApplicationHeader(
+                    avatarName: application.studentName,
+                    title: application.studentName,
+                    subtitle: application.postingTitle,
+                    status: application.status,
+                  ),
                   interviews,
                 ],
               ),
@@ -79,6 +80,7 @@ class _Content extends ConsumerWidget {
                 ApplicationSection(title: 'Ön yazı', child: Text(letter, style: text.bodyLarge)),
               ApplicationSection(
                 title: 'CV',
+                isCard: false,
                 child: AsyncValueView<StudentCv>(
                   value: ref.watch(cvProvider),
                   onRetry: () => ref.invalidate(cvProvider),

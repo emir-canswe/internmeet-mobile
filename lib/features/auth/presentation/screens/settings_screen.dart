@@ -6,11 +6,15 @@ import '../../../../core/constants/app_info.dart';
 import '../../../../core/constants/app_role.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/theme/theme_mode_provider.dart';
 import '../../../../core/utils/use_case.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
+import '../../../../core/widgets/icon_badge.dart';
+import '../../../../core/widgets/initials_avatar.dart';
 import '../../domain/entities/app_user.dart';
 import '../providers/auth_use_case_providers.dart';
 import '../providers/current_user_provider.dart';
@@ -52,21 +56,19 @@ class SettingsScreen extends ConsumerWidget {
           const _SectionTitle('Görünüm'),
           const _ThemeSelector(),
           const _SectionTitle('Hesap'),
-          Card(
-            elevation: 0,
-            color: scheme.surfaceContainer,
-            clipBehavior: Clip.antiAlias,
+          AppCard(
+            padding: EdgeInsets.zero,
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(Icons.lock_reset, color: scheme.primary),
+                  leading: const IconBadge(Icons.lock_reset),
                   title: const Text('Şifre değiştir'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => ChangePasswordSheet.show(context),
                 ),
                 if (user != null && _canDeleteAccount(user.role))
                   ListTile(
-                    leading: Icon(Icons.delete_outline, color: scheme.error),
+                    leading: IconBadge(Icons.delete_outline, color: scheme.error),
                     title: Text('Hesabı sil', style: TextStyle(color: scheme.error)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => DeleteAccountSheet.show(context),
@@ -143,37 +145,38 @@ class _ProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final brand = Theme.of(context).extension<BrandColors>()!;
     final text = Theme.of(context).textTheme;
-    return Card(
-      elevation: 0,
-      color: scheme.surfaceContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: scheme.primary,
-              child: Text(
-                user.fullName.isEmpty ? '?' : user.fullName.characters.first.toUpperCase(),
-                style: text.titleLarge?.copyWith(color: scheme.onPrimary),
-              ),
+    final muted = brand.onHeader.withValues(alpha: 0.85);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        gradient: brand.headerGradient,
+        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+      ),
+      child: Row(
+        spacing: AppSpacing.lg,
+        children: [
+          InitialsAvatar(
+            user.fullName,
+            size: 60,
+            background: brand.onHeader.withValues(alpha: 0.16),
+            foreground: brand.onHeader,
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  user.fullName,
+                  style: text.titleMedium?.copyWith(color: brand.onHeader, fontWeight: FontWeight.w800),
+                ),
+                Text(user.email, style: text.bodyMedium?.copyWith(color: muted)),
+                Text(user.role.displayName, style: text.labelLarge?.copyWith(color: muted)),
+              ],
             ),
-            const SizedBox(width: AppSpacing.lg),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(user.fullName, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                  Text(user.email, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(user.role.displayName, style: text.labelLarge?.copyWith(color: scheme.primary)),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../constants/app_spacing.dart';
+import 'app_card.dart';
+import 'icon_badge.dart';
 
-/// Tek sayı (ya da `%75` gibi kısa bir değer) gösteren kart. Kendi yüklenme ve hata durumu vardır; bir kartın hatası diğerlerini
-/// etkilemez (DASH-R2).
+/// Tek sayı (ya da `%75` gibi kısa bir değer) gösteren kart. Kendi yüklenme ve hata durumu vardır; bir
+/// kartın hatası diğerlerini etkilemez (DASH-R2).
 class StatCard extends StatelessWidget {
   const StatCard({
     super.key,
@@ -25,40 +27,38 @@ class StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: scheme.surfaceContainerLow,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
-      child: InkWell(
-        onTap: value.hasError ? onRetry : onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
+    return AppCard(
+      onTap: value.hasError ? onRetry : onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.sm,
+        children: [
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.xs,
             children: [
-              Icon(icon, color: scheme.primary),
-              value.when(
-                data: (number) => Text(
-                  '$number',
-                  style: text.headlineMedium?.copyWith(color: scheme.primary, fontWeight: FontWeight.w700),
+              Expanded(
+                child: value.when(
+                  data: (number) => Text('$number', style: text.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
+                  loading: () => const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.all(AppSpacing.sm),
+                      child: SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                    ),
+                  ),
+                  error: (_, _) =>
+                      Text('Yüklenemedi, tekrar dene', style: text.bodySmall?.copyWith(color: scheme.error)),
                 ),
-                loading: () => const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                  child: SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-                ),
-                error: (_, _) =>
-                    Text('Yüklenemedi, tekrar dene', style: text.bodySmall?.copyWith(color: scheme.error)),
               ),
-              Text(label, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+              const SizedBox(width: AppSpacing.xs),
+              IconBadge(icon, size: 36),
             ],
           ),
-        ),
+          Text(
+            label,
+            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600),
+          ),
+        ],
       ),
     );
   }

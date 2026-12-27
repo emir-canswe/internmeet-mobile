@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants/app_spacing.dart';
+import 'icon_halo.dart';
 
 /// Hata durumu: ikon + Türkçe mesaj + "Tekrar dene" – docs/05 §3.1 (NFR-03).
 class ErrorView extends StatelessWidget {
@@ -21,7 +22,7 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline, size: compact ? 32 : 56, color: scheme.error),
+            IconHalo(icon: Icons.error_outline, size: compact ? 56 : 104, color: scheme.error),
             SizedBox(height: compact ? AppSpacing.sm : AppSpacing.lg),
             Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
             if (onRetry != null) ...[

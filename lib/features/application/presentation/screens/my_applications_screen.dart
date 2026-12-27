@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_scaffold.dart';
+import '../../../../core/widgets/app_tab_bar.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../domain/entities/application.dart';
@@ -43,7 +44,7 @@ class MyApplicationsScreen extends ConsumerWidget {
           ),
           data: (applications) => Column(
             children: [
-              const TabBar(tabs: [Tab(text: 'Tümü'), Tab(text: 'Devam Eden'), Tab(text: 'Sonuçlanan')]),
+              const AppTabBar(labels: ['Tümü', 'Devam Eden', 'Sonuçlanan']),
               Expanded(
                 child: TabBarView(
                   children: [

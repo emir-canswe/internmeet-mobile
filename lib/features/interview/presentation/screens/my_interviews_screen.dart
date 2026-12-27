@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_scaffold.dart';
+import '../../../../core/widgets/app_tab_bar.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../domain/entities/interview.dart';
@@ -30,7 +31,7 @@ class MyInterviewsScreen extends ConsumerWidget {
           empty: empty,
           data: (interviews) => Column(
             children: [
-              const TabBar(tabs: [Tab(text: 'Yaklaşan'), Tab(text: 'Geçmiş')]),
+              const AppTabBar(labels: ['Yaklaşan', 'Geçmiş']),
               Expanded(
                 child: TabBarView(
                   children: [

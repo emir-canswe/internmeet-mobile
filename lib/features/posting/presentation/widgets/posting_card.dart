@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/app_date_format.dart';
+import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/initials_avatar.dart';
 import '../../domain/entities/posting.dart';
 import 'posting_tag.dart';
 import 'save_posting_button.dart';
@@ -19,64 +21,75 @@ class PostingCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final info = posting.info;
-    final muted = text.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
-    return Card(
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      color: scheme.surfaceContainerLow,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
-      child: InkWell(
-        onTap: () => context.push(AppRoutes.postingDetailOf(posting.id)),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
+    return AppCard(
+      onTap: () => context.push(AppRoutes.postingDetailOf(posting.id)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(info.title, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(posting.companyName, style: text.bodyMedium?.copyWith(color: scheme.primary)),
-                      ],
-                    ),
-                  ),
-                  SavePostingButton(posting: posting),
-                ],
+              InitialsAvatar(posting.companyName),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(info.title, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(posting.companyName, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                  ],
+                ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  PostingTag(icon: Icons.place_outlined, label: info.cityName),
-                  PostingTag(icon: Icons.laptop_mac_outlined, label: info.workMode.displayName),
-                  PostingTag(icon: Icons.school_outlined, label: info.internshipType.displayName),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Wrap(
-                spacing: AppSpacing.lg,
-                children: [
-                  Text('Son başvuru: ${AppDateFormat.date(info.deadline)}', style: muted),
-                  Text(
-                    posting.remainingQuota == 0 ? 'Kontenjan dolu' : 'Kalan kontenjan: ${posting.remainingQuota}',
-                    style: muted,
-                  ),
-                ],
+              SavePostingButton(posting: posting),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              PostingTag(icon: Icons.place_outlined, label: info.cityName),
+              PostingTag(icon: Icons.laptop_mac_outlined, label: info.workMode.displayName),
+              PostingTag(icon: Icons.school_outlined, label: info.internshipType.displayName),
+            ],
+          ),
+          const Divider(height: AppSpacing.xl),
+          Wrap(
+            spacing: AppSpacing.lg,
+            runSpacing: AppSpacing.xs,
+            children: [
+              _Fact(Icons.event_outlined, 'Son başvuru: ${AppDateFormat.date(info.deadline)}'),
+              _Fact(
+                Icons.groups_outlined,
+                posting.remainingQuota == 0 ? 'Kontenjan dolu' : 'Kalan kontenjan: ${posting.remainingQuota}',
               ),
             ],
           ),
-        ),
+        ],
       ),
+    );
+  }
+}
+
+class _Fact extends StatelessWidget {
+  const _Fact(this.icon, this.label);
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 6,
+      children: [
+        Icon(icon, size: 16, color: color),
+        Flexible(
+          child: Text(label, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: color)),
+        ),
+      ],
     );
   }
 }

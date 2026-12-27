@@ -31,6 +31,8 @@ class SearchFilterBar extends StatelessWidget {
             decoration: InputDecoration(
               hintText: hint,
               prefixIcon: const Icon(Icons.search),
+              fillColor: Theme.of(context).cardTheme.color,
+              contentPadding: const EdgeInsets.symmetric(vertical: 14),
               isDense: true,
             ),
           ),
@@ -40,7 +42,11 @@ class SearchFilterBar extends StatelessWidget {
           Badge(
             isLabelVisible: activeFilterCount > 0,
             label: Text('$activeFilterCount'),
-            child: IconButton.filledTonal(
+            child: IconButton.filled(
+              style: IconButton.styleFrom(
+                fixedSize: const Size.square(52),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSpacing.controlRadius)),
+              ),
               tooltip: 'Filtrele',
               onPressed: onFilterTap,
               icon: const Icon(Icons.tune),

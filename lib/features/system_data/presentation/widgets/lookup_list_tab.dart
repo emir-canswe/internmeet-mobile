@@ -64,6 +64,8 @@ class _LookupListTabState<T extends LookupItem> extends ConsumerState<LookupList
                 decoration: InputDecoration(
                   hintText: '${items.length} kayıtta ara...',
                   prefixIcon: const Icon(Icons.search),
+                  fillColor: Theme.of(context).cardTheme.color,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   isDense: true,
                 ),
               ),

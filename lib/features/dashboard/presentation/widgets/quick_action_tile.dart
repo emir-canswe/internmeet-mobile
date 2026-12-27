@@ -2,10 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/icon_badge.dart';
 
 /// Başka bir sayfayı açan satır.
 class QuickActionTile extends StatelessWidget {
-  const QuickActionTile({super.key, required this.label, required this.icon, required this.route, this.push = false});
+  const QuickActionTile({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.route,
+    this.push = false,
+  });
 
   final String label;
   final IconData icon;
@@ -16,16 +24,22 @@ class QuickActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return ListTile(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        side: BorderSide(color: scheme.outlineVariant),
-      ),
-      leading: Icon(icon, color: scheme.primary),
-      title: Text(label),
-      trailing: const Icon(Icons.chevron_right),
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
       onTap: () => push ? context.push(route) : context.go(route),
+      child: Row(
+        spacing: AppSpacing.md,
+        children: [
+          IconBadge(icon),
+          Expanded(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+          Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ],
+      ),
     );
   }
 }

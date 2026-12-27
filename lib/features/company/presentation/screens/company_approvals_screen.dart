@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/app_scaffold.dart';
+import '../../../../core/widgets/app_tab_bar.dart';
 import '../../domain/entities/company_status.dart';
 import '../widgets/company_list_tab.dart';
 
@@ -22,7 +23,7 @@ class CompanyApprovalsScreen extends StatelessWidget {
         title: 'Şirket Onayları',
         body: Column(
           children: [
-            TabBar(tabs: [for (final tab in _tabs) Tab(text: tab.label)]),
+            AppTabBar(labels: [for (final tab in _tabs) tab.label]),
             Expanded(
               child: TabBarView(
                 children: [

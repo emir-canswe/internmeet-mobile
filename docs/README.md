@@ -21,11 +21,11 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [08](prompts/08-student-cv.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [09](prompts/09-company.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [10](prompts/10-posting.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
-| [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
-| [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Yeni kuralı yüklemek, gerçek Firebase ile denemek ve telefona kurmak kaldı |
-| [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
-| [14](prompts/14-dashboard.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
-| [15](prompts/15-reporting.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
+| [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Yeni kuralı yüklemek ve gerçek Firebase ile denemek kaldı |
+| [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [14](prompts/14-dashboard.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [15](prompts/15-reporting.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 
 16 ve sonrasına (kullanıcı ve rol yönetimi ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
@@ -204,7 +204,7 @@ olmadığı için önce başlangıç verileri yüklenmeli. 11'i içeren sürüm 
 
 **Gün sonu test durumu:** 296 Flutter testi ve 53 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
-## 27 Aralık – Mülakatlar, bildirimler, ana sayfa ve raporlar (Prompt 12, 13, 14 ve 15)
+## 27 Aralık – Mülakatlar, bildirimler, ana sayfa, raporlar ve yeni arayüz (Prompt 12, 13, 14 ve 15)
 
 **1. Mülakatlar (12).** Şirket "Mülakata çağır" deyince mülakat formu açılıyor; tarih, saat, süre, tür ve link ya da adres giriyor. Planlanmış
 mülakatı düzenleyebiliyor, iptal edebiliyor ve saati geçince sonucunu yazabiliyor. Öğrenci mülakatlarını "Yaklaşan" ve
@@ -247,10 +247,19 @@ kendi başvurularının özetini görüyor. Öğrenci ve şirket rapora ana sayf
 - `chart_items.dart`: grafik verisini sıralıyor, küçük dilimleri "Diğer"de topluyor
 - `lib/core/theme/chart_colors.dart`: açık ve koyu tema için grafik renkleri
 
-**Kalan:** Dördü de gerçek Firebase ile **henüz denenmedi**. Son sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
+**5. Arayüzü yeniledik.** Bütün ekranları aynı mavi–beyaz tasarıma geçirdik. Yeni bir özellik eklemedik, yalnızca görünüm
+değişti; öğrencinin ana sayfasına ilan listesini açan bir "Staj ilanı ara" kısayolu koyduk.
+- `lib/core/theme/app_theme.dart`: renkler, yazı tipi, buton, form alanı ve pencere görünümü tek yerden
+- `assets/fonts/`: Plus Jakarta Sans yazı tipi (ücretsiz, lisansı aynı klasörde)
+- `lib/core/widgets/` içine ortak parçalar: `app_card.dart` (kart), `icon_badge.dart` (simge kutusu), `initials_avatar.dart`
+  (baş harfler), `app_tab_bar.dart` (sekme çubuğu), `icon_halo.dart` (boş ve hata görünümündeki simge)
+- Uygulamanın telefondaki adı "InternMeet" oldu; Flutter'ın hazır simgesi yerine mavi zeminde beyaz kep simgesi geldi
+
+**Kalan:** İlk dördü gerçek Firebase ile **henüz denenmedi**. Son sürüm (yeni arayüz dahil) telefona kuruldu.
 Uygulama kapalıyken telefona bildirim gelmez; bu, dokümanda kapsam dışıdır.
 
-**Test durumu:** 366 Flutter testi ve 62 güvenlik kuralı testi geçti, kod analizi hatasız.
+**Test durumu:** Yeni arayüzle 367 Flutter testi geçti, kod analizi hatasız. 62 güvenlik kuralı testi arayüzden önce
+geçmişti; kurallar o zamandan beri değişmedi.
 
 ---
 

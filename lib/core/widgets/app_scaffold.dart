@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../constants/app_role.dart';
+import '../constants/app_spacing.dart';
 import '../constants/breakpoints.dart';
 import '../router/app_routes.dart';
 import '../router/nav_destinations.dart';
 import '../session/session.dart';
+import '../theme/brand_colors.dart';
+import 'app_logo.dart';
 import 'unread_badge.dart';
 
 /// Rol bazlı alt menü + app bar iskeleti – docs/05 §3, §4, §5.1.
@@ -19,6 +23,7 @@ class AppScaffold extends ConsumerWidget {
     this.actions,
     this.floatingActionButton,
     this.showNavigation = true,
+    this.isHome = false,
   });
 
   final String title;
@@ -29,6 +34,9 @@ class AppScaffold extends ConsumerWidget {
   /// Alt seviye ekranlarda (detay, form) menü gizlenir.
   final bool showNavigation;
 
+  /// Ana sayfada başlık yerine mavi zemin üzerinde logo ve uygulama adı görünür.
+  final bool isHome;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
@@ -36,8 +44,12 @@ class AppScaffold extends ConsumerWidget {
     final location = GoRouterState.of(context).uri.path;
     final selected = selectedIndexFor(destinations, location);
 
+    final brand = Theme.of(context).extension<BrandColors>()!;
     final appBar = AppBar(
-      title: Text(title),
+      backgroundColor: isHome ? brand.headerStart : null,
+      foregroundColor: isHome ? brand.onHeader : null,
+      systemOverlayStyle: isHome ? SystemUiOverlayStyle.light : null, // mavi üzerinde beyaz saat ve pil
+      title: isHome ? _BrandTitle(color: brand.onHeader) : Text(title),
       actions: [
         ...?actions,
         if (session.role == AppRole.guest)
@@ -88,17 +100,24 @@ class AppScaffold extends ConsumerWidget {
           appBar: appBar,
           body: body,
           floatingActionButton: floatingActionButton,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: selected ?? 0,
-            onDestinationSelected: onSelect,
-            destinations: [
-              for (final d in destinations)
-                NavigationDestination(
-                  icon: _iconOf(d, d.icon),
-                  selectedIcon: _iconOf(d, d.selectedIcon),
-                  label: d.label,
-                ),
-            ],
+          bottomNavigationBar: DecoratedBox(
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(color: brand.headerStart.withValues(alpha: 0.08), blurRadius: 16, offset: const Offset(0, -4)),
+              ],
+            ),
+            child: NavigationBar(
+              selectedIndex: selected ?? 0,
+              onDestinationSelected: onSelect,
+              destinations: [
+                for (final d in destinations)
+                  NavigationDestination(
+                    icon: _iconOf(d, d.icon),
+                    selectedIcon: _iconOf(d, d.selectedIcon),
+                    label: d.label,
+                  ),
+              ],
+            ),
           ),
         );
       },
@@ -108,4 +127,25 @@ class AppScaffold extends ConsumerWidget {
   /// Bildirimler sekmesinde okunmamış sayısı da görünür (FR-NOT-06).
   static Widget _iconOf(NavDestination destination, IconData icon) =>
       destination.route == AppRoutes.notifications ? UnreadBadge(child: Icon(icon)) : Icon(icon);
+}
+
+class _BrandTitle extends StatelessWidget {
+  const _BrandTitle({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        spacing: AppSpacing.md,
+        children: [
+          const AppLogo(size: 34),
+          Flexible(
+            child: Text(
+              'InternMeet',
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).appBarTheme.titleTextStyle?.copyWith(color: color),
+            ),
+          ),
+        ],
+      );
 }

@@ -14,8 +14,10 @@ class BottomActionBar extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: scheme.surface,
-        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+        color: Theme.of(context).cardTheme.color,
+        boxShadow: [
+          BoxShadow(color: scheme.shadow.withValues(alpha: 0.07), blurRadius: 16, offset: const Offset(0, -4)),
+        ],
       ),
       child: SafeArea(
         top: false,

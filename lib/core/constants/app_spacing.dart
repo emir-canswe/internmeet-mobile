@@ -13,7 +13,7 @@ class AppSpacing {
   static const double screen = 16;
 
   /// Kart köşe yarıçapı.
-  static const double cardRadius = 12;
+  static const double cardRadius = 18;
 
   /// Buton ve form alanı köşe yarıçapı.
   static const double controlRadius = 14;
