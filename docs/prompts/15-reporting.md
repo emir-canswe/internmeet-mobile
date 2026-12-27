@@ -26,8 +26,23 @@ Rapor modülünü yazalım: features/report, reporting.md §4'teki gibi. fl_char
 ```
 
 ## Kabul Kriterleri
-- [ ] Admin sistem geneli, şirket kendi, öğrenci kendi istatistiğini görüyor
-- [ ] T-REP testleri geçti
+_Testlerle doğrulandı; gerçek Firebase'de henüz denenmedi._
+- [x] Admin sistem geneli, şirket kendi, öğrenci kendi istatistiğini görüyor
+- [x] T-REP testleri geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-27
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 366 Flutter testi ve 62 güvenlik kuralı testi (1'i yeni: EK-42) geçti, kod analizi temiz, Android
+  derlemesi başarılı. Gerçek Firebase'de **henüz denenmedi**.
+- **Eklenen paket:** `fl_chart` ^1.3.2 (`03` teknoloji tablosuna yazıldı)
+- **Oluşan dosyalar:** `lib/features/report/`, `lib/core/theme/chart_colors.dart`, `lib/core/widgets/refreshable_page.dart`;
+  testler `test/features/report/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - `StatCardGrid` yerine ana sayfadaki `StatCard` ve `StatGrid` `core/widgets/`e taşınıp ortak kullanıldı.
+  - `system_stats`, `company_stats` gibi toplu entity'ler yok; her kart kendi verisini okuyor, birinin hatası
+    diğerlerini etkilemiyor.
+  - Öğrenci raporu `count()` kullanmıyor; öğrencinin zaten okunan başvuru listesinden hesaplanıyor.
+  - Çubuklar yatay: ilan adları dikey çubuğun altına sığmıyor. Pastada en büyük 5 sektörden sonrası "Diğer".
+- **Dokümanda yapılan güncellemeler:** `03`, `05` §5 (S22'ye bütün roller girer), `modules/reporting.md` §4, `modules/dashboard.md`

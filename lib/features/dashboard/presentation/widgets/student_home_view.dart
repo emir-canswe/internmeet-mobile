@@ -7,6 +7,7 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
+import '../../../../core/widgets/stat_card.dart';
 import '../../../application/presentation/providers/application_providers.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../interview/domain/entities/interview.dart';
@@ -22,7 +23,7 @@ import '../../../student_cv/presentation/widgets/completion_progress.dart';
 import '../providers/dashboard_providers.dart';
 import 'home_layout.dart';
 import 'home_section.dart';
-import 'stat_card.dart';
+import 'quick_action_tile.dart';
 
 /// Öğrencinin ana sayfası: CV doluluğu, başvuru özeti, yaklaşan mülakat ve son ilanlar.
 class StudentHomeView extends ConsumerWidget {
@@ -51,6 +52,7 @@ class StudentHomeView extends ConsumerWidget {
           onSeeAll: () => context.go(AppRoutes.myApplications),
           child: const _ApplicationStats(),
         ),
+        const QuickActionTile(label: 'Raporlarım', icon: Icons.bar_chart_outlined, route: AppRoutes.reports, push: true),
         HomeSection(
           title: 'Yaklaşan mülakat',
           onSeeAll: () => context.push(AppRoutes.myInterviews),

@@ -26,6 +26,7 @@ import '../../features/posting/presentation/screens/posting_form_screen.dart';
 import '../../features/posting/presentation/screens/posting_list_screen.dart';
 import '../../features/posting/presentation/screens/saved_postings_screen.dart';
 import '../../features/posting/presentation/widgets/company_postings_section.dart';
+import '../../features/report/presentation/screens/reports_screen.dart';
 import '../../features/student_cv/domain/entities/cv_section.dart';
 import '../../features/student_cv/presentation/screens/cv_profile_screen.dart';
 import '../../features/student_cv/presentation/screens/cv_section_form_screen.dart';
@@ -59,6 +60,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()), // S03
       GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()), // S04
       GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()), // S05
+      GoRoute(path: AppRoutes.reports, builder: (_, _) => const ReportsScreen()), // S22
       GoRoute(path: AppRoutes.cvProfile, builder: (_, _) => const CvProfileScreen()), // S09
       GoRoute(path: AppRoutes.cvSection, builder: _buildCvSection), // S10
       GoRoute(
@@ -152,7 +154,6 @@ void _showDeniedMessage() {
 
 /// Henüz yazılmamış ekranlar – docs/05 §6. Modüller yazıldıkça buradan çıkıp yukarıdaki listeye geçer.
 const _placeholders = <String, String>{
-  AppRoutes.reports: 'Raporlar', // S22
   AppRoutes.adminUsers: 'Kullanıcı Yönetimi', // S25
   AppRoutes.adminRoles: 'Rol ve Yetkiler', // S26
   AppRoutes.adminAuditLogs: 'İşlem Kayıtları', // S28

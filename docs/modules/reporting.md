@@ -14,15 +14,22 @@ Yalnızca okuma. Sayılar Firestore **aggregate sorguları** (`count()`) ile hes
 features/report/
 ├── data/   datasources/report_remote_data_source · repositories/report_repository_impl
 ├── domain/
-│   ├── entities/  system_count · company_stats · student_stats · chart_item (label, value)
+│   ├── entities/  system_count · student_stats · acceptance_rate · chart_item (label, value)
+│   ├── services/chart_items                    # sıralama, "Diğer" dilimi, ilk 5 ilan
 │   ├── repositories/report_repository.dart
-│   └── usecases/  get_system_count · get_new_application_count · get_company_stats
+│   └── usecases/  get_system_count · get_acceptance_rate · get_sector_distribution
+│                  get_most_applied_postings · get_company_status_distribution · get_new_application_count
 └── presentation/
-    ├── providers/report_provider.dart
+    ├── providers/report_providers.dart
     ├── screens/reports_screen.dart (S22)
-    └── widgets/  stat_card_grid · pie_chart_card · bar_chart_card
+    └── widgets/  system_report_view · company_report_view · student_report_view
+                  chart_card · pie_chart_card · bar_chart_card · status_pie_card · system_stat_card
 ```
-Grafik paketi: `fl_chart` (ekran geliştirilirken eklenecek).
+Öğrenci raporu yeni sorgu yapmaz; `myApplicationsProvider` ve `myInterviewsProvider` verisinden hesaplanır. Şirketin ilan
+başına başvuru sayısı ilandaki `applicationCount` alanından gelir. Sayı kartı (`stat_card`) ana sayfayla ortak olduğu için
+`core/widgets/` içindedir. Pasta grafiğinde en büyük 5 sektörden sonrası "Diğer" diliminde toplanır.
+
+Grafik paketi: `fl_chart`.
 
 ## 5. Ekran
 S22 – içerik tablosu `05` §7 S22.

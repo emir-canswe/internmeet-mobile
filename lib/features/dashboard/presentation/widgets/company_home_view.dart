@@ -7,6 +7,7 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
+import '../../../../core/widgets/stat_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../company/domain/entities/company.dart';
 import '../../../company/presentation/providers/company_providers.dart';
@@ -16,7 +17,7 @@ import '../../../posting/presentation/providers/posting_providers.dart';
 import '../../../report/presentation/providers/report_providers.dart';
 import 'home_layout.dart';
 import 'home_section.dart';
-import 'stat_card.dart';
+import 'quick_action_tile.dart';
 
 /// Şirketin ana sayfası: onay durumu, sayılar ve ilan bazlı başvurular (FR-COMP-04).
 class CompanyHomeView extends ConsumerWidget {
@@ -73,6 +74,7 @@ class CompanyHomeView extends ConsumerWidget {
             onTap: () => context.go(AppRoutes.companyApplications),
           ),
         ]),
+        const QuickActionTile(label: 'Raporlarım', icon: Icons.bar_chart_outlined, route: AppRoutes.reports, push: true),
         HomeSection(
           title: 'İlanlara göre başvurular',
           child: AsyncValueView<List<Posting>>(

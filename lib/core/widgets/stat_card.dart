@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/constants/app_spacing.dart';
+import '../constants/app_spacing.dart';
 
-/// Tek sayı gösteren kart. Kendi yüklenme ve hata durumu vardır; bir kartın hatası diğerlerini
+/// Tek sayı (ya da `%75` gibi kısa bir değer) gösteren kart. Kendi yüklenme ve hata durumu vardır; bir kartın hatası diğerlerini
 /// etkilemez (DASH-R2).
 class StatCard extends StatelessWidget {
   const StatCard({
@@ -17,7 +17,7 @@ class StatCard extends StatelessWidget {
 
   final String label;
   final IconData icon;
-  final AsyncValue<int> value;
+  final AsyncValue<Object> value;
   final VoidCallback onRetry;
   final VoidCallback? onTap;
 
@@ -64,7 +64,7 @@ class StatCard extends StatelessWidget {
   }
 }
 
-/// Kartları iki sütuna dizer; aynı satırdakiler eşit yükseklikte olur.
+/// Kartları iki sütuna dizer; aynı satırdakiler eşit yükseklikte olur, tek kalan kart satırı doldurur.
 class StatGrid extends StatelessWidget {
   const StatGrid({super.key, required this.cards});
 
@@ -83,8 +83,7 @@ class StatGrid extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSpacing.md,
               children: [
-                for (var i = start; i < start + _columns; i++)
-                  Expanded(child: i < cards.length ? cards[i] : const SizedBox.shrink()),
+                for (final card in cards.skip(start).take(_columns)) Expanded(child: card),
               ],
             ),
           ),

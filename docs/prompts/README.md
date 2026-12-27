@@ -53,7 +53,7 @@ Her seferinde şu kurallara uy:
 | 12 | [interview.md](12-interview.md) | modules/interview | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 13 | [notification.md](13-notification.md) | modules/notification | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 14 | [dashboard.md](14-dashboard.md) | modules/dashboard | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
-| 15 | [reporting.md](15-reporting.md) | modules/reporting | ⏳ Bekliyor |
+| 15 | [reporting.md](15-reporting.md) | modules/reporting | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 16 | [user-management.md](16-user-management.md) | modules/user-management | ⏳ Bekliyor |
 | 17 | [role-management.md](17-role-management.md) | modules/role-management | ⏳ Bekliyor |
 | 18 | [testing.md](18-testing.md) | tümü | ⏳ Bekliyor |

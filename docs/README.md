@@ -25,8 +25,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Yeni kuralı yüklemek, gerçek Firebase ile denemek ve telefona kurmak kaldı |
 | [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
 | [14](prompts/14-dashboard.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
+| [15](prompts/15-reporting.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
 
-15 ve sonrasına (rapor, kullanıcı ve rol yönetimi ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+16 ve sonrasına (kullanıcı ve rol yönetimi ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -203,7 +204,7 @@ olmadığı için önce başlangıç verileri yüklenmeli. 11'i içeren sürüm 
 
 **Gün sonu test durumu:** 296 Flutter testi ve 53 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
 
-## 27 Aralık – Mülakatlar, bildirimler ve ana sayfa (Prompt 12, 13 ve 14)
+## 27 Aralık – Mülakatlar, bildirimler, ana sayfa ve raporlar (Prompt 12, 13, 14 ve 15)
 
 **1. Mülakatlar (12).** Şirket "Mülakata çağır" deyince mülakat formu açılıyor; tarih, saat, süre, tür ve link ya da adres giriyor. Planlanmış
 mülakatı düzenleyebiliyor, iptal edebiliyor ve saati geçince sonucunu yazabiliyor. Öğrenci mülakatlarını "Yaklaşan" ve
@@ -232,13 +233,24 @@ mülakatını ve son ilanları; şirket onay durumunu, yeni başvuru sayısını
 admin genel sayıları görüyor. Aşağı çekince sayfa yenileniyor. Hepsi `lib/features/dashboard/` içinde:
 - `home_screen.dart`: role göre doğru sayfayı seçiyor
 - `student_home_view.dart`, `company_home_view.dart`, `career_center_home_view.dart`, `admin_home_view.dart`: dört ana sayfa
-- `stat_card.dart`: sayı kartı; biri yüklenemezse diğerleri çalışmaya devam ediyor
-- `lib/features/report/`: sayıları sunucuda saydıran sınıflar; raporlar ekranı (15) da bunları kullanacak
+- `lib/core/widgets/stat_card.dart`: sayı kartı; biri yüklenemezse diğerleri çalışmaya devam ediyor
+- `lib/features/report/`: sayıları sunucuda saydıran sınıflar; raporlar ekranı (15) da bunları kullanıyor
 
-**Kalan:** Üçü de gerçek Firebase ile **henüz denenmedi**. Son sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
+**4. Raporlar (15).** Her rol kendi raporunu görüyor. Kariyer merkezi ve admin sistem geneli sayıları, kabul oranını, ilanların
+sektörlere dağılımını ve en çok başvuru alan 5 ilanı; şirket ilan başına başvuruyu ve başvurularının durumlarını; öğrenci
+kendi başvurularının özetini görüyor. Öğrenci ve şirket rapora ana sayfadaki "Raporlarım" satırından giriyor. Grafikler için
+`fl_chart` paketini ekledik. Hepsi `lib/features/report/` içinde:
+- `reports_screen.dart`: role göre doğru raporu seçiyor
+- `system_report_view.dart`, `company_report_view.dart`, `student_report_view.dart`: üç rapor
+- `pie_chart_card.dart`, `bar_chart_card.dart`: halka ve çubuk grafik
+- `acceptance_rate.dart`: kabul oranı; sonuçlanan başvuru yoksa "–"
+- `chart_items.dart`: grafik verisini sıralıyor, küçük dilimleri "Diğer"de topluyor
+- `lib/core/theme/chart_colors.dart`: açık ve koyu tema için grafik renkleri
+
+**Kalan:** Dördü de gerçek Firebase ile **henüz denenmedi**. Son sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
 Uygulama kapalıyken telefona bildirim gelmez; bu, dokümanda kapsam dışıdır.
 
-**Test durumu:** 350 Flutter testi ve 61 güvenlik kuralı testi geçti, kod analizi hatasız.
+**Test durumu:** 366 Flutter testi ve 62 güvenlik kuralı testi geçti, kod analizi hatasız.
 
 ---
 

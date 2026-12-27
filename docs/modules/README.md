@@ -34,7 +34,7 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 | Başvurular | Dört ekranı ve "Başvur" butonu kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. |
 | Mülakatlar | İki ekranı ve başvuru detaylarındaki mülakat bölümü kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
 | Ana Sayfa | Dört rolün ana sayfası kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
-| Raporlar | Yalnızca ana sayfanın kullandığı sayılar; rapor ekranı yok |
+| Raporlar | Rapor ekranı ve grafikleri kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
 | Rol ve Yetki | Henüz başlanmadı |
 
 ## Şablon

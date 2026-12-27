@@ -3,13 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/widgets/stat_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../report/domain/entities/system_count.dart';
 import '../../../report/presentation/providers/report_providers.dart';
+import '../../../report/presentation/widgets/system_stat_card.dart';
 import 'home_layout.dart';
 import 'home_section.dart';
-import 'stat_card.dart';
-import 'system_stat_card.dart';
 
 /// Kariyer merkezinin ana sayfası: onay bekleyen şirketler ve genel sayılar.
 class CareerCenterHomeView extends ConsumerWidget {

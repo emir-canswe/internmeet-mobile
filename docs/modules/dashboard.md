@@ -18,8 +18,10 @@ features/dashboard/
     ├── providers/dashboard_providers.dart
     ├── screens/home_screen.dart (S05)                # role göre doğru görünüm
     └── widgets/  student_home_view · company_home_view · career_center_home_view · admin_home_view
-                  home_layout · home_section · stat_card · system_stat_card · quick_action_tile
+                  home_layout · home_section · quick_action_tile
 ```
+Sayı kartı raporlarla ortaktır: `core/widgets/stat_card.dart` ve `report/.../system_stat_card.dart`.
+
 `data/` katmanı yoktur: kartlar diğer modüllerin provider ve use case'lerini kullanır (Open/Closed – yeni rol görünümü eklemek
 mevcut görünümleri değiştirmez). Bütün sayfayı tek seferde getiren bir use case yoktur; öyle olsaydı tek hata bütün
 sayfayı düşürürdü (DASH-R2). Başvuru özeti ve sistem sayıları `report` modülündendir.

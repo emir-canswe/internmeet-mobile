@@ -72,7 +72,11 @@ import '../../features/posting/domain/usecases/watch_saved_postings_use_case.dar
 import '../../features/report/data/datasources/report_remote_data_source.dart';
 import '../../features/report/data/repositories/report_repository_impl.dart';
 import '../../features/report/domain/repositories/report_repository.dart';
+import '../../features/report/domain/usecases/get_acceptance_rate_use_case.dart';
+import '../../features/report/domain/usecases/get_company_status_distribution_use_case.dart';
+import '../../features/report/domain/usecases/get_most_applied_postings_use_case.dart';
 import '../../features/report/domain/usecases/get_new_application_count_use_case.dart';
+import '../../features/report/domain/usecases/get_sector_distribution_use_case.dart';
 import '../../features/report/domain/usecases/get_system_count_use_case.dart';
 import '../../features/student_cv/data/datasources/cv_remote_data_source.dart';
 import '../../features/student_cv/data/repositories/cv_repository_impl.dart';
@@ -239,7 +243,11 @@ void _registerReport() {
     ..registerLazySingleton(() => ReportRemoteDataSource(sl()))
     ..registerLazySingleton<ReportRepository>(() => ReportRepositoryImpl(sl()))
     ..registerLazySingleton(() => GetSystemCountUseCase(sl()))
-    ..registerLazySingleton(() => GetNewApplicationCountUseCase(sl()));
+    ..registerLazySingleton(() => GetNewApplicationCountUseCase(sl()))
+    ..registerLazySingleton(() => GetAcceptanceRateUseCase(sl()))
+    ..registerLazySingleton(() => GetSectorDistributionUseCase(sl(), sl()))
+    ..registerLazySingleton(() => GetMostAppliedPostingsUseCase(sl()))
+    ..registerLazySingleton(() => GetCompanyStatusDistributionUseCase(sl()));
 }
 
 /// Ana sayfanın kendi verisi yoktur; diğer modüllerin repository'lerini kullanır.

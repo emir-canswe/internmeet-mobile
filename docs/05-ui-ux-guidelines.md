@@ -156,7 +156,7 @@ flowchart TD
     S19 --> S20[S20 Mülakat Planla]
 
     S05 -->|career/admin| S21[S21 Şirket Onayları]
-    S05 -->|career/admin| S22[S22 Raporlar]
+    S05 --> S22[S22 Raporlar]
     S05 -->|admin| S25[S25 Kullanıcı Yönetimi]
     S05 -->|admin| S26[S26 Rol ve Yetkiler]
     S05 -->|admin| S27[S27 Sabit Veriler]

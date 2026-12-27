@@ -7,6 +7,7 @@ import 'package:internmeet_mobile/core/errors/failure.dart';
 import 'package:internmeet_mobile/core/router/app_router.dart';
 import 'package:internmeet_mobile/core/router/app_routes.dart';
 import 'package:internmeet_mobile/core/session/session.dart';
+import 'package:internmeet_mobile/core/widgets/stat_card.dart';
 import 'package:internmeet_mobile/features/application/domain/entities/application_status.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/watch_company_applications_use_case.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/watch_my_applications_use_case.dart';
@@ -22,7 +23,6 @@ import 'package:internmeet_mobile/features/dashboard/presentation/providers/dash
 import 'package:internmeet_mobile/features/dashboard/presentation/widgets/admin_home_view.dart';
 import 'package:internmeet_mobile/features/dashboard/presentation/widgets/career_center_home_view.dart';
 import 'package:internmeet_mobile/features/dashboard/presentation/widgets/company_home_view.dart';
-import 'package:internmeet_mobile/features/dashboard/presentation/widgets/stat_card.dart';
 import 'package:internmeet_mobile/features/dashboard/presentation/widgets/student_home_view.dart';
 import 'package:internmeet_mobile/features/interview/domain/usecases/watch_my_interviews_use_case.dart';
 import 'package:internmeet_mobile/features/interview/presentation/providers/interview_providers.dart';
@@ -148,6 +148,15 @@ void main() {
       expect(find.text('Başvurduğum ilan'), findsNothing);
       expect(find.text('Dolu ilan'), findsNothing);
       expect(find.text('CV\'ni tamamla'), findsNothing); // başvuruya hazır
+    });
+
+    testWidgets('"Raporlarım" raporu açar, geri tuşu ana sayfaya döner', (tester) async {
+      await open(tester, AppRole.student);
+      await tap(tester, find.text('Raporlarım'));
+      expect(find.text('Raporlar'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Merhaba, Ali Veli'), findsOneWidget);
     });
 
     testWidgets('boş durumlar', (tester) async {

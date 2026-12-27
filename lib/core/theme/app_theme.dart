@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../constants/app_spacing.dart';
 import 'brand_colors.dart';
+import 'chart_colors.dart';
 import 'status_colors.dart';
 
 /// Material 3 tema, beyaz–mavi – docs/05-ui-ux-guidelines.md §2.1.
@@ -10,12 +11,13 @@ class AppTheme {
 
   static const _seed = Color(0xFF1456D9);
 
-  static ThemeData get light => _build(_lightScheme, StatusColors.light, BrandColors.light);
+  static ThemeData get light => _build(_lightScheme, StatusColors.light, BrandColors.light, ChartColors.light);
 
   static ThemeData get dark => _build(
         ColorScheme.fromSeed(seedColor: _seed, brightness: Brightness.dark),
         StatusColors.dark,
         BrandColors.dark,
+        ChartColors.dark,
       );
 
   /// Zeminler beyaz, yardımcı yüzeyler çok açık mavi, ana renk mavi.
@@ -38,7 +40,12 @@ class AppTheme {
     outlineVariant: const Color(0xFFD3DFF5),
   );
 
-  static ThemeData _build(ColorScheme scheme, StatusColors statusColors, BrandColors brandColors) {
+  static ThemeData _build(
+    ColorScheme scheme,
+    StatusColors statusColors,
+    BrandColors brandColors,
+    ChartColors chartColors,
+  ) {
     const controlRadius = BorderRadius.all(Radius.circular(AppSpacing.controlRadius));
     const controlShape = RoundedRectangleBorder(borderRadius: controlRadius);
     OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
@@ -48,7 +55,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
-      extensions: [statusColors, brandColors],
+      extensions: [statusColors, brandColors, chartColors],
       cardTheme: const CardThemeData(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(AppSpacing.cardRadius)),

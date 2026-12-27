@@ -524,6 +524,24 @@ describe('Geçerli akışlar kabul edilir', () => {
     assert.equal((await assertSucceeds(newOf('ownerB'))).data().count, 1);
     await assertFails(newOf('ownerA'));
   });
+  it('EK-42 rapor sorguları: sistem geneli personele, şirket dağılımı yalnızca o şirkete açık', async () => {
+    const col = (uid, name) => collection(as(uid), name);
+    const countOf = (...q) => getCountFromServer(query(...q));
+    const top = (uid) => getDocs(query(col(uid, 'internship_postings'), orderBy('applicationCount', 'desc'), limit(5)));
+    const status = (uid, ...rest) => countOf(col(uid, 'applications'), ...rest, where('status', '==', 'accepted'));
+    for (const uid of ['career1', 'admin1']) {
+      assert.equal((await assertSucceeds(top(uid))).docs[0].id, 'postB');
+      await assertSucceeds(status(uid));
+      await assertSucceeds(countOf(col(uid, 'internship_postings'),
+        where('status', '==', 'published'), where('sectorId', '==', 'sec_software')));
+    }
+    await assertSucceeds(status('ownerB', where('companyId', '==', 'compB')));
+    await assertFails(status('ownerA', where('companyId', '==', 'compB')));
+    for (const uid of ['stu1', 'ownerA']) {
+      await assertFails(top(uid));
+      await assertFails(status(uid));
+    }
+  });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
     await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),

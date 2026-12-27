@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../report/domain/entities/system_count.dart';
-import '../../../report/presentation/providers/report_providers.dart';
-import 'stat_card.dart';
+import '../../../../core/widgets/stat_card.dart';
+import '../../domain/entities/system_count.dart';
+import '../providers/report_providers.dart';
 
 /// Sistem geneli bir sayıyı kendi okuyan kart (FR-REP-01).
 class SystemStatCard extends ConsumerWidget {

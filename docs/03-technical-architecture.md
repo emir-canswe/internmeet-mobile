@@ -10,6 +10,7 @@
 | Navigasyon | go_router |
 | Dependency injection | get_it |
 | Değer eşitliği | equatable |
+| Grafikler | fl_chart |
 | Test | flutter_test, mocktail |
 
 ## Mimari: Clean Architecture + Feature-first
