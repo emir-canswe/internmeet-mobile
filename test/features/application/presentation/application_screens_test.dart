@@ -17,6 +17,8 @@ import 'package:internmeet_mobile/features/application/domain/usecases/withdraw_
 import 'package:internmeet_mobile/features/application/presentation/providers/application_providers.dart';
 import 'package:internmeet_mobile/features/auth/domain/entities/app_user.dart';
 import 'package:internmeet_mobile/features/auth/presentation/providers/current_user_provider.dart';
+import 'package:internmeet_mobile/features/interview/domain/usecases/watch_application_interviews_use_case.dart';
+import 'package:internmeet_mobile/features/interview/presentation/providers/interview_providers.dart';
 import 'package:internmeet_mobile/features/posting/domain/usecases/get_posting_by_id_use_case.dart';
 import 'package:internmeet_mobile/features/posting/domain/usecases/get_published_postings_use_case.dart';
 import 'package:internmeet_mobile/features/posting/domain/usecases/watch_company_postings_use_case.dart';
@@ -30,6 +32,7 @@ import 'package:internmeet_mobile/features/system_data/domain/usecases/get_citie
 import 'package:internmeet_mobile/features/system_data/domain/usecases/get_universities_use_case.dart';
 import 'package:internmeet_mobile/features/system_data/presentation/providers/lookup_providers.dart';
 
+import '../../interview/fake_interview_repository.dart';
 import '../../posting/fake_posting_repository.dart';
 import '../../student_cv/fake_cv_repository.dart';
 import '../../system_data/fake_lookup_repository.dart';
@@ -77,6 +80,8 @@ void main() {
       changeApplicationStatusUseCaseProvider.overrideWithValue(ChangeApplicationStatusUseCase(repository)),
       watchMyApplicationsUseCaseProvider.overrideWithValue(WatchMyApplicationsUseCase(repository)),
       watchCompanyApplicationsUseCaseProvider.overrideWithValue(WatchCompanyApplicationsUseCase(repository)),
+      watchApplicationInterviewsUseCaseProvider
+          .overrideWithValue(WatchApplicationInterviewsUseCase(FakeInterviewRepository())),
       watchApplicationDetailUseCaseProvider.overrideWithValue(WatchApplicationDetailUseCase(repository)),
     ]);
     addTearDown(container.dispose);

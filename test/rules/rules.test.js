@@ -447,6 +447,56 @@ describe('Geçerli akışlar kabul edilir', () => {
     await assertSucceeds(scheduled('stu2'));
     await assertFails(scheduled('stu1'));
   });
+  // Mülakatı kurallara takılmadan hazırlar (ör. saati geçmiş mülakat).
+  const putInterview = async (extra) => {
+    await patch('applications/postB_stu2', { status: 'interview' });
+    await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'interviews/i1'), interview(extra)));
+  };
+  const editInterview = (uid, data) =>
+    updateDoc(doc(as(uid), 'interviews/i1'), { ...data, updatedAt: serverTimestamp() });
+
+  it('EK-34 linksiz, geçmiş tarihli ya da süresi hatalı mülakat planlanamaz (INT-R2, INT-R3)', async () => {
+    await patch('applications/postB_stu2', { status: 'interview' });
+    const create = (extra) => setDoc(doc(as('ownerB'), 'interviews/i1'), interview(extra));
+    await assertFails(create({ meetingLink: null }));
+    await assertFails(create({ meetingLink: 'zoom' }));
+    await assertFails(create({ scheduledAt: fromNow(-1) }));
+    await assertFails(create({ durationMinutes: 5 }));
+    await assertFails(create({ type: 'onsite', meetingLink: null }));
+    await assertSucceeds(create({ type: 'onsite', meetingLink: null, location: 'Kızılay, Ankara' }));
+  });
+  it('EK-35 aynı ID ile ikinci mülakat planlanamaz (INT-R5)', async () => {
+    await putInterview();
+    await assertFails(setDoc(doc(as('ownerB'), 'interviews/i1'), interview({ scheduledAt: fromNow(5) })));
+  });
+  it('EK-36 şirket planlanmış mülakatı günceller ve iptal eder; iptal edilen değiştirilemez', async () => {
+    await putInterview();
+    await assertSucceeds(editInterview('ownerB', { scheduledAt: fromNow(4), note: 'Kimlik getirin.' }));
+    await assertFails(editInterview('ownerB', { scheduledAt: fromNow(-1) }));
+    await assertFails(editInterview('ownerB', { studentName: 'Başkası' }));
+    await assertFails(editInterview('ownerA', { status: 'cancelled' }));
+    await assertSucceeds(editInterview('ownerB', { status: 'cancelled' }));
+    await assertFails(editInterview('ownerB', { status: 'scheduled' }));
+  });
+  it('EK-37 sonuç yalnızca mülakat saatinden sonra girilir (INT-R6)', async () => {
+    const result = { status: 'completed', result: 'positive', evaluation: null };
+    await putInterview();
+    await assertFails(editInterview('ownerB', result));
+    await putInterview({ scheduledAt: fromNow(-1) });
+    await assertFails(editInterview('stu2', result));
+    await assertFails(editInterview('ownerB', { ...result, result: 'belki' }));
+    await assertSucceeds(editInterview('ownerB', result));
+  });
+  it('EK-38 mülakat sorguları: öğrencinin listesi, başvurunun mülakatları', async () => {
+    await putInterview();
+    const list = (uid, ...where_) => getDocs(query(collection(as(uid), 'interviews'), ...where_));
+    const ofApp = where('applicationId', '==', 'postB_stu2');
+    await assertSucceeds(list('stu2', where('studentId', '==', 'stu2'), orderBy('scheduledAt')));
+    await assertSucceeds(list('stu2', ofApp, where('studentId', '==', 'stu2')));
+    await assertSucceeds(list('ownerB', ofApp, where('companyId', '==', 'compB')));
+    await assertFails(list('ownerA', ofApp, where('companyId', '==', 'compB')));
+    await assertFails(list('stu1', ofApp));
+  });
   it('EK-10 şirket ve öğrenci kendi başvuru listesini sorgular', async () => {
     await assertSucceeds(getDocs(query(collection(as('stu2'), 'applications'), where('studentId', '==', 'stu2'))));
     await assertSucceeds(getDocs(query(collection(as('ownerB'), 'applications'),

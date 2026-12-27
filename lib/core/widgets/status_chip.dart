@@ -9,7 +9,7 @@ class StatusChip extends StatelessWidget {
   const StatusChip({super.key, required this.status});
 
   /// Firestore'daki durum kodu: pending, reviewing, interview, accepted, approved,
-  /// rejected, withdrawn, closed, published, draft.
+  /// rejected, withdrawn, closed, published, draft, scheduled, completed, cancelled.
   final String status;
 
   static const Map<String, String> labels = StatusLabels.labels;
@@ -21,12 +21,14 @@ class StatusChip extends StatelessWidget {
       case 'pending':
         return c.pending;
       case 'reviewing':
+      case 'scheduled':
         return c.reviewing;
       case 'interview':
         return c.interview;
       case 'accepted':
       case 'approved':
       case 'published':
+      case 'completed':
         return c.success;
       case 'rejected':
         return c.danger;
@@ -34,6 +36,7 @@ class StatusChip extends StatelessWidget {
         return c.draft;
       case 'withdrawn':
       case 'closed':
+      case 'cancelled':
       default:
         return c.neutral;
     }

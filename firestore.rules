@@ -316,13 +316,12 @@ service cloud.firestore {
       allow read:   if isSelf(resource.data.studentId) || isMember(resource.data.companyId) || isStaff();
       allow create: if isMember(request.resource.data.companyId)
                     && matchesApplication(request.resource.data)
-                    && request.resource.data.scheduledAt > request.time                // FR-INT-01
+                    && validInterview(request.resource.data)                           // FR-INT-01
                     && request.resource.data.status == 'scheduled'
                     && request.resource.data.createdBy == uid()
                     && createdNow();
       allow update: if updatedNow()
-                    && ((isMember(resource.data.companyId)
-                         && keeps(['companyId', 'studentId', 'applicationId', 'postingId', 'createdBy', 'createdAt']))
+                    && (companyUpdates()
                         || (isSelf(resource.data.studentId) && hasRole('student')      // başvuru geri çekilince iptal
                             && onlyChanges(['status', 'updatedAt'])
                             && resource.data.status == 'scheduled'
@@ -336,6 +335,26 @@ service cloud.firestore {
             && app.companyId == d.companyId
             && app.studentId == d.studentId
             && app.postingId == d.postingId;
+      }
+      function validInterview(d) {                                                     // INT-R2, INT-R3
+        return d.durationMinutes is int && d.durationMinutes >= 15 && d.durationMinutes <= 180
+            && d.scheduledAt is timestamp && d.scheduledAt > request.time
+            && ((d.type == 'online' && d.meetingLink is string && d.meetingLink.matches('https?://.+'))
+                || (d.type == 'onsite' && textBetween(d.location, 1, 300)));
+      }
+      // Sonuçlanmış ya da iptal edilmiş mülakat değiştirilemez.
+      function companyUpdates() {
+        return isMember(resource.data.companyId)
+            && resource.data.status == 'scheduled'
+            && ((onlyChanges(['scheduledAt', 'durationMinutes', 'type', 'meetingLink', 'location', 'note', 'updatedAt'])
+                 && validInterview(request.resource.data)
+                 && application(resource.data.applicationId).status == 'interview')
+                || (onlyChanges(['status', 'updatedAt'])
+                    && request.resource.data.status == 'cancelled')
+                || (onlyChanges(['status', 'result', 'evaluation', 'updatedAt'])       // INT-R6
+                    && request.resource.data.status == 'completed'
+                    && request.resource.data.result in ['positive', 'negative']
+                    && resource.data.scheduledAt <= request.time));
       }
     }
 

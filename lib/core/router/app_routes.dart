@@ -51,7 +51,11 @@ class AppRoutes {
   static const applicantDetail = '/company/applicants/:applicationId';
   static String applicantDetailOf(String applicationId) => '/company/applicants/$applicationId';
   static const interviewNew = '/company/interviews/new';
+
+  /// Verilen başvuru için mülakat planlama.
+  static String interviewNewOf(String applicationId) => '$interviewNew?basvuru=$applicationId';
   static const interviewEdit = '/company/interviews/:id';
+  static String interviewEditOf(String id) => '/company/interviews/$id';
 
   // Kariyer merkezi + admin
   static const companyApprovals = '/career/company-approvals';

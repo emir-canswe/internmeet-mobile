@@ -15,13 +15,14 @@ FR-INT-01..04, FR-NOT-04
 features/interview/
 ├── data/   datasources/interview_remote_data_source · models/interview_model · repositories/interview_repository_impl
 ├── domain/
-│   ├── entities/  interview · interview_type · interview_status · interview_result
+│   ├── entities/  interview · interview_info · interview_type · interview_status · interview_result
 │   ├── repositories/interview_repository.dart
-│   └── usecases/  schedule_interview · update_interview · cancel_interview · record_interview_result · watch_my_interviews · watch_application_interviews
+│   ├── services/interview_validators.dart
+│   └── usecases/  schedule_interview · update_interview · cancel_interview · record_interview_result · get_interview · watch_my_interviews · watch_application_interviews
 └── presentation/
-    ├── providers/  my_interviews_provider · interview_form_controller
+    ├── providers/  interview_providers · interview_action_controller
     ├── screens/  my_interviews_screen (S14) · interview_form_screen (S20)
-    └── widgets/  interview_card
+    └── widgets/  interview_card · interview_form · interview_result_sheet · application_interviews (S12, S19)
 ```
 
 ## 5. Ekranlar
@@ -33,14 +34,17 @@ S14 Mülakatlarım, S20 Mülakat Planla / Düzenle – `05` §7.
 | INT-R1 | Mülakat yalnızca başvuru `interview` durumundayken planlanabilir. |
 | INT-R2 | `scheduledAt` gelecekte olmalı; süre 15–180 dk. |
 | INT-R3 | `online` → `meetingLink` zorunlu (geçerli URL); `onsite` → `location` zorunlu. |
-| INT-R4 | Planlama / güncelleme / iptal → öğrenciye bildirim (batch). |
-| INT-R5 | Bir başvuru için aynı anda yalnızca bir `scheduled` mülakat bulunabilir. |
+| INT-R4 | Planlama / güncelleme / iptal → öğrenciye bildirim (aynı transaction). |
+| INT-R5 | Bir başvuru için aynı anda yalnızca bir `scheduled` mülakat bulunabilir. Doküman ID'si `{applicationId}_{sıra}` olduğu için iki yetkili aynı anda planlarsa ikincisi reddedilir. |
 | INT-R6 | Sonuç (`result`, `evaluation`) yalnızca `scheduledAt` geçmişse girilebilir; girildiğinde `status = completed`. |
 | INT-R7 | Mülakat sonucu başvuru durumunu otomatik değiştirmez; şirket S19'dan kabul/red yapar. |
 | INT-R8 | Silme yok; iptal = `status: cancelled`. |
+| INT-R9 | `completed` ve `cancelled` mülakat değiştirilemez. |
+| INT-R10 | Sonuç ve değerlendirme öğrencinin ekranında gösterilmez. |
 
 ## 7. Yetkilendirme
 `06` §6 `interviews` bloğu: şirket kendi şirketinin mülakatlarında C R U; öğrenci kendi mülakatlarını R.
+INT-R1, R2, R3, R6 ve R9 kurallarda da denetlenir.
 
 ## 8. Validasyon
 Tarih/saat seçici geçmiş tarihe izin vermez; link `http(s)://` ile başlamalı; not ≤ 500 karakter.

@@ -242,6 +242,8 @@ Doküman ID = `{postingId}_{studentId}` → aynı ilana ikinci başvuru teknik o
 | changedAt | timestamp | ✔ | |
 
 ### 3.15 `interviews`
+Doküman ID = `{applicationId}_{sıra}` (başvurunun kaçıncı mülakatı olduğu; INT-R5).
+
 | Alan | Tip | Z | Açıklama |
 |---|---|---|---|
 | applicationId | string | ✔ | FK → `applications` |

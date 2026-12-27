@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:internmeet_mobile/core/constants/app_role.dart';
 import 'package:internmeet_mobile/core/errors/failure.dart';
-import 'package:internmeet_mobile/core/utils/batch_writer.dart';
 import 'package:internmeet_mobile/core/utils/result.dart';
 import 'package:internmeet_mobile/features/application/data/datasources/application_remote_data_source.dart';
 import 'package:internmeet_mobile/features/application/data/repositories/application_repository_impl.dart';
@@ -14,57 +13,20 @@ import 'package:internmeet_mobile/features/posting/domain/entities/posting.dart'
 import 'package:internmeet_mobile/features/posting/domain/entities/posting_status.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../fake_transactions.dart';
 import '../../posting/fake_posting_repository.dart';
 import '../../student_cv/fake_cv_repository.dart';
 import '../fake_application_repository.dart';
 
 class _MockRemote extends Mock implements ApplicationRemoteDataSource {}
 
-/// Sahte transaction: [documents]'tan okur, yazılanları [writes]'ta toplar. İşlem hata verirse
-/// gerçekteki gibi hiçbir yazma kalmaz.
-class _FakeTransactions implements TransactionRunner, TransactionScope {
-  final documents = <String, Map<String, dynamic>>{};
-  final writes = <String, Map<String, Object?>>{};
-  Object? readError;
-
-  @override
-  Future<void> run(Future<void> Function(TransactionScope transaction) action) async {
-    try {
-      await action(this);
-    } catch (_) {
-      writes.clear();
-      rethrow;
-    }
-  }
-
-  @override
-  Future<Map<String, dynamic>?> get(String collectionPath, String docId) async {
-    expect(writes, isEmpty, reason: 'Firestore\'da okumalar yazmalardan önce yapılmalıdır.');
-    if (readError != null) throw readError!;
-    return documents['$collectionPath/$docId'];
-  }
-
-  @override
-  String set(String collectionPath, String? docId, Map<String, Object?> data, {bool merge = false}) {
-    writes['$collectionPath/${docId ?? 'auto'}'] = data;
-    return docId ?? 'auto';
-  }
-
-  @override
-  void update(String collectionPath, String docId, Map<String, Object?> data) =>
-      writes['$collectionPath/$docId'] = data;
-
-  @override
-  void delete(String collectionPath, String docId) => fail('Bu modül kayıt silmez.');
-}
-
 void main() {
   late _MockRemote remote;
-  late _FakeTransactions transactions;
+  late FakeTransactions transactions;
   late ApplicationRepositoryImpl repository;
   setUp(() {
     remote = _MockRemote();
-    transactions = _FakeTransactions();
+    transactions = FakeTransactions();
     transactions.documents['companies/c1'] = {'ownerId': 'owner1'};
     repository = ApplicationRepositoryImpl(remote, const NotificationWriterImpl(), transactions);
   });

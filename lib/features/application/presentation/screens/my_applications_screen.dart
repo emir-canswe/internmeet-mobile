@@ -24,6 +24,13 @@ class MyApplicationsScreen extends ConsumerWidget {
       length: 3,
       child: AppScaffold(
         title: 'Başvurularım',
+        actions: [
+          IconButton(
+            tooltip: 'Mülakatlarım',
+            onPressed: () => context.push(AppRoutes.myInterviews),
+            icon: const Icon(Icons.event_outlined),
+          ),
+        ],
         body: AsyncValueView<List<Application>>(
           value: ref.watch(myApplicationsProvider),
           onRetry: () => ref.invalidate(myApplicationsProvider),

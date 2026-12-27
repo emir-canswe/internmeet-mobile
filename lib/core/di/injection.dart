@@ -31,6 +31,16 @@ import '../../features/company/domain/usecases/reject_company_use_case.dart';
 import '../../features/company/domain/usecases/update_company_use_case.dart';
 import '../../features/company/domain/usecases/watch_companies_by_status_use_case.dart';
 import '../../features/company/domain/usecases/watch_my_company_use_case.dart';
+import '../../features/interview/data/datasources/interview_remote_data_source.dart';
+import '../../features/interview/data/repositories/interview_repository_impl.dart';
+import '../../features/interview/domain/repositories/interview_repository.dart';
+import '../../features/interview/domain/usecases/cancel_interview_use_case.dart';
+import '../../features/interview/domain/usecases/get_interview_use_case.dart';
+import '../../features/interview/domain/usecases/record_interview_result_use_case.dart';
+import '../../features/interview/domain/usecases/schedule_interview_use_case.dart';
+import '../../features/interview/domain/usecases/update_interview_use_case.dart';
+import '../../features/interview/domain/usecases/watch_application_interviews_use_case.dart';
+import '../../features/interview/domain/usecases/watch_my_interviews_use_case.dart';
 import '../../features/notification/data/repositories/notification_writer_impl.dart';
 import '../../features/notification/domain/repositories/notification_writer.dart';
 import '../../features/posting/data/datasources/posting_remote_data_source.dart';
@@ -96,6 +106,7 @@ Future<void> configureDependencies() async {
   _registerCompany();
   _registerPosting();
   _registerApplication();
+  _registerInterview();
 }
 
 void _registerAuth() {
@@ -179,4 +190,17 @@ void _registerApplication() {
     ..registerLazySingleton(() => WatchCompanyApplicationsUseCase(sl()))
     ..registerLazySingleton(() => WatchMyApplicationsUseCase(sl()))
     ..registerLazySingleton(() => WithdrawApplicationUseCase(sl()));
+}
+
+void _registerInterview() {
+  sl
+    ..registerLazySingleton(() => InterviewRemoteDataSource(sl()))
+    ..registerLazySingleton<InterviewRepository>(() => InterviewRepositoryImpl(sl(), sl(), sl()))
+    ..registerLazySingleton(() => CancelInterviewUseCase(sl()))
+    ..registerLazySingleton(() => GetInterviewUseCase(sl()))
+    ..registerLazySingleton(() => RecordInterviewResultUseCase(sl()))
+    ..registerLazySingleton(() => ScheduleInterviewUseCase(sl()))
+    ..registerLazySingleton(() => UpdateInterviewUseCase(sl()))
+    ..registerLazySingleton(() => WatchApplicationInterviewsUseCase(sl()))
+    ..registerLazySingleton(() => WatchMyInterviewsUseCase(sl()));
 }

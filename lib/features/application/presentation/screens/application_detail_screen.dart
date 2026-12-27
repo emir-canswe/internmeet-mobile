@@ -21,9 +21,13 @@ import '../widgets/status_timeline.dart';
 
 /// S12 – Öğrencinin gördüğü başvuru detayı ve durum geçmişi (FR-APP-04, FR-APP-09).
 class ApplicationDetailScreen extends ConsumerWidget {
-  const ApplicationDetailScreen({super.key, required this.applicationId});
+  const ApplicationDetailScreen({super.key, required this.applicationId, required this.interviewsBuilder});
 
   final String applicationId;
+
+  /// "Mülakat" bölümü. Mülakat modülünden gelir ve router'da verilir; böylece iki modül birbirine
+  /// karşılıklı bağımlı olmaz (Dependency Inversion).
+  final Widget Function(Application application) interviewsBuilder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,7 +39,7 @@ class ApplicationDetailScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(applicationDetailProvider(applicationId)),
         data: (detail) => Column(
           children: [
-            Expanded(child: _Content(detail)),
+            Expanded(child: _Content(detail, interviews: interviewsBuilder(detail.application))),
             if (ApplicationStatusPolicy.canStudentWithdraw(detail.application.status))
               BottomActionBar(child: _WithdrawButton(detail.application)),
           ],
@@ -46,9 +50,10 @@ class ApplicationDetailScreen extends ConsumerWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content(this.detail);
+  const _Content(this.detail, {required this.interviews});
 
   final ApplicationDetail detail;
+  final Widget interviews;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +82,7 @@ class _Content extends StatelessWidget {
                     icon: const Icon(Icons.work_outline),
                     label: const Text('İlanı gör'),
                   ),
+                  interviews,
                 ],
               ),
               ApplicationSection(title: 'Durum geçmişi', child: StatusTimeline(history: detail.history)),

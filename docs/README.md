@@ -4,7 +4,7 @@ Bu dosya projede **gerçekten yapılmış** işleri gün gün anlatır. Planlana
 [prompts/](prompts/README.md) ve [modules/](modules/README.md) klasörlerindedir. Tarihler git geçmişinden ve
 prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 
-**Son güncelleme:** 26 Aralık 2026
+**Son güncelleme:** 27 Aralık 2026
 
 ## Kısa özet
 
@@ -22,8 +22,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [09](prompts/09-company.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [10](prompts/10-posting.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
 | [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile denemek ve telefona kurmak kaldı |
+| [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Yeni kuralı yüklemek, gerçek Firebase ile denemek ve telefona kurmak kaldı |
 
-12 ve sonrasına (mülakat, bildirim ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
+13 ve sonrasına (bildirim, ana sayfa, rapor ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
 yerinde şimdilik geçici boş sayfalar var.
 
 ---
@@ -190,7 +191,7 @@ reddediyor. Hepsi `lib/features/application/` içinde:
 - `company_applications_screen.dart`, `applicant_detail_screen.dart`: şirketin gelen başvuruları ve aday sayfası
 - `lib/core/data/firestore_transaction_runner.dart`: "önce oku, sonra yaz" işlemlerini çalıştırıyor
 
-"Mülakata çağır" şimdilik yalnızca durumu değiştiriyor; tarih ve yer girilen mülakat ekranı 12'de yazılacak.
+"Mülakata çağır" o gün yalnızca durumu değiştiriyordu; mülakat ekranı 27 Aralık'ta (12) eklendi.
 
 **Telefonda gördüğümüz:** 10'a kadar olan sürüm telefona kuruldu ve öğrenci hesabıyla giriş yapıldığını gördük; yani giriş gerçek
 Firebase ile çalışıyor.
@@ -199,6 +200,27 @@ Firebase ile çalışıyor.
 olmadığı için önce başlangıç verileri yüklenmeli. 11'i içeren sürüm derlendi ama telefon bağlı olmadığı için kurulmadı.
 
 **Gün sonu test durumu:** 296 Flutter testi ve 53 güvenlik kuralı testi geçti, `flutter analyze` hatasız.
+
+## 27 Aralık – Mülakatlar (Prompt 12)
+
+**Ne yaptık:** Şirket "Mülakata çağır" deyince mülakat formu açılıyor; tarih, saat, süre, tür ve link ya da adres giriyor. Planlanmış
+mülakatı düzenleyebiliyor, iptal edebiliyor ve saati geçince sonucunu yazabiliyor. Öğrenci mülakatlarını "Yaklaşan" ve
+"Geçmiş" olarak görüyor; linke dokununca kopyalanıyor. Hepsi `lib/features/interview/` içinde:
+- `interview_validators.dart`: tarih gelecekte mi, süre 15-180 dakika mı, link ya da adres girilmiş mi
+- `schedule_interview_use_case.dart`: yalnızca mülakat aşamasındaki başvuruya ve aynı anda tek mülakat planlatıyor
+- `record_interview_result_use_case.dart`: sonucu yalnızca mülakat saatinden sonra kabul ediyor
+- `interview_repository_impl.dart`: mülakatı ve öğrenciye giden bildirimi birlikte yazıyor
+- `interview_form_screen.dart`, `my_interviews_screen.dart`: şirketin formu ve öğrencinin listesi
+- `application_interviews.dart`: başvuru detaylarındaki "Mülakat" bölümü
+- `lib/core/widgets/app_time_field.dart`: Türkçe, 24 saatlik saat seçici
+
+`firestore.rules`'a aynı kontrolleri ekledik: geçmiş tarihli ya da linksiz mülakat, saati gelmeden sonuç ve iptal edilmiş mülakatı
+değiştirmek sunucuda da engelleniyor. Gerçek projeye **henüz yüklenmedi**.
+
+**Kalan:** Gerçek Firebase ile **henüz denenmedi**. Sürüm derlendi ama telefon bağlı olmadığı için kurulmadı. Bildirimler
+kaydediliyor, ancak gösterecek ekran henüz yok (13).
+
+**Test durumu:** 322 Flutter testi ve 58 güvenlik kuralı testi geçti, kod analizi hatasız.
 
 ---
 

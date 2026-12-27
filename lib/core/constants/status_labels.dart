@@ -14,6 +14,9 @@ abstract final class StatusLabels {
     'closed': 'Kapalı',
     'published': 'Yayında',
     'draft': 'Taslak',
+    'scheduled': 'Planlandı',
+    'completed': 'Tamamlandı',
+    'cancelled': 'İptal Edildi',
   };
 
   /// Bilinmeyen kod gelirse kodun kendisi döner.

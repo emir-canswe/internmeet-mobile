@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../utils/app_date_format.dart';
 
-/// Flutter'ın tarih seçicisi İngilizce gelir; burada yalnızca onun metinleri Türkçeye çevrilir.
+/// Flutter'ın tarih ve saat seçicisi İngilizce gelir; burada yalnızca onun metinleri Türkçeye çevrilir.
 class TurkishDatePickerLocalizations extends DefaultMaterialLocalizations {
   const TurkishDatePickerLocalizations();
 
@@ -67,6 +67,18 @@ class TurkishDatePickerLocalizations extends DefaultMaterialLocalizations {
   String get inputDateModeButtonLabel => 'Elle yaz';
   @override
   String get calendarModeButtonLabel => 'Takvime dön';
+
+  // Saat seçici
+  @override
+  String get timePickerHourLabel => 'Saat';
+  @override
+  String get timePickerMinuteLabel => 'Dakika';
+  @override
+  String get invalidTimeLabel => 'Geçersiz saat.';
+  @override
+  String get inputTimeModeButtonLabel => 'Elle yaz';
+  @override
+  String get dialModeButtonLabel => 'Kadrana dön';
 }
 
 class _Delegate extends LocalizationsDelegate<MaterialLocalizations> {

@@ -15,6 +15,9 @@ import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/company/presentation/screens/company_approvals_screen.dart';
 import '../../features/company/presentation/screens/company_profile_screen.dart';
 import '../../features/company/presentation/screens/company_public_screen.dart';
+import '../../features/interview/presentation/screens/interview_form_screen.dart';
+import '../../features/interview/presentation/screens/my_interviews_screen.dart';
+import '../../features/interview/presentation/widgets/application_interviews.dart';
 import '../../features/posting/presentation/screens/company_postings_screen.dart';
 import '../../features/posting/presentation/screens/posting_detail_screen.dart';
 import '../../features/posting/presentation/screens/posting_form_screen.dart';
@@ -84,7 +87,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.myApplications, builder: (_, _) => const MyApplicationsScreen()), // S11
       GoRoute(
         path: AppRoutes.applicationDetail, // S12
-        builder: (_, state) => ApplicationDetailScreen(applicationId: state.pathParameters['id']!),
+        builder: (_, state) => ApplicationDetailScreen(
+          applicationId: state.pathParameters['id']!,
+          interviewsBuilder: (application) => ApplicationInterviews(application: application, isCompany: false),
+        ),
       ),
       GoRoute(
         path: AppRoutes.companyApplications, // S18
@@ -95,7 +101,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.applicantDetail, // S19
-        builder: (_, state) => ApplicantDetailScreen(applicationId: state.pathParameters['applicationId']!),
+        builder: (_, state) => ApplicantDetailScreen(
+          applicationId: state.pathParameters['applicationId']!,
+          interviewsBuilder: (application) => ApplicationInterviews(application: application, isCompany: true),
+        ),
+      ),
+      GoRoute(path: AppRoutes.myInterviews, builder: (_, _) => const MyInterviewsScreen()), // S14
+      GoRoute(
+        path: AppRoutes.interviewNew, // S20
+        builder: (_, state) {
+          final applicationId = state.uri.queryParameters['basvuru'];
+          return applicationId == null ? _notFound : InterviewFormScreen.schedule(applicationId: applicationId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.interviewEdit, // S20
+        builder: (_, state) => InterviewFormScreen.edit(interviewId: state.pathParameters['id']!),
       ),
       GoRoute(path: AppRoutes.companyApprovals, builder: (_, _) => const CompanyApprovalsScreen()), // S21
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
@@ -103,10 +124,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       for (final entry in _placeholders.entries)
         GoRoute(
           path: entry.key,
-          builder: (context, state) => PlaceholderScreen(
-            title: entry.value.title,
-            showNavigation: entry.value.showNavigation,
-          ),
+          builder: (_, _) => PlaceholderScreen(title: entry.value),
         ),
     ],
   );
@@ -128,21 +146,12 @@ void _showDeniedMessage() {
   });
 }
 
-class _ScreenInfo {
-  const _ScreenInfo(this.title, {this.showNavigation = true});
-  final String title;
-  final bool showNavigation;
-}
-
 /// Henüz yazılmamış ekranlar – docs/05 §6. Modüller yazıldıkça buradan çıkıp yukarıdaki listeye geçer.
-const _placeholders = <String, _ScreenInfo>{
-  AppRoutes.home: _ScreenInfo('Ana Sayfa'), // S05
-  AppRoutes.myInterviews: _ScreenInfo('Mülakatlarım'), // S14
-  AppRoutes.interviewNew: _ScreenInfo('Mülakat Planla', showNavigation: false), // S20
-  AppRoutes.interviewEdit: _ScreenInfo('Mülakatı Düzenle', showNavigation: false), // S20
-  AppRoutes.reports: _ScreenInfo('Raporlar'), // S22
-  AppRoutes.notifications: _ScreenInfo('Bildirimler'), // S23
-  AppRoutes.adminUsers: _ScreenInfo('Kullanıcı Yönetimi'), // S25
-  AppRoutes.adminRoles: _ScreenInfo('Rol ve Yetkiler'), // S26
-  AppRoutes.adminAuditLogs: _ScreenInfo('İşlem Kayıtları'), // S28
+const _placeholders = <String, String>{
+  AppRoutes.home: 'Ana Sayfa', // S05
+  AppRoutes.reports: 'Raporlar', // S22
+  AppRoutes.notifications: 'Bildirimler', // S23
+  AppRoutes.adminUsers: 'Kullanıcı Yönetimi', // S25
+  AppRoutes.adminRoles: 'Rol ve Yetkiler', // S26
+  AppRoutes.adminAuditLogs: 'İşlem Kayıtları', // S28
 };

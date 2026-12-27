@@ -39,6 +39,9 @@
 | `withdrawn` / `closed` – Geri çekildi / Kapalı | Koyu gri | Başvuru, ilan |
 | `published` – Yayında | Yeşil | İlan |
 | `draft` – Taslak | Turuncu | İlan |
+| `scheduled` – Planlandı | Mavi | Mülakat |
+| `completed` – Tamamlandı | Yeşil | Mülakat |
+| `cancelled` – İptal Edildi | Koyu gri | Mülakat |
 
 Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dart`.
 
@@ -279,7 +282,7 @@ flowchart TD
 - Empty: "Kaydettiğiniz ilan yok."
 
 ### S14 – Mülakatlarım
-- Yaklaşan / geçmiş olarak ayrılmış liste: tarih-saat, şirket, ilan, tür, link veya adres (link dokununca tarayıcıda açılır).
+- Yaklaşan / geçmiş olarak ayrılmış liste: tarih-saat, şirket, ilan, tür, link veya adres (link dokununca panoya kopyalanır). S11'in üstündeki takvim ikonundan açılır.
 - Empty: "Planlanmış mülakatınız yok."
 
 ### S15 – Şirket Profili

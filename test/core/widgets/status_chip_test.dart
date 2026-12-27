@@ -19,6 +19,9 @@ void main() {
       'closed': 'Kapalı',
       'published': 'Yayında',
       'draft': 'Taslak',
+      'scheduled': 'Planlandı',
+      'completed': 'Tamamlandı',
+      'cancelled': 'İptal Edildi',
     };
     expected.forEach((code, label) => expect(StatusChip.labelOf(code), label, reason: code));
   });
@@ -35,6 +38,9 @@ void main() {
     expect(StatusChip.colorOf('pending', c), c.pending);
     expect(StatusChip.colorOf('reviewing', c), c.reviewing);
     expect(StatusChip.colorOf('interview', c), c.interview);
+    expect(StatusChip.colorOf('scheduled', c), c.reviewing);
+    expect(StatusChip.colorOf('completed', c), c.success);
+    expect(StatusChip.colorOf('cancelled', c), c.neutral);
     expect(StatusChip.colorOf('draft', c), c.draft);
     expect(StatusChip.colorOf('withdrawn', c), c.neutral);
     expect(StatusChip.colorOf('closed', c), c.neutral);

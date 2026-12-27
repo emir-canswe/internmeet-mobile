@@ -26,9 +26,22 @@ Mülakat modülünü yazalım: features/interview, interview.md §4'teki gibi.
 ```
 
 ## Kabul Kriterleri
-- [ ] Mülakat planlanınca öğrencinin bildirimlerinde ve S14'te görünüyor
-- [ ] Online türde link olmadan kaydedilemiyor
-- [ ] T-INT testleri geçti
+- [ ] Mülakat planlanınca öğrencinin bildirimlerinde ve S14'te görünüyor – _S14 ve bildirim kaydı tamam; bildirim ekranı 13'te_
+- [x] Online türde link olmadan kaydedilemiyor
+- [x] T-INT testleri geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-27
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 322 Flutter testi ve 58 güvenlik kuralı testi (5'i yeni: EK-34..38) geçti, kod analizi temiz, Android
+  derlemesi başarılı. Gerçek Firebase'de **henüz denenmedi**; telefon bağlı olmadığı için bu sürüm kurulmadı.
+- **Oluşan dosyalar:** `lib/features/interview/`, `lib/core/widgets/app_time_field.dart`; testler `test/features/interview/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - Batch yerine transaction kullanıldı; başvuru bu arada geri çekildiyse mülakat planlanmıyor.
+  - S12 ve S19'a "Mülakat" bölümü eklendi. Bölüm router'da veriliyor; başvuru modülü mülakat modülünü tanımıyor.
+  - S14'e S11'in üstündeki ikondan gidiliyor; ana sayfa (14) henüz yok.
+- **Güvenlik kuralları:** Şirket mülakatın her alanını her an değiştirebiliyordu. Tarih, süre, link/adres, sonuç zamanı ve
+  sonuçlanmış mülakat denetimi `firestore.rules`'a eklendi. Gerçek projeye **henüz yüklenmedi**.
+- **Bilinen sınır:** Başvuru kabul ya da reddedilince planlanmış mülakat kendiliğinden iptal olmuyor; şirket S19'dan iptal eder.
+- **Dokümanda yapılan güncellemeler:** `04` §3.15, `05` §2.2 ve S14, `06` §6, `modules/interview.md`

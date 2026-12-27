@@ -20,7 +20,7 @@ modüle özel iş kurallarını, use case'leri ve test senaryolarını ekler.
 
 ## Kodlama Durumu
 Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olması kodlandığı anlamına gelmez.
-26 Aralık 2026 itibarıyla:
+27 Aralık 2026 itibarıyla:
 
 | Modül | Durum |
 |---|---|
@@ -31,8 +31,9 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 | Öğrenci CV | İki ekranı ve şirketin göreceği salt okunur görünüm kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
 | Şirket Yönetimi | Üç ekranı kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. |
 | Staj İlanları ve Arama | Beş ekranı kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. |
-| Başvurular | Dört ekranı ve "Başvur" butonu kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. Mülakat planlama 12'de |
-| Diğer 4 modül | Henüz başlanmadı |
+| Başvurular | Dört ekranı ve "Başvur" butonu kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. |
+| Mülakatlar | İki ekranı ve başvuru detaylarındaki mülakat bölümü kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
+| Diğer 3 modül | Henüz başlanmadı |
 
 ## Şablon
 1. Amaç ve kapsam

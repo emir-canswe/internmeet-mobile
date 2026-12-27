@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/bottom_action_bar.dart';
@@ -30,10 +32,17 @@ class StatusActionBar extends ConsumerWidget {
     final isQuotaFull = posting != null && posting.remainingQuota == 0;
 
     final page = Scaffold.of(context).context; // başvuru sonuçlanınca butonlar kaybolur, sayfa kalır
-    Future<void> change(ApplicationStatus to, String success) async {
+    Future<bool> change(ApplicationStatus to, String success) async {
       final failure =
           await ref.read(applicationActionControllerProvider.notifier).changeStatus(application, to);
       if (page.mounted) showAppSnackBar(page, failure?.message ?? success, isError: failure != null);
+      return failure == null;
+    }
+
+    /// Aday mülakat aşamasına geçer, ardından mülakat formu açılır (S20).
+    Future<void> callToInterview() async {
+      final changed = await change(ApplicationStatus.interview, 'Aday mülakat aşamasına alındı.');
+      if (changed && page.mounted) page.push(AppRoutes.interviewNewOf(application.id));
     }
 
     Future<void> accept() async {
@@ -64,7 +73,7 @@ class StatusActionBar extends ConsumerWidget {
             AppButton(
               label: 'Mülakata çağır',
               isLoading: isLoading,
-              onPressed: () => change(ApplicationStatus.interview, 'Aday mülakat aşamasına alındı.'),
+              onPressed: callToInterview,
             ),
           if (isQuotaFull && can(ApplicationStatus.accepted))
             Text('Kontenjan dolu', textAlign: TextAlign.center, style: TextStyle(color: scheme.error)),
