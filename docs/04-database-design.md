@@ -324,10 +324,10 @@ Yalnızca oluşturulur; güncellenemez ve silinemez.
 |---|---|---|---|
 | actorId | string | ✔ | FK → `users` |
 | actorRole | string | ✔ | |
-| action | string | ✔ | `user.role_changed` \| `user.deactivated` \| `user.activated` \| `company.approved` \| `company.rejected` \| `posting.removed` |
-| targetType | string | ✔ | `user` \| `company` \| `posting` |
+| action | string | ✔ | `user.role_changed` \| `user.deactivated` \| `user.activated` \| `company.approved` \| `company.rejected` \| `posting.removed` \| `role.permission_changed` |
+| targetType | string | ✔ | `user` \| `company` \| `posting` \| `role` |
 | targetId | string | ✔ | |
-| details | map | | Ör. `{ "userName": "Ece Su", "oldRole": "student", "newRole": "career_center" }`. Hedefin adı da yazılır (`userName`, `companyName`, `postingTitle`) |
+| details | map | | Ör. `{ "userName": "Ece Su", "oldRole": "student", "newRole": "career_center" }`. Hedefin adı da yazılır (`userName`, `companyName`, `postingTitle`, `roleName`) |
 | createdAt | timestamp | ✔ | |
 
 ### 3.23 `app_settings`

@@ -25,9 +25,18 @@ Rol ve yetki yönetimini yazalım: features/role_management, role-management.md 
 ```
 
 ## Kabul Kriterleri
-- [ ] Admin, öğrenci rolünden `saved` yetkisini kaldırınca öğrencinin kaydet butonu kayboluyor
-- [ ] Admin rolünden `role.update` kaldırılamıyor
-- [ ] T-ROLE testleri geçti
+- [x] Admin, öğrenci rolünden `saved` yetkisini kaldırınca öğrencinin kaydet butonu kayboluyor
+- [x] Admin rolünden `role.update` kaldırılamıyor
+- [x] T-ROLE testleri geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-28
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kodlandı, testler geçti (sayılar [07-test-report.md](../07-test-report.md) içinde). Canlı projede henüz denenmedi.
+- **Oluşan dosyalar:** `lib/features/role_management/`; testler `test/features/role_management/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - Firestore'dan okuyan servis get_it'e değil Riverpod'a bağlandı (`main.dart`), çünkü rol değişince canlı yenilenmesi gerekiyor.
+  - Yetki yalnızca butonlarda değil sayfa yönlendirmesinde, alt menüde ve ana sayfa satırlarında da aranıyor (ROLE-R2).
+  - Rolün bütün yetki listesi değil yalnızca değişen yetki yazılıyor; iki admin aynı anda çalışırsa birbirini ezmiyor.
+- **Dokümanda yapılan güncellemeler:** `04` §3.22, `05` S26, `06` §4 ve §5, `modules/role-management.md` §4 ve §6

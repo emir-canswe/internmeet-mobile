@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../../core/constants/firestore_collections.dart';
+import '../../../../core/data/optional_document_stream.dart';
 
 typedef CvDocument = ({String id, Map<String, dynamic> data});
 
@@ -17,7 +18,7 @@ class CvRemoteDataSource {
 
   /// Profil henüz oluşturulmadıysa null (CV-R1).
   Stream<Map<String, dynamic>?> watchProfile(String studentId) =>
-      _profile(studentId).snapshots().map(_profileData);
+      watchOptionalDocument(_profile(studentId));
 
   Future<Map<String, dynamic>?> fetchProfile(String studentId) async =>
       _profileData(await _profile(studentId).get());

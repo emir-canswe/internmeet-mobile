@@ -23,9 +23,10 @@ features/role_management/
 ├── domain/
 │   ├── entities/  role_definition · permission_definition
 │   ├── repositories/role_repository.dart
-│   └── usecases/  watch_roles · watch_permissions · update_role_permissions
+│   └── usecases/  watch_roles · watch_role_permissions · watch_permissions · update_role_permission
 └── presentation/
-    ├── providers/  roles_provider · role_permissions_provider (giriş yapan kullanıcının yetki kümesi)
+    ├── providers/  role_providers · role_action_controller
+    │              role_permissions_provider (giriş yapan kullanıcının yetki kümesi)
     ├── screens/role_management_screen.dart (S26)
     └── widgets/permission_matrix_table
 ```
@@ -40,7 +41,7 @@ S26 – rol listesi + modül × işlem checkbox tablosu.
 | ROLE-R2 | `PermissionService.can(p)` bu kümeyi kontrol eder; `RoleGate` ve router bu servisi kullanır. |
 | ROLE-R3 | `roles` okunamazsa (ağ hatası) güvenli varsayılan: yalnızca rolün **kod içi varsayılan** yetkileri (`06` §3 ile aynı). |
 | ROLE-R4 | Sistem rolleri (`isSystem: true`) silinemez; admin rolünden `role.update` ve `user.update` yetkileri kaldırılamaz (kilitlenmeyi önler). |
-| ROLE-R5 | Yetki değişikliği `audit_logs`'a yazılır. |
+| ROLE-R5 | Yetki değişikliği `audit_logs`'a yazılır (aynı batch, `role.permission_changed`). |
 
 > **Not:** Backend kuralları (`firestore.rules`) güvenlik için rolleri doğrudan kontrol eder;
 > `roles` koleksiyonu istemcide **hangi ekran/butonun görüneceğini** yönetir. Bu ayrım, admin yanlışlıkla

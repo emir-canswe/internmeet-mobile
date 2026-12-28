@@ -29,9 +29,10 @@ lib/
 └── features/    # her modül kendi klasöründe (domain / data / presentation)
 docs/
 ├── README.md    # bugüne kadar yapılanlar (gün gün)
-├── 01-project-overview.md ... 06-authentication-authorization.md
+├── 01-project-overview.md ... 06-authentication-authorization.md, 07-test-report.md
 ├── modules/     # modül bazlı gereksinimler
 └── prompts/     # yapay zekâya verilen prompt'lar ve çalıştırma kayıtları
+integration_test/ # uçtan uca testler (emulator)
 test/            # core ve feature testleri, rules/ altında güvenlik kuralı testleri
 tool/seed/       # başlangıç verileri ve yükleme script'i
 ```
@@ -71,6 +72,17 @@ dart run tool/seed/seed_firestore.dart --emulator  # deneme, emulator açık olm
 ```
 
 Güvenlik kuralı testleri: [test/rules/README.md](test/rules/README.md)
+
+**Uçtan uca testler** (`integration_test/`, yalnızca emulator'de çalışır; telefon USB ile bağlı olmalı):
+
+```bash
+firebase emulators:start
+dart run tool/seed/seed_firestore.dart --emulator
+adb reverse tcp:9099 tcp:9099 && adb reverse tcp:8080 tcp:8080
+flutter test integration_test --dart-define=USE_EMULATOR=true
+```
+
+Hangi gereksinimin hangi testle denendiği: [docs/07-test-report.md](docs/07-test-report.md)
 
 ## İlgili repolar
 

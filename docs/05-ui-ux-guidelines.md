@@ -89,6 +89,8 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `AppCard` | Uygulamadaki standart kart: köşe, gölge / kenarlık ve dokunma davranışı |
 | `IconBadge` | Açık mavi yuvarlak köşeli kutuda simge |
 | `InitialsAvatar` | Kişi ya da şirketin baş harfleri (ör. "Test Yazılım A.Ş." → "TY") |
+| `AppSegmentedControl<T>` | Yan yana 2–3 seçenekten birini seçtirir (ör. Öğrenci / Şirket girişi, tema) |
+| `HeaderBackdrop` | Mavi başlık alanlarındaki açık daire süsü (giriş, splash, ana sayfa) |
 | `AppTabBar` | Seçili sekmesi mavi dolgulu sekme çubuğu |
 | `IconHalo` | İç içe iki açık daire içinde simge (boş, hata ve "gönderildi" görünümleri) |
 | `StatCard` / `StatGrid` | Ana sayfa ve raporlardaki sayı kartı |
@@ -231,12 +233,14 @@ flowchart TD
 > S04'ten S02'ye, S02'den S06'ya döner.
 
 ### S02 – Giriş
+- Üstte **Öğrenci / Şirket** seçimi. Yalnızca karşılama metnini ve kayıt bağlantısını değiştirir; hangi panelin
+  açılacağını hesabın veritabanındaki rolü belirler. Kariyer merkezi ve admin de aynı formdan girer.
 - Alanlar: e-posta, şifre (göster/gizle).
-- Aksiyonlar: **Giriş Yap**, "Şifremi unuttum" → S04, "Hesabın yok mu? Kayıt ol" → S03, "Giriş yapmadan ilanlara göz at" → S06.
+- Aksiyonlar: **Giriş Yap**, "Şifremi unuttum" → S04, "Hesabın yok mu? Kayıt ol" (şirkette "Şirketini kaydet") → S03, "Giriş yapmadan ilanlara göz at" → S06.
 - Hata: Firebase hata kodları `06` §1.6'daki Türkçe mesajlarla SnackBar'da.
 
 ### S03 – Kayıt
-- Alanlar: ad soyad, e-posta, şifre, şifre tekrar, rol seçimi (en üstte iki büyük kart: **Öğrenciyim** / **Şirketim**, önceden seçili gelmez), kişisel veri (KVKK) onay kutusu ve "Verilerim nasıl kullanılıyor?" açıklaması.
+- Alanlar: ad soyad, e-posta, şifre, şifre tekrar, rol seçimi (en üstte iki büyük kart: **Öğrenciyim** / **Şirketim**; önceden seçili gelmez, yalnızca şirket girişinden gelene **Şirketim** seçilidir), kişisel veri (KVKK) onay kutusu ve "Verilerim nasıl kullanılıyor?" açıklaması.
 - Kayıt sonrası: öğrenci → S09, şirket → S15.
 
 ### S04 – Şifremi Unuttum
@@ -249,7 +253,7 @@ flowchart TD
 | student | CV doluluk kartı (%; eksikse "CV'ni tamamla" butonu), başvuru özeti (toplam/bekleyen/kabul/red), yaklaşan mülakat, önerilen son ilanlar |
 | company | Onay bekliyorsa uyarı banner'ı (FR-COMP-04), aktif ilan sayısı, yeni başvurular, ilan bazlı başvuru sayıları, "Yeni ilan" butonu |
 | career_center | Onay bekleyen şirket sayısı (dokununca S21), genel istatistik kartları |
-| admin | Toplam kullanıcı/şirket/ilan/başvuru kartları, hızlı erişim: S25, S21, S27, S28 |
+| admin | Toplam kullanıcı/şirket/ilan/başvuru kartları, hızlı erişim: S25, S21, S26, S27, S28 |
 - Empty (öğrenci, ilan yok): "Şu an yayında ilan bulunmuyor."
 
 ### S06 – İlan Listesi + Arama/Filtre
@@ -355,7 +359,8 @@ flowchart TD
 - Kart dokununca bottom sheet: **Rol değiştir** (dropdown), **Pasifleştir / Aktifleştir** (ConfirmDialog). Admin kendi rolünü ve aktifliğini değiştiremez; kendi kartında butonlar yerine açıklama görür.
 
 ### S26 – Rol ve Yetki Yönetimi
-- Rol listesi; seçilen rolün yetkileri modül × işlem tablosunda checkbox olarak. Sistem rolleri silinemez.
+- Rol sekmeleri; seçilen rolün yetkileri modül × işlem tablosunda checkbox olarak. Kutuya dokununca hemen kaydedilir.
+- Admin rolünün kullanıcı ve rol düzenleme yetkileri kilitlidir. Sistem rolleri silinemez.
 
 ### S27 – Sabit Veri Yönetimi
 - Sekmeler: Sektörler / Şehirler / Üniversiteler / Yetenekler. Her sekmede arama + liste; ekle / düzenle (`FormSheet`) ve pasifleştir (ConfirmDialog) / aktifleştir.

@@ -137,6 +137,8 @@ ve şirket hesabını silerken `isActive`'i `false` yapabilir (AUTH-R7), geri a�
 | `/admin/users`, `/admin/roles`, `/admin/lookups`, `/admin/audit-logs` | ✔ | – | – | – | – |
 
 - Giriş yapmış kullanıcı `/login`'e gitmeye çalışırsa `/home`'a yönlendirilir.
+- Yukarıdaki role ek olarak sayfanın yetkisi de aranır (ör. `/saved` → `saved.read`; `app_routes.dart` `permissionFor`).
+  Admin yetkiyi rolden kaldırınca sayfa kapanır, alt menüdeki sekmesi gizlenir.
 - Yetkisiz route'a gidilirse `/home`'a yönlendirilir ve "Bu sayfaya erişim yetkiniz yok" mesajı gösterilir.
 
 ---
@@ -149,7 +151,7 @@ ve şirket hesabını silerken `isActive`'i `false` yapabilir (AUTH-R7), geri a�
 | `FirebaseAuthDataSource` | `features/auth/data/datasources/` | FirebaseAuth + `/users` çağrıları |
 | `currentUserProvider` | `features/auth/presentation/providers/` | Giriş yapmış kullanıcının `AppUser` (rol dahil) stream'i |
 | `AppRole` enum | `core/constants/app_role.dart` | `admin`, `careerCenter`, `company`, `student`, `guest` |
-| `Permission` + `PermissionService` | `core/services/permission_service.dart` | `can(AppRole, Permission)`: rol-yetki eşlemesi (`/roles` koleksiyonundan yüklenir) |
+| `Permission` + `PermissionService` | `core/services/permission_service.dart` | `can(Permission)`: giriş yapanın rolündeki yetkiler (`/roles` koleksiyonundan canlı okunur, okunamazsa kod içi varsayılan) |
 | Router guard | `core/router/app_router.dart` | `go_router` `redirect`: §4 matrisine göre yönlendirme |
 | `RoleGate` widget | `core/widgets/role_gate.dart` | Yetki yoksa çocuk widget'ı (buton, menü) göstermez |
 

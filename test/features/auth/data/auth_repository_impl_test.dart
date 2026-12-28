@@ -118,7 +118,7 @@ void main() {
       verifyInOrder([() => remote.reauthenticate('eski1234'), () => remote.updatePassword('yeni1234')]);
     });
 
-    test('mevcut şifre hatalıysa şifre değişmez', () async {
+    test('mevcut şifre hatalıysa şifre değişmez (T-AUTH-09)', () async {
       when(() => remote.reauthenticate(any())).thenThrow(FirebaseAuthException(code: 'invalid-credential'));
       expect(failureOf(await change()), const AuthFailure('Mevcut şifreniz hatalı.'));
       verifyNever(() => remote.updatePassword(any()));
@@ -132,7 +132,7 @@ void main() {
       when(() => remote.deactivateCurrentUser()).thenAnswer((_) async {});
     });
 
-    test('sıra: şifre → pasifleştir → Auth hesabını sil', () async {
+    test('sıra: şifre → pasifleştir → Auth hesabını sil (T-AUTH-10)', () async {
       expect(failureOf(await delete()), isNull);
       verifyInOrder([
         () => remote.reauthenticate('eski1234'),

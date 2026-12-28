@@ -19,20 +19,28 @@ import 'firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    await connectToEmulatorsIfEnabled();
-    await configureDependencies();
+    await startServices();
   } catch (error, stackTrace) {
     debugPrint('Açılış hatası: $error\n$stackTrace');
     runApp(const StartupErrorApp(onRetry: main));
     return;
   }
-  runApp(ProviderScope(
-    overrides: [
-      sessionProvider.overrideWith(sessionFromAuth),
-      permissionServiceProvider.overrideWith(permissionServiceFromRoles),
-      unreadNotificationCountProvider.overrideWith(unreadCountFromNotifications),
-    ],
-    child: const App(),
-  ));
+  runApp(buildApp());
 }
+
+/// Uçtan uca testler de (integration_test/) uygulamayı bu iki fonksiyonla açar.
+Future<void> startServices() async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await connectToEmulatorsIfEnabled();
+  await configureDependencies();
+}
+
+/// core'daki varsayılanlar burada modüllerin gerçek halleriyle değiştirilir (Dependency Inversion).
+Widget buildApp() => ProviderScope(
+      overrides: [
+        sessionProvider.overrideWith(sessionFromAuth),
+        permissionServiceProvider.overrideWith(permissionServiceFromRoles),
+        unreadNotificationCountProvider.overrideWith(unreadCountFromNotifications),
+      ],
+      child: const App(),
+    );

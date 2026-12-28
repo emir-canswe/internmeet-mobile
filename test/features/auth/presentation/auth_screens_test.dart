@@ -309,7 +309,7 @@ void main() {
       expect(button('Şifreyi Değiştir'), findsNothing);
     });
 
-    testWidgets('hesap silme onaysız çalışmaz; silince girişe dönülür (FR-SET-03)', (tester) async {
+    testWidgets('hesap silme onaysız çalışmaz; silince girişe dönülür (T-AUTH-11, FR-SET-03)', (tester) async {
       await open(tester, AppRoutes.settings, loggedInAs: AppRole.company);
       await tapVisible(tester, find.text('Hesabı sil'));
       await tester.enterText(field('Mevcut şifre'), 'eski1234');

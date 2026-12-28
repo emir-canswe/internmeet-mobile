@@ -16,20 +16,21 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [03](prompts/03-core-infrastructure.md) | Ortak altyapıyı kodladık | Bitti (giriş yönlendirmesinin ekran testi 06'da yazılacak) |
 | [04](prompts/04-database-implementation.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Gerçek veritabanına yüklemek kaldı |
 | [05](prompts/05-security-rules.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
-| [06](prompts/06-authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Yeni kuralı yüklemek ve gerçek Firebase ile denemek kaldı |
+| [06](prompts/06-authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [07](prompts/07-system-data.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veriyi yüklemek ve telefonda denemek kaldı |
 | [08](prompts/08-student-cv.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [09](prompts/09-company.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [10](prompts/10-posting.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
 | [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Yeni kuralı yüklemek ve gerçek Firebase ile denemek kaldı |
+| [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [14](prompts/14-dashboard.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [15](prompts/15-reporting.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [16](prompts/16-user-management.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Yeni indeksleri yüklemek ve gerçek Firebase ile denemek kaldı |
+| [16](prompts/16-user-management.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [17](prompts/17-role-management.md) | Rol ve yetki yönetimi ekranını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [18](prompts/18-testing.md) | Uçtan uca testleri ve [test raporunu](07-test-report.md) yazdık | Uçtan uca testleri telefonda çalıştırmak kaldı |
 
-17 (rol yönetimi) ve 18'e (son testler) henüz başlamadık. Uygulamada rol yönetimi ekranının yerinde
-şimdilik geçici boş bir sayfa var.
+Bütün ekranlar yazıldı, geçici boş sayfa kalmadı.
 
 ---
 
@@ -264,7 +265,7 @@ geçmişti; kurallar o zamandan beri değişmedi.
 
 ---
 
-## 28 Aralık – Kullanıcı yönetimi ve işlem kayıtları (Prompt 16)
+## 28 Aralık – Kullanıcı ve rol yönetimi, şirket girişi, son testler (Prompt 16, 17 ve 18)
 
 **1. Kullanıcı yönetimi.** Admin kullanıcıları listeliyor, e-postanın başına göre arıyor, role göre süzüyor. Kullanıcıya
 dokununca rolünü değiştirebiliyor, hesabını pasifleştirip yeniden açabiliyor. Kendi hesabını değiştiremiyor; sistemde en az
@@ -281,11 +282,27 @@ admin görüyor, türüne göre süzüyor. Kayıtlar değiştirilemiyor ve silin
 **3. Tekrar eden kodu ortaklaştırdık.** İlan ve kullanıcı listesi aynı sayfalama kodunu kullanıyor:
 `lib/core/utils/paged_list_notifier.dart` ve `lib/core/widgets/paged_list_view.dart`.
 
-**Kalan:** Gerçek Firebase ile **henüz denenmedi**. `firestore.indexes.json` dosyasına eklenen iki indeks canlı projeye
-yüklenmedi; yüklenmeden role göre e-posta araması ve kayıtları türe göre süzme gerçek veritabanında çalışmaz.
-Uygulama derlendi, bu sürümün telefona kurulduğu doğrulanmadı.
+**4. Güncel kuralları ve indeksleri canlı projeye yükledik.** `firestore.rules` ve `firestore.indexes.json` artık
+`internmeet-mobile` projesinde. Başlangıç verileri (şehir, sektör, rol) henüz yüklenmedi.
 
-**Test durumu:** 391 Flutter testi ve 64 güvenlik kuralı testi geçti, kod analizi hatasız.
+**5. Rol ve yetki yönetimi (17).** Admin her rolün yetkilerini tabloda görüyor, kutuya dokunup açıp kapatıyor. Yetki
+kalkınca ilgili sayfa, sekme ya da buton o roldeki kullanıcılarda kayboluyor. Hepsi `lib/features/role_management/` içinde:
+- `role_management_screen.dart`, `permission_matrix_table.dart`: ekran ve yetki tablosu
+- `update_role_permission_use_case.dart`: yetkiyi değiştiriyor; admin'in kendini kilitlemesini engelliyor
+- `role_permissions_provider.dart`: giriş yapanın yetkilerini canlı okuyor, okunamazsa varsayılanları kullanıyor
+
+**6. Şirket girişi ve arayüz.** Giriş ekranında Öğrenci / Şirket seçimi var; "Şirketini kaydet" kayıt ekranını şirket seçili
+açıyor. Panel yine hesabın rolüne göre açılıyor. Giriş, açılış, ana sayfa, Ayarlar ve Sabit Veriler ekranlarını düzenledik.
+- `app_segmented_control.dart`, `header_backdrop.dart` (`lib/core/widgets/`)
+
+**7. Uçtan uca testler (18).** Şirket kaydı ve girişi → onay → ilan → öğrenci başvurusu → kabul akışını ve rol değişimini gerçek
+ekranlarla denedik (`integration_test/`). Bir hata bulup düzelttik: CV'si boş öğrenci yanlışlıkla "internet yok" mesajı
+görüyordu (`lib/core/data/optional_document_stream.dart`). Sonuçlar: [07-test-report.md](07-test-report.md).
+
+**Kalan:** Canlı Firebase projesinde ve telefonda **henüz denenmedi**. Uçtan uca testler bilgisayarda, Chrome'da ve Firebase
+emulator'ünde çalıştırıldı. Uygulama derlendi, bu sürüm telefona kurulmadı.
+
+**Test durumu:** 413 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti, kod analizi hatasız.
 
 ---
 

@@ -50,6 +50,7 @@ S09 CV Profili, S10 CV Bölüm Formu – `05` §7. `cv_readonly_view` widget'ı 
 | CV-R5 | Aynı yetenek iki kez eklenemez (doküman ID = `skillId`); düzenlemede yalnızca seviyesi değişir. |
 | CV-R6 | `visibleToCompanyIds` bu modülde değiştirilmez; yalnızca başvuru modülü ekler (bkz. `application.md`). |
 | CV-R7 | Kişisel bilgilerde `fullName` değişirse `users.fullName` de aynı atomik işlemde güncellenir. |
+| CV-R8 | Profil yokken telefondaki "yok" bilgisine güvenilmez, sunucunun onayı 3 saniye beklenir; gelmezse bağlantı hatası gösterilir (`core/data/optional_document_stream.dart`). |
 
 ## 7. Yetkilendirme
 Öğrenci kendi CV'sinde tam CRUD; şirket yalnızca `visibleToCompanyIds` içindeyse okur; admin ve

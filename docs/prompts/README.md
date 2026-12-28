@@ -42,9 +42,9 @@ Her seferinde şu kurallara uy:
 | 01 | [pdd-documentation.md](01-pdd-documentation.md) | – | ✅ Tamamlandı |
 | 02 | [firebase-setup.md](02-firebase-setup.md) | – | ✅ Tamamlandı |
 | 03 | [core-infrastructure.md](03-core-infrastructure.md) | 03, 05 | ✅ Tamamlandı |
-| 04 | [database-implementation.md](04-database-implementation.md) | 04 | 🔶 Script hazır, gerçek projeye yükleme 06'dan sonra |
+| 04 | [database-implementation.md](04-database-implementation.md) | 04 | 🔶 Script hazır, gerçek projeye yükleme kaldı (ilk admin gerekli) |
 | 05 | [security-rules.md](05-security-rules.md) | 06 | ✅ Tamamlandı |
-| 06 | [authentication.md](06-authentication.md) | modules/authentication | 🔶 Kodlandı; yeni kuralın yüklenmesi ve telefonda deneme kaldı |
+| 06 | [authentication.md](06-authentication.md) | modules/authentication | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 07 | [system-data.md](07-system-data.md) | modules/system-data | 🔶 Kodlandı; gerçek veriyi yüklemek ve telefonda deneme kaldı |
 | 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 09 | [company.md](09-company.md) | modules/company-management | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
@@ -54,9 +54,9 @@ Her seferinde şu kurallara uy:
 | 13 | [notification.md](13-notification.md) | modules/notification | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 14 | [dashboard.md](14-dashboard.md) | modules/dashboard | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 15 | [reporting.md](15-reporting.md) | modules/reporting | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
-| 16 | [user-management.md](16-user-management.md) | modules/user-management | 🔶 Kodlandı; indekslerin yüklenmesi ve gerçek Firebase ile telefonda deneme kaldı |
-| 17 | [role-management.md](17-role-management.md) | modules/role-management | ⏳ Bekliyor |
-| 18 | [testing.md](18-testing.md) | tümü | ⏳ Bekliyor |
+| 16 | [user-management.md](16-user-management.md) | modules/user-management | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
+| 17 | [role-management.md](17-role-management.md) | modules/role-management | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
+| 18 | [testing.md](18-testing.md) | tümü | 🔶 Testler geçti; uçtan uca testlerin telefonda çalıştırılması kaldı |
 
 > Not: Bildirim modülü (13) diğer modüllerin batch'lerinde kullanıldığı için `NotificationWriter.addToBatch`
 > ve `NotificationFactory` **03 – core-infrastructure** adımında iskelet olarak oluşturulur; 13. adımda ekranı tamamlanır.

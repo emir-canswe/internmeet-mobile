@@ -25,8 +25,8 @@ Kullanıcı yönetimini tamamlayalım: features/user_management, user-management
 ```
 
 ## Kabul Kriterleri
-_İşaretliler testlerle doğrulandı; hiçbiri gerçek Firebase'de henüz denenmedi._
-- [ ] Admin bir öğrenciyi `career_center` yapınca kullanıcının menüsü anında değişiyor
+_İşaretliler testlerle doğrulandı; hiçbiri canlı Firebase projesinde henüz denenmedi._
+- [x] Admin bir öğrenciyi `career_center` yapınca kullanıcının menüsü anında değişiyor
 - [x] Pasifleştirilen kullanıcı oturumdan atılıyor
 - [x] Her işlem `audit_logs`'ta görünüyor
 - [x] T-USR testleri geçti

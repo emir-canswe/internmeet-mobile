@@ -29,10 +29,18 @@ Son olarak testleri tamamlayıp her şeyi kontrol edelim.
 ```
 
 ## Kabul Kriterleri
-- [ ] `flutter test` ve `flutter test integration_test` geçti
-- [ ] Rules testleri 20/20
-- [ ] Tüm Y öncelikli FR'ler test raporunda karşılanmış
-- [ ] `docs/07-test-report.md` oluşturuldu
+- [ ] `flutter test` ve `flutter test integration_test` geçti (ilki geçti; ikincisi Chrome'da geçti, telefonda çalıştırılmadı)
+- [x] Rules testleri 20/20 (ek testlerle 65/65)
+- [x] Tüm Y öncelikli FR'ler test raporunda karşılanmış (FR-AUTH-05 kısmen, telefonda elle denenecek)
+- [x] `docs/07-test-report.md` oluşturuldu
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-28
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** 413 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti. Ayrıntı: [07-test-report.md](../07-test-report.md)
+- **Bulunan hata:** CV'si boş öğrencide yanlış "internet yok" mesajı; düzeltildi (CV-R8).
+- **Eklenen paket:** `integration_test` (Flutter ile gelir, yalnızca testte)
+- **Prompt'tan sapmalar ve nedenleri:** Telefon bağlı olmadığı için uçtan uca testler uygulamanın geçici web kopyasıyla
+  Chrome'da çalıştırıldı. (b) senaryosu ikiye bölündü, anlık değişiklikler için bir senaryo daha eklendi.
+- **Açık soru:** FR-CAR-03 için ekran yok (rapor §4).

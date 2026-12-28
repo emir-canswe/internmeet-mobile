@@ -181,14 +181,14 @@ describe('Yetkilendirme senaryoları (06 §7)', () => {
   it('AT-04 misafir filtresiz tüm ilanları okuyamaz', () =>
     assertFails(getDocs(collection(guest(), 'internship_postings'))));
 
-  it('AT-05 onaysız şirket yayında ilan oluşturamaz', () =>
+  it('AT-05 onaysız şirket yayında ilan oluşturamaz (T-POST-05)', () =>
     assertFails(setDoc(doc(as('ownerP'), 'internship_postings/p1'),
       posting('compP', 'published', { createdBy: 'ownerP', ...now() }))));
 
   it('AT-06 onaylı şirket ilan oluşturur', () =>
     assertSucceeds(setDoc(doc(as('ownerA'), 'internship_postings/p1'), posting('compA', 'published', now()))));
 
-  it('AT-07 öğrenci aynı ilana ikinci kez başvuramaz', async () => {
+  it('AT-07 öğrenci aynı ilana ikinci kez başvuramaz (T-APP-09: AT-07…10, AT-12…15)', async () => {
     await assertSucceeds(applyBatch('stu1'));
     await assertFails(applyBatch('stu1'));
   });
@@ -231,7 +231,7 @@ describe('Yetkilendirme senaryoları (06 §7)', () => {
     assertSucceeds(updateDoc(doc(as('stu2'), 'applications/postB_stu2'),
       { status: 'withdrawn', updatedAt: serverTimestamp() })));
 
-  it('AT-16 kullanıcı başkasının bildirimini okuyamaz', () =>
+  it('AT-16 kullanıcı başkasının bildirimini okuyamaz (T-NOT-04)', () =>
     assertFails(getDoc(doc(as('stu2'), 'notifications/n1'))));
 
   it('AT-17 kariyer merkezi şirketi onaylar', () =>
@@ -239,11 +239,11 @@ describe('Yetkilendirme senaryoları (06 §7)', () => {
       status: 'approved', reviewedBy: 'career1', reviewedAt: serverTimestamp(), updatedAt: serverTimestamp(),
     })));
 
-  it('AT-18 şirket kendini onaylayamaz', () =>
+  it('AT-18 şirket kendini onaylayamaz (T-COMP-05)', () =>
     assertFails(updateDoc(doc(as('ownerP'), 'companies/compP'),
       { status: 'approved', updatedAt: serverTimestamp() })));
 
-  it('AT-19 admin audit log silemez', () =>
+  it('AT-19 admin audit log silemez (T-USR-04)', () =>
     assertFails(deleteDoc(doc(as('admin1'), 'audit_logs/log1'))));
 
   it('AT-20 pasif kullanıcı ilan oluşturamaz', () =>
@@ -618,6 +618,22 @@ describe('Kötüye kullanım engellenir', () => {
     await assertFails(logs('career1'));
     await assertFails(logs('stu1'));
     await assertFails(updateDoc(doc(as('admin1'), 'audit_logs/log1'), { action: 'user.deactivated' }));
+  });
+  it('EK-45 rol yetkisini yalnızca admin, işlem kaydıyla birlikte değiştirir; rolleri giriş yapan okur (ROLE-R5)', async () => {
+    const change = (uid, actorRole) => {
+      const db = as(uid);
+      const b = writeBatch(db);
+      b.update(doc(db, 'roles/student'), { permissionIds: arrayUnion('saved.create'), updatedAt: serverTimestamp() });
+      b.set(doc(collection(db, 'audit_logs')), { actorId: uid, actorRole, action: 'role.permission_changed',
+        targetType: 'role', targetId: 'student', createdAt: serverTimestamp(),
+        details: { roleName: 'Öğrenci', permissionId: 'saved.create', isGranted: true } });
+      return b.commit();
+    };
+    await assertFails(change('career1', 'career_center'));
+    await assertFails(change('stu1', 'student'));
+    await assertSucceeds(change('admin1', 'admin'));
+    await assertSucceeds(getDoc(doc(as('stu1'), 'roles/student')));
+    await assertFails(getDoc(doc(guest(), 'roles/student')));
   });
   it('EK-20 misafir kullanıcı, CV ve başvuru okuyamaz', async () => {
     for (const p of ['users/stu1', 'student_profiles/stu1', 'applications/postB_stu2']) {

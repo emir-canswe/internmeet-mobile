@@ -36,6 +36,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+  # Uçtan uca testler (integration_test/), Flutter ile birlikte gelir.
+  integration_test:
+    sdk: flutter
+
   # Önerilen kod kuralları; `analysis_options.yaml` dosyasında etkinleştirilir.
   flutter_lints: ^6.0.0
   mocktail: ^1.0.5
