@@ -5,6 +5,7 @@ import '../../../../core/constants/firestore_collections.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/errors/firebase_error_mapper.dart';
 import '../../../../core/utils/batch_writer.dart';
+import '../../../../core/utils/list_page.dart';
 import '../../../../core/utils/result.dart';
 import '../../../../core/utils/search_keyword_builder.dart';
 import '../../../company/domain/entities/company.dart';
@@ -16,7 +17,6 @@ import '../../../user_management/domain/repositories/audit_log_repository.dart';
 import '../../domain/entities/posting.dart';
 import '../../domain/entities/posting_filter.dart';
 import '../../domain/entities/posting_info.dart';
-import '../../domain/entities/posting_page.dart';
 import '../../domain/entities/posting_status.dart';
 import '../../domain/repositories/posting_repository.dart';
 import '../datasources/posting_remote_data_source.dart';
@@ -38,10 +38,10 @@ class PostingRepositoryImpl implements PostingRepository {
   /// Firestore tek sorguda her koşulu karşılayamaz: staj türü, ikinci arama kelimesi ve son tarih burada
   /// elenir. Elenenler yüzünden sayfa eksik kalmasın diye sayfa dolana ya da ilan bitene kadar okunur.
   @override
-  Future<Result<PostingPage>> getPublished(PostingFilter filter, {Object? cursor}) => _guard(() async {
+  Future<Result<ListPage<Posting>>> getPublished(PostingFilter filter, {Object? cursor}) => _guard(() async {
         final now = DateTime.now();
         final words = SearchKeywordBuilder.wordsOf(filter.keyword);
-        if (filter.keyword.isNotEmpty && words.isEmpty) return const PostingPage([]); // ör. yalnızca "?!"
+        if (filter.keyword.isNotEmpty && words.isEmpty) return const ListPage([]); // ör. yalnızca "?!"
 
         bool matches(Posting posting) {
           final keywords = SearchKeywordBuilder.build(posting.info.title, posting.companyName);
@@ -64,7 +64,7 @@ class PostingRepositoryImpl implements PostingRepository {
           found.addAll(page.documents.map(_toEntity).where(matches));
           next = page.cursor;
         } while (next != null && found.length < pageSize);
-        return PostingPage(found, nextCursor: next);
+        return ListPage(found, nextCursor: next);
       });
 
   @override

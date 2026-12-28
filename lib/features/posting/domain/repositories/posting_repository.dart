@@ -1,14 +1,14 @@
 import '../../../../core/constants/app_role.dart';
+import '../../../../core/utils/list_page.dart';
 import '../../../../core/utils/result.dart';
 import '../../../company/domain/entities/company.dart';
 import '../entities/posting.dart';
 import '../entities/posting_filter.dart';
 import '../entities/posting_info.dart';
-import '../entities/posting_page.dart';
 
 abstract interface class PostingRepository {
   /// Yayındaki ilanlar, en yeni üstte. Süresi dolanlar listeye girmez (POST-R7).
-  Future<Result<PostingPage>> getPublished(PostingFilter filter, {Object? cursor});
+  Future<Result<ListPage<Posting>>> getPublished(PostingFilter filter, {Object? cursor});
 
   Future<Result<Posting>> getById(String postingId);
 

@@ -20,6 +20,9 @@ enum AppRole {
         orElse: () => AppRole.guest,
       );
 
+  /// Bir hesaba verilebilen roller; misafir, giriş yapmamış ziyaretçidir (FR-ADM-02).
+  static const assignable = [AppRole.student, AppRole.company, AppRole.careerCenter, AppRole.admin];
+
   /// Kayıt ekranında seçilebilen roller (FR-AUTH-01).
   static const selfRegisterable = [AppRole.student, AppRole.company];
 }

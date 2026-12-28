@@ -95,8 +95,17 @@ import '../../features/system_data/domain/usecases/get_skills_use_case.dart';
 import '../../features/system_data/domain/usecases/get_universities_use_case.dart';
 import '../../features/system_data/domain/usecases/save_lookup_item_use_case.dart';
 import '../../features/system_data/domain/usecases/set_lookup_item_active_use_case.dart';
+import '../../features/user_management/data/datasources/audit_log_remote_data_source.dart';
+import '../../features/user_management/data/datasources/user_admin_remote_data_source.dart';
 import '../../features/user_management/data/repositories/audit_log_repository_impl.dart';
+import '../../features/user_management/data/repositories/user_admin_repository_impl.dart';
 import '../../features/user_management/domain/repositories/audit_log_repository.dart';
+import '../../features/user_management/domain/repositories/user_admin_repository.dart';
+import '../../features/user_management/domain/usecases/change_user_role_use_case.dart';
+import '../../features/user_management/domain/usecases/get_user_by_id_use_case.dart';
+import '../../features/user_management/domain/usecases/search_users_use_case.dart';
+import '../../features/user_management/domain/usecases/set_user_active_use_case.dart';
+import '../../features/user_management/domain/usecases/watch_audit_logs_use_case.dart';
 import '../data/firestore_batch_writer.dart';
 import '../data/firestore_transaction_runner.dart';
 import '../utils/batch_writer.dart';
@@ -115,7 +124,7 @@ Future<void> configureDependencies() async {
 
   // Diğer modüllerin toplu yazmalarına bildirim ve işlem kaydı ekleyen sınıflar
   sl.registerLazySingleton<NotificationWriter>(() => const NotificationWriterImpl());
-  sl.registerLazySingleton<AuditLogRepository>(() => const AuditLogRepositoryImpl());
+  sl.registerLazySingleton<AuditLogRepository>(() => AuditLogRepositoryImpl(sl()));
 
   // Her modül kendi data source, repository ve use case'lerini aşağıda kaydeder.
   _registerAuth();
@@ -128,6 +137,7 @@ Future<void> configureDependencies() async {
   _registerNotification();
   _registerReport();
   _registerDashboard();
+  _registerUserManagement();
 }
 
 void _registerAuth() {
@@ -252,3 +262,16 @@ void _registerReport() {
 
 /// Ana sayfanın kendi verisi yoktur; diğer modüllerin repository'lerini kullanır.
 void _registerDashboard() => sl.registerLazySingleton(() => GetLatestOpenPostingsUseCase(sl()));
+
+void _registerUserManagement() {
+  sl
+    ..registerLazySingleton(() => AuditLogRemoteDataSource(sl()))
+    ..registerLazySingleton(() => UserAdminRemoteDataSource(sl()))
+    ..registerLazySingleton<UserAdminRepository>(
+        () => UserAdminRepositoryImpl(sl(), sl(), () => sl<BatchWriter>()))
+    ..registerLazySingleton(() => ChangeUserRoleUseCase(sl()))
+    ..registerLazySingleton(() => GetUserByIdUseCase(sl()))
+    ..registerLazySingleton(() => SearchUsersUseCase(sl()))
+    ..registerLazySingleton(() => SetUserActiveUseCase(sl()))
+    ..registerLazySingleton(() => WatchAuditLogsUseCase(sl()));
+}

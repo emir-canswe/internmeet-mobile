@@ -9,7 +9,7 @@ import 'package:internmeet_mobile/features/posting/domain/entities/internship_ty
 import 'package:internmeet_mobile/features/posting/domain/entities/posting.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/posting_filter.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/posting_info.dart';
-import 'package:internmeet_mobile/features/posting/domain/entities/posting_page.dart';
+import 'package:internmeet_mobile/core/utils/list_page.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/posting_status.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/saved_posting.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/work_mode.dart';
@@ -49,7 +49,7 @@ class FakePostingRepository implements PostingRepository {
       );
 
   @override
-  Future<Result<PostingPage>> getPublished(PostingFilter filter, {Object? cursor}) => _result(() {
+  Future<Result<ListPage<Posting>>> getPublished(PostingFilter filter, {Object? cursor}) => _result(() {
         final found = postings
             .where((posting) =>
                 posting.isPublished &&
@@ -61,7 +61,7 @@ class FakePostingRepository implements PostingRepository {
             .toList();
         final start = cursor as int? ?? 0;
         final end = start + 20;
-        return PostingPage(found.skip(start).take(20).toList(), nextCursor: end < found.length ? end : null);
+        return ListPage(found.skip(start).take(20).toList(), nextCursor: end < found.length ? end : null);
       });
 
   @override

@@ -44,6 +44,8 @@
 | `scheduled` – Planlandı | Mavi | Mülakat |
 | `completed` – Tamamlandı | Yeşil | Mülakat |
 | `cancelled` – İptal Edildi | Koyu gri | Mülakat |
+| `active` – Aktif | Yeşil | Kullanıcı hesabı (`isActive`) |
+| `inactive` – Pasif | Koyu gri | Kullanıcı hesabı (`isActive`) |
 
 Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dart`.
 
@@ -81,6 +83,9 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `ConfirmDialog` | Silme, geri çekme, reddetme gibi geri alınamaz işlemler için onay |
 | `RoleGate` | Yetki yoksa içeriği gizler (bkz. `06` §5) |
 | `SearchFilterBar` | Arama kutusu + filtre butonu (filtreler bottom sheet'te) |
+| `ChoiceChipBar<T>` | Yana kaydırılan tek seçimli filtre satırı, ilk seçenek "Tümü" |
+| `PagedListView<T>` | Sonsuz kaydırmalı liste; mantığı `core/utils/paged_list_notifier.dart` içinde |
+| `AppTag` | İkonlu küçük mavi etiket (ör. şehir, kullanıcı rolü) |
 | `AppCard` | Uygulamadaki standart kart: köşe, gölge / kenarlık ve dokunma davranışı |
 | `IconBadge` | Açık mavi yuvarlak köşeli kutuda simge |
 | `InitialsAvatar` | Kişi ya da şirketin baş harfleri (ör. "Test Yazılım A.Ş." → "TY") |
@@ -244,7 +249,7 @@ flowchart TD
 | student | CV doluluk kartı (%; eksikse "CV'ni tamamla" butonu), başvuru özeti (toplam/bekleyen/kabul/red), yaklaşan mülakat, önerilen son ilanlar |
 | company | Onay bekliyorsa uyarı banner'ı (FR-COMP-04), aktif ilan sayısı, yeni başvurular, ilan bazlı başvuru sayıları, "Yeni ilan" butonu |
 | career_center | Onay bekleyen şirket sayısı (dokununca S21), genel istatistik kartları |
-| admin | Toplam kullanıcı/şirket/ilan/başvuru kartları, hızlı erişim: S25, S21, S27 |
+| admin | Toplam kullanıcı/şirket/ilan/başvuru kartları, hızlı erişim: S25, S21, S27, S28 |
 - Empty (öğrenci, ilan yok): "Şu an yayında ilan bulunmuyor."
 
 ### S06 – İlan Listesi + Arama/Filtre
@@ -346,8 +351,8 @@ flowchart TD
 - Hesap silmede önce mevcut şifre, sonra ConfirmDialog istenir.
 
 ### S25 – Kullanıcı Yönetimi
-- Arama + rol filtresi; kart: ad, e-posta, rol chip'i, aktif/pasif.
-- Kart dokununca bottom sheet: **Rol değiştir** (dropdown), **Pasifleştir / Aktifleştir** (ConfirmDialog). Admin kendi rolünü ve aktifliğini değiştiremez.
+- Arama (e-postanın başına göre) + rol filtresi; kart: ad, e-posta, rol chip'i, aktif/pasif.
+- Kart dokununca bottom sheet: **Rol değiştir** (dropdown), **Pasifleştir / Aktifleştir** (ConfirmDialog). Admin kendi rolünü ve aktifliğini değiştiremez; kendi kartında butonlar yerine açıklama görür.
 
 ### S26 – Rol ve Yetki Yönetimi
 - Rol listesi; seçilen rolün yetkileri modül × işlem tablosunda checkbox olarak. Sistem rolleri silinemez.

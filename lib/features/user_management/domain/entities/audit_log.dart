@@ -33,6 +33,27 @@ class AuditLog extends Equatable {
   /// Hedef türü işlemden türetilir (ör. `company.approved` → `company`).
   AuditTargetType get targetType => action.targetType;
 
+  /// İşlemin yapıldığı kullanıcı, şirket ya da ilanın adı; kayıtta yoksa ID'si.
+  String get targetName {
+    final name = switch (targetType) {
+      AuditTargetType.user => details['userName'],
+      AuditTargetType.company => details['companyName'],
+      AuditTargetType.posting => details['postingTitle'],
+    };
+    return name is String && name.isNotEmpty ? name : targetId;
+  }
+
+  /// Ek açıklama (ör. "Öğrenci → Kariyer Merkezi"); yoksa null.
+  String? get description => switch (action) {
+        AuditAction.userRoleChanged =>
+          '${_roleName(details['oldRole'])} → ${_roleName(details['newRole'])}',
+        AuditAction.companyRejected => details['reason'] as String?,
+        AuditAction.postingRemoved => details['companyName'] as String?,
+        _ => null,
+      };
+
+  static String _roleName(Object? code) => AppRole.fromCode(code as String?).displayName;
+
   @override
   List<Object?> get props => [id, actorId, actorRole, action, targetId, details, createdAt];
 }

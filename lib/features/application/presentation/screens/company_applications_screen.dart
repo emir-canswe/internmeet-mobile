@@ -6,6 +6,7 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/async_value_view.dart';
+import '../../../../core/widgets/choice_chip_bar.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../posting/presentation/providers/posting_providers.dart';
 import '../../domain/entities/application.dart';
@@ -40,22 +41,11 @@ class _CompanyApplicationsScreenState extends ConsumerState<CompanyApplicationsS
             padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, 0),
             child: _postingDropdown(),
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            child: Row(
-              children: [
-                for (final status in [null, ...ApplicationStatus.values])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-                    child: ChoiceChip(
-                      label: Text(status?.displayName ?? 'Tümü'),
-                      selected: status == _status,
-                      onSelected: (_) => setState(() => _status = status),
-                    ),
-                  ),
-              ],
-            ),
+          ChoiceChipBar(
+            values: ApplicationStatus.values,
+            labelOf: (status) => status.displayName,
+            selected: _status,
+            onSelected: (status) => setState(() => _status = status),
           ),
           Expanded(
             child: AsyncValueView<List<Application>>(

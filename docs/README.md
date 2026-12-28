@@ -4,7 +4,7 @@ Bu dosya projede **gerçekten yapılmış** işleri gün gün anlatır. Planlana
 [prompts/](prompts/README.md) ve [modules/](modules/README.md) klasörlerindedir. Tarihler git geçmişinden ve
 prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 
-**Son güncelleme:** 27 Aralık 2026
+**Son güncelleme:** 28 Aralık 2026
 
 ## Kısa özet
 
@@ -26,9 +26,10 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [14](prompts/14-dashboard.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
 | [15](prompts/15-reporting.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [16](prompts/16-user-management.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Yeni indeksleri yüklemek ve gerçek Firebase ile denemek kaldı |
 
-16 ve sonrasına (kullanıcı ve rol yönetimi ekranları vb.) henüz başlamadık. Uygulamada bu ekranların
-yerinde şimdilik geçici boş sayfalar var.
+17 (rol yönetimi) ve 18'e (son testler) henüz başlamadık. Uygulamada rol yönetimi ekranının yerinde
+şimdilik geçici boş bir sayfa var.
 
 ---
 
@@ -260,6 +261,31 @@ Uygulama kapalıyken telefona bildirim gelmez; bu, dokümanda kapsam dışıdır
 
 **Test durumu:** Yeni arayüzle 367 Flutter testi geçti, kod analizi hatasız. 62 güvenlik kuralı testi arayüzden önce
 geçmişti; kurallar o zamandan beri değişmedi.
+
+---
+
+## 28 Aralık – Kullanıcı yönetimi ve işlem kayıtları (Prompt 16)
+
+**1. Kullanıcı yönetimi.** Admin kullanıcıları listeliyor, e-postanın başına göre arıyor, role göre süzüyor. Kullanıcıya
+dokununca rolünü değiştirebiliyor, hesabını pasifleştirip yeniden açabiliyor. Kendi hesabını değiştiremiyor; sistemde en az
+bir aktif admin kalıyor. Hepsi `lib/features/user_management/` içinde:
+- `user_management_screen.dart`, `user_tile.dart`, `user_action_sheet.dart`: liste, kart ve alttan açılan işlem penceresi
+- `change_user_role_use_case.dart`, `set_user_active_use_case.dart`: rol değiştirme ve pasifleştirme
+- `user_change_guard.dart`: "kendini değiştiremez" ve "son admin kalmalı" kontrolleri
+- `user_admin_repository_impl.dart`: değişikliği ve işlem kaydını aynı anda yazıyor
+
+**2. İşlem kayıtları.** Rol değişikliği, pasifleştirme, şirket onayı ve ilan kaldırma gibi işlemleri kimin ne zaman yaptığını
+admin görüyor, türüne göre süzüyor. Kayıtlar değiştirilemiyor ve silinemiyor. Admin'in ana sayfasından açılıyor.
+- `audit_logs_screen.dart`, `audit_log_tile.dart`
+
+**3. Tekrar eden kodu ortaklaştırdık.** İlan ve kullanıcı listesi aynı sayfalama kodunu kullanıyor:
+`lib/core/utils/paged_list_notifier.dart` ve `lib/core/widgets/paged_list_view.dart`.
+
+**Kalan:** Gerçek Firebase ile **henüz denenmedi**. `firestore.indexes.json` dosyasına eklenen iki indeks canlı projeye
+yüklenmedi; yüklenmeden role göre e-posta araması ve kayıtları türe göre süzme gerçek veritabanında çalışmaz.
+Uygulama derlendi, bu sürümün telefona kurulduğu doğrulanmadı.
+
+**Test durumu:** 391 Flutter testi ve 64 güvenlik kuralı testi geçti, kod analizi hatasız.
 
 ---
 

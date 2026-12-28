@@ -15,7 +15,7 @@ class GetLatestOpenPostingsUseCase implements UseCase<List<Posting>, NoParams> {
     final result = await _repository.getPublished(const PostingFilter());
     return result.when<Result<List<Posting>>>(
       success: (page) =>
-          Success(page.postings.where((posting) => posting.isOpenForApplication).toList()),
+          Success(page.items.where((posting) => posting.isOpenForApplication).toList()),
       failure: (Failure failure) => Error(failure),
     );
   }

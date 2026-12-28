@@ -590,6 +590,35 @@ describe('Kötüye kullanım engellenir', () => {
     await assertFails(deleteDoc(doc(as('admin1'), 'roles/student')));
     await assertFails(setDoc(doc(as('stu1'), 'sectors/yeni'), { name: 'Yeni', isActive: true, order: 99 }));
   });
+  it('EK-43 kullanıcı yönetimi: rol değişikliği işlem kaydıyla yazılır, listeyi personel dışında kimse okuyamaz', async () => {
+    const change = (uid, actorRole, data) => {
+      const db = as(uid);
+      const b = writeBatch(db);
+      b.update(doc(db, 'users/stu1'), { ...data, updatedAt: serverTimestamp() });
+      b.set(doc(collection(db, 'audit_logs')), { actorId: uid, actorRole, action: 'user.role_changed',
+        targetType: 'user', targetId: 'stu1', details: { userName: 'Test' }, createdAt: serverTimestamp() });
+      return b.commit();
+    };
+    await assertFails(change('career1', 'career_center', { role: 'career_center' }));
+    await assertFails(change('stu1', 'student', { role: 'career_center' }));
+    await assertSucceeds(change('admin1', 'admin', { role: 'career_center' }));
+    await assertSucceeds(change('admin1', 'admin', { isActive: false }));
+
+    const col = (uid) => collection(as(uid), 'users');
+    const search = (uid) => getDocs(query(col(uid), where('role', '==', 'student'),
+      where('email', '>=', 'stu'), where('email', '<', 'stu\uf8ff'), orderBy('email'), limit(20)));
+    assert.equal((await assertSucceeds(search('admin1'))).size >= 1, true);
+    await assertFails(search('stu2'));
+    await assertSucceeds(getCountFromServer(query(col('admin1'), where('role', '==', 'admin'), where('isActive', '==', true))));
+  });
+  it('EK-44 işlem kayıtlarını yalnızca admin okur; kayıt değiştirilemez (FR-ADM-07, DB-11)', async () => {
+    const logs = (uid) => getDocs(query(collection(as(uid), 'audit_logs'),
+      where('action', '==', 'user.activated'), orderBy('createdAt', 'desc'), limit(20)));
+    assert.equal((await assertSucceeds(logs('admin1'))).size, 1);
+    await assertFails(logs('career1'));
+    await assertFails(logs('stu1'));
+    await assertFails(updateDoc(doc(as('admin1'), 'audit_logs/log1'), { action: 'user.deactivated' }));
+  });
   it('EK-20 misafir kullanıcı, CV ve başvuru okuyamaz', async () => {
     for (const p of ['users/stu1', 'student_profiles/stu1', 'applications/postB_stu2']) {
       await assertFails(getDoc(doc(guest(), p)));

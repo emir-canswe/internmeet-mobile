@@ -16,11 +16,13 @@ features/user_management/
 ├── data/   datasources/  user_admin_remote_data_source · audit_log_remote_data_source
 │           models/audit_log_model · repositories/  user_admin_repository_impl · audit_log_repository_impl
 ├── domain/
-│   ├── entities/  audit_log · audit_action
+│   ├── entities/  audit_log · audit_action · user_filter · user_change_actor (işlemi yapan)
 │   ├── repositories/  user_admin_repository · audit_log_repository
-│   └── usecases/  search_users · change_user_role · set_user_active · watch_audit_logs
+│   ├── services/  user_change_guard (USR-R3 ve USR-R5 kontrolü)
+│   └── usecases/  search_users · get_user_by_id · change_user_role · set_user_active · watch_audit_logs
 └── presentation/
-    ├── providers/  user_list_controller · audit_logs_provider
+    ├── providers/  user_management_providers · user_list_controller · user_action_controller
+    │              audit_logs_provider
     ├── screens/  user_management_screen (S25) · audit_logs_screen (S28)
     └── widgets/  user_tile · user_action_sheet · audit_log_tile
 ```
@@ -36,7 +38,7 @@ S25, S28 – `05` §7.
 | USR-R2 | Pasifleştirme (batch): `users.isActive = false` + audit log (`user.deactivated`). Kullanıcı açık oturumdaysa `auth` modülü onu otomatik çıkarır (AUTH-R5). |
 | USR-R3 | Admin kendi rolünü ve aktifliğini değiştiremez (UI'da gizli + use case kontrolü). |
 | USR-R4 | `company` rolündeki kullanıcının rolü değiştirilirse uyarı: "Kullanıcının şirket bağlantısı korunur ancak şirket işlemleri yapamaz." |
-| USR-R5 | Sistemde en az 1 aktif admin kalmalı; son admin'in rolü değiştirilemez. |
+| USR-R5 | Sistemde en az 1 aktif admin kalmalı; son admin'in rolü değiştirilemez, hesabı pasifleştirilemez. Aktif admin sayısı `count()` ile alınır. |
 | USR-R6 | Arama: e-posta önek araması (`>=` / `<` aralık sorgusu) + rol filtresi; 20'şer sayfalama. |
 
 ## 7. Yetkilendirme

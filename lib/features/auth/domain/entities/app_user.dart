@@ -24,6 +24,15 @@ class AppUser extends Equatable {
   /// Yalnızca şirket yetkilisinde, şirket profilini oluşturduktan sonra dolu.
   final String? companyId;
 
+  AppUser copyWith({AppRole? role, bool? isActive}) => AppUser(
+        uid: uid,
+        email: email,
+        fullName: fullName,
+        role: role ?? this.role,
+        isActive: isActive ?? this.isActive,
+        companyId: companyId,
+      );
+
   @override
   List<Object?> get props => [uid, email, fullName, role, isActive, companyId];
 }

@@ -25,10 +25,24 @@ Kullanıcı yönetimini tamamlayalım: features/user_management, user-management
 ```
 
 ## Kabul Kriterleri
+_İşaretliler testlerle doğrulandı; hiçbiri gerçek Firebase'de henüz denenmedi._
 - [ ] Admin bir öğrenciyi `career_center` yapınca kullanıcının menüsü anında değişiyor
-- [ ] Pasifleştirilen kullanıcı oturumdan atılıyor
-- [ ] Her işlem `audit_logs`'ta görünüyor
-- [ ] T-USR testleri geçti
+- [x] Pasifleştirilen kullanıcı oturumdan atılıyor
+- [x] Her işlem `audit_logs`'ta görünüyor
+- [x] T-USR testleri geçti
 
 ## Çalıştırma Kaydı
-_Henüz çalıştırılmadı._
+### Çalıştırma #1
+- **Tarih:** 2026-12-28
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Sonuç:** Kısmen. 391 Flutter testi ve 64 güvenlik kuralı testi (2'si yeni: EK-43, EK-44) geçti, kod analizi temiz,
+  Android derlemesi başarılı. Gerçek Firebase'de **henüz denenmedi**.
+- **Oluşan dosyalar:** `lib/features/user_management/` (ekranlar, use case'ler, repository'ler);
+  testler `test/features/user_management/`
+- **Prompt'tan sapmalar ve nedenleri:**
+  - İlan listesindeki sayfalama kodu kopyalanmadı; `PagedListNotifier`, `PagedListView` ve `ListPage` olarak `core/`a
+    taşındı, ilan ve kullanıcı listesi aynı kodu kullanıyor. `PostingTag` da `AppTag` adıyla `core/widgets/`a taşındı.
+  - Rol ve pasifleştirme use case'leri aynı kontrolleri yaptığı için kontroller `UserChangeGuard` sınıfında.
+  - İşlem kaydında yalnızca ID tutulduğundan, yapanın adı `GetUserByIdUseCase` ile okunuyor; hedefin adı kayda yazılıyor.
+- **Dokümanda yapılan güncellemeler:** `04` §3.22 ve §6 (iki yeni indeks), `05` §2.2, §3, S05, S25,
+  `modules/user-management.md` §4 ve §6, `modules/internship-posting.md` §4

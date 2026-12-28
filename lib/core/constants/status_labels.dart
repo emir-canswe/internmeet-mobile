@@ -17,6 +17,8 @@ abstract final class StatusLabels {
     'scheduled': 'Planlandı',
     'completed': 'Tamamlandı',
     'cancelled': 'İptal Edildi',
+    'active': 'Aktif',
+    'inactive': 'Pasif',
   };
 
   /// Bilinmeyen kod gelirse kodun kendisi döner.

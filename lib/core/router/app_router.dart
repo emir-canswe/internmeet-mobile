@@ -31,6 +31,8 @@ import '../../features/student_cv/domain/entities/cv_section.dart';
 import '../../features/student_cv/presentation/screens/cv_profile_screen.dart';
 import '../../features/student_cv/presentation/screens/cv_section_form_screen.dart';
 import '../../features/system_data/presentation/screens/system_data_screen.dart';
+import '../../features/user_management/presentation/screens/audit_logs_screen.dart';
+import '../../features/user_management/presentation/screens/user_management_screen.dart';
 import '../session/session.dart';
 import 'app_routes.dart';
 import 'placeholder_screen.dart';
@@ -127,6 +129,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.notifications, builder: (_, _) => const NotificationsScreen()), // S23
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
       GoRoute(path: AppRoutes.adminLookups, builder: (_, _) => const SystemDataScreen()), // S27
+      GoRoute(path: AppRoutes.adminUsers, builder: (_, _) => const UserManagementScreen()), // S25
+      GoRoute(path: AppRoutes.adminAuditLogs, builder: (_, _) => const AuditLogsScreen()), // S28
       for (final entry in _placeholders.entries)
         GoRoute(
           path: entry.key,
@@ -154,7 +158,5 @@ void _showDeniedMessage() {
 
 /// Henüz yazılmamış ekranlar – docs/05 §6. Modüller yazıldıkça buradan çıkıp yukarıdaki listeye geçer.
 const _placeholders = <String, String>{
-  AppRoutes.adminUsers: 'Kullanıcı Yönetimi', // S25
   AppRoutes.adminRoles: 'Rol ve Yetkiler', // S26
-  AppRoutes.adminAuditLogs: 'İşlem Kayıtları', // S28
 };

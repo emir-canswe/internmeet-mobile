@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/widgets/app_tag.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/app_date_format.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/initials_avatar.dart';
 import '../../domain/entities/posting.dart';
-import 'posting_tag.dart';
 import 'save_posting_button.dart';
 
 /// İlan listesindeki kart (S06, S08). Dokununca ilan detayı açılır.
@@ -49,9 +49,9 @@ class PostingCard extends StatelessWidget {
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: [
-              PostingTag(icon: Icons.place_outlined, label: info.cityName),
-              PostingTag(icon: Icons.laptop_mac_outlined, label: info.workMode.displayName),
-              PostingTag(icon: Icons.school_outlined, label: info.internshipType.displayName),
+              AppTag(icon: Icons.place_outlined, label: info.cityName),
+              AppTag(icon: Icons.laptop_mac_outlined, label: info.workMode.displayName),
+              AppTag(icon: Icons.school_outlined, label: info.internshipType.displayName),
             ],
           ),
           const Divider(height: AppSpacing.xl),

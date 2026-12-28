@@ -11,12 +11,15 @@ import 'package:internmeet_mobile/features/company/domain/entities/company.dart'
 import 'package:internmeet_mobile/features/company/domain/entities/company_review.dart';
 import 'package:internmeet_mobile/features/company/domain/entities/company_status.dart';
 import 'package:internmeet_mobile/features/notification/data/repositories/notification_writer_impl.dart';
+import 'package:internmeet_mobile/features/user_management/data/datasources/audit_log_remote_data_source.dart';
 import 'package:internmeet_mobile/features/user_management/data/repositories/audit_log_repository_impl.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../fake_company_repository.dart';
 
 class _MockRemote extends Mock implements CompanyRemoteDataSource {}
+
+class _MockAuditLogRemote extends Mock implements AuditLogRemoteDataSource {}
 
 /// Yazılanları saklar; [commits] bütün işlemlerin tek seferde gönderildiğini gösterir.
 class _RecordingBatch implements BatchWriter {
@@ -52,7 +55,7 @@ void main() {
   setUp(() {
     remote = _MockRemote();
     batch = _RecordingBatch();
-    repository = CompanyRepositoryImpl(remote, const NotificationWriterImpl(), const AuditLogRepositoryImpl(), () => batch);
+    repository = CompanyRepositoryImpl(remote, const NotificationWriterImpl(), AuditLogRepositoryImpl(_MockAuditLogRemote()), () => batch);
   });
 
   Failure? failureOf<T>(Result<T> result) => result.when(success: (_) => null, failure: (f) => f);

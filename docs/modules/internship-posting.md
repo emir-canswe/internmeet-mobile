@@ -18,7 +18,7 @@ features/posting/
 │   ├── models/  posting_model · saved_posting_model
 │   └── repositories/  posting_repository_impl · saved_posting_repository_impl
 ├── domain/
-│   ├── entities/  posting · posting_info (formda girilen alanlar) · posting_filter · posting_page (sayfa + cursor)
+│   ├── entities/  posting · posting_info (formda girilen alanlar) · posting_filter
 │   │              saved_posting · work_mode · internship_type · posting_status (enum'lar)
 │   ├── repositories/  posting_repository · saved_posting_repository
 │   ├── services/posting_validators.dart              # §8
@@ -35,12 +35,12 @@ features/posting/
 │       ├── toggle_saved_posting_use_case.dart
 │       └── watch_saved_postings_use_case.dart
 └── presentation/
-    ├── providers/  posting_providers · posting_list_controller (filtre + sayfalama) · posting_form_controller
+    ├── providers/  posting_providers · posting_list_controller (filtre + sayfalama; ortak `PagedListNotifier`'dan türer) · posting_form_controller
     │               posting_action_controller (yayınla, kapat, sil, kaldır) · saved_postings_provider
     ├── screens/  posting_list_screen (S06) · posting_detail_screen (S07) · saved_postings_screen (S13) · company_postings_screen (S16) · posting_form_screen (S17)
     └── widgets/  posting_card · posting_details · posting_form · posting_filter_sheet · posting_action_bar (role göre)
                   apply_button (duruma göre) · posting_actions · company_posting_card · company_postings_section (S08)
-                  save_posting_button · posting_tag
+                  save_posting_button
 ```
 
 ## 5. Ekranlar

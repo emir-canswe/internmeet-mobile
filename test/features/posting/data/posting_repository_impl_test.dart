@@ -15,9 +15,10 @@ import 'package:internmeet_mobile/features/posting/domain/entities/internship_ty
 import 'package:internmeet_mobile/features/posting/domain/entities/posting.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/posting_filter.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/posting_info.dart';
-import 'package:internmeet_mobile/features/posting/domain/entities/posting_page.dart';
+import 'package:internmeet_mobile/core/utils/list_page.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/posting_status.dart';
 import 'package:internmeet_mobile/features/posting/domain/entities/saved_posting.dart';
+import 'package:internmeet_mobile/features/user_management/data/datasources/audit_log_remote_data_source.dart';
 import 'package:internmeet_mobile/features/user_management/data/repositories/audit_log_repository_impl.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -27,6 +28,8 @@ import '../fake_posting_repository.dart';
 class _MockRemote extends Mock implements PostingRemoteDataSource {}
 
 class _MockSavedRemote extends Mock implements SavedPostingRemoteDataSource {}
+
+class _MockAuditLogRemote extends Mock implements AuditLogRemoteDataSource {}
 
 class _RecordingBatch implements BatchWriter {
   final writes = <String, Map<String, Object?>>{};
@@ -73,7 +76,7 @@ void main() {
     remote = _MockRemote();
     batch = _RecordingBatch();
     repository =
-        PostingRepositoryImpl(remote, const NotificationWriterImpl(), const AuditLogRepositoryImpl(), () => batch);
+        PostingRepositoryImpl(remote, const NotificationWriterImpl(), AuditLogRepositoryImpl(_MockAuditLogRemote()), () => batch);
   });
 
   Failure? failureOf<T>(Result<T> result) => result.when(success: (_) => null, failure: (f) => f);
@@ -207,10 +210,10 @@ void main() {
         (documents: old, cursor: 'c1'),
         (documents: documents('yeni', 20), cursor: 'c2'),
       ]);
-      final PostingPage page = valueOf(await repository.getPublished(const PostingFilter()));
+      final ListPage<Posting> page = valueOf(await repository.getPublished(const PostingFilter()));
       expect(cursors, [null, 'c1']);
-      expect(page.postings, hasLength(20));
-      expect(page.postings.first.id, 'yeni0');
+      expect(page.items, hasLength(20));
+      expect(page.items.first.id, 'yeni0');
       expect(page.nextCursor, 'c2');
     });
 
@@ -229,13 +232,13 @@ void main() {
       ]);
       final page = valueOf(await repository.getPublished(
           const PostingFilter(keyword: 'FLUTTER stajyeri', internshipType: InternshipType.mandatory)));
-      expect(page.postings.map((posting) => posting.id), ['uygun']);
+      expect(page.items.map((posting) => posting.id), ['uygun']);
       expect(page.nextCursor, isNull);
       verify(() => remote.fetchPublished(keyword: 'flutter', limit: 20)).called(1);
     });
 
     test('kelime içermeyen arama boş döner', () async {
-      expect(valueOf(await repository.getPublished(const PostingFilter(keyword: '?!'))).postings, isEmpty);
+      expect(valueOf(await repository.getPublished(const PostingFilter(keyword: '?!'))).items, isEmpty);
     });
 
     test('bağlantı yoksa NetworkFailure', () async {

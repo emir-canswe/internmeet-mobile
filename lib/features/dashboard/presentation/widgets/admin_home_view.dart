@@ -53,6 +53,11 @@ class AdminHomeView extends ConsumerWidget {
                 icon: Icons.list_alt_outlined,
                 route: AppRoutes.adminLookups,
               ),
+              QuickActionTile(
+                label: 'İşlem kayıtları',
+                icon: Icons.history,
+                route: AppRoutes.adminAuditLogs,
+              ),
             ],
           ),
         ),

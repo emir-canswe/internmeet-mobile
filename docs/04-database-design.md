@@ -327,7 +327,7 @@ Yalnızca oluşturulur; güncellenemez ve silinemez.
 | action | string | ✔ | `user.role_changed` \| `user.deactivated` \| `user.activated` \| `company.approved` \| `company.rejected` \| `posting.removed` |
 | targetType | string | ✔ | `user` \| `company` \| `posting` |
 | targetId | string | ✔ | |
-| details | map | | Ör. `{ "oldRole": "student", "newRole": "career_center" }` |
+| details | map | | Ör. `{ "userName": "Ece Su", "oldRole": "student", "newRole": "career_center" }`. Hedefin adı da yazılır (`userName`, `companyName`, `postingTitle`) |
 | createdAt | timestamp | ✔ | |
 
 ### 3.23 `app_settings`
@@ -423,7 +423,9 @@ erDiagram
 | Okunmamış sayısı | where `userId ==`, `isRead == false` (count) | userId, isRead |
 | Mülakatlarım | `interviews` where `studentId ==` orderBy `scheduledAt` | studentId ASC, scheduledAt ASC |
 | Onay bekleyen şirketler | `companies` where `status == pending` orderBy `createdAt` | status ASC, createdAt ASC |
-| Kullanıcı yönetimi | `users` where `role ==` orderBy `createdAt desc` | role ASC, createdAt DESC |
+| Kullanıcı yönetimi | `users` + opsiyonel `role ==`, orderBy `createdAt desc` | role ASC, createdAt DESC |
+| Kullanıcı arama | `users` where `email` önek aralığı + opsiyonel `role ==`, orderBy `email` | role ASC, email ASC |
+| İşlem kayıtları | `audit_logs` + opsiyonel `action ==`, orderBy `createdAt desc` | action ASC, createdAt DESC |
 
 İndeksler `firestore.indexes.json` dosyasında tutulur ve `firebase deploy --only firestore:indexes` ile yüklenir.
 

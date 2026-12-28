@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/widgets/app_tag.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/utils/app_date_format.dart';
@@ -9,7 +10,6 @@ import '../../../../core/widgets/info_row.dart';
 import '../../../../core/widgets/initials_avatar.dart';
 import '../../../../core/widgets/status_chip.dart';
 import '../../domain/entities/posting.dart';
-import 'posting_tag.dart';
 
 /// S07'nin içeriği: başlık, şirket, kontenjan, son tarih, açıklama ve yetenekler (FR-POST-06).
 class PostingDetails extends StatelessWidget {
@@ -107,7 +107,7 @@ class PostingDetails extends StatelessWidget {
             child: Wrap(
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.sm,
-              children: [for (final skill in info.skillNames) PostingTag(label: skill)],
+              children: [for (final skill in info.skillNames) AppTag(label: skill)],
             ),
           ),
       ],

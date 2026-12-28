@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_spacing.dart';
+import '../constants/app_spacing.dart';
 
-/// İkonlu küçük mavi etiket (ör. şehir, çalışma şekli, yetenek).
-class PostingTag extends StatelessWidget {
-  const PostingTag({super.key, required this.label, this.icon});
+/// İkonlu küçük mavi etiket (ör. şehir, çalışma şekli, kullanıcı rolü).
+class AppTag extends StatelessWidget {
+  const AppTag({super.key, required this.label, this.icon});
 
   final String label;
   final IconData? icon;
@@ -28,7 +28,10 @@ class PostingTag extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w600),
+              style: Theme.of(context)
+                  .textTheme
+                  .labelMedium
+                  ?.copyWith(color: scheme.onPrimaryContainer, fontWeight: FontWeight.w600),
             ),
           ),
         ],
