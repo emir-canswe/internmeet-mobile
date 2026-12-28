@@ -51,7 +51,7 @@ class SettingsScreen extends ConsumerWidget {
       title: 'Ayarlar',
       showNavigation: false,
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.screen),
+        padding: AppScaffold.pagePaddingOf(context),
         children: [
           if (user != null) _ProfileCard(user: user),
           const _SectionTitle('Görünüm'),

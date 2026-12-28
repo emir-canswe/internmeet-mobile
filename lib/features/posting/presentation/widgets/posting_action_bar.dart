@@ -52,6 +52,9 @@ class PostingActionBar extends ConsumerWidget {
         ),
       _ => null,
     };
-    return buttons == null ? const SizedBox.shrink() : BottomActionBar(child: buttons);
+    // Buton yokken de telefonun gezinme çubuğuna yer bırakılır.
+    return buttons == null
+        ? const SafeArea(top: false, child: SizedBox.shrink())
+        : BottomActionBar(child: buttons);
   }
 }

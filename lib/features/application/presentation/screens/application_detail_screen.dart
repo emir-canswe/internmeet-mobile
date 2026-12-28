@@ -41,7 +41,9 @@ class ApplicationDetailScreen extends ConsumerWidget {
           children: [
             Expanded(child: _Content(detail, interviews: interviewsBuilder(detail.application))),
             if (ApplicationStatusPolicy.canStudentWithdraw(detail.application.status))
-              BottomActionBar(child: _WithdrawButton(detail.application)),
+              BottomActionBar(child: _WithdrawButton(detail.application))
+            else
+              const SafeArea(top: false, child: SizedBox.shrink()), // gezinme çubuğunun payı
           ],
         ),
       ),

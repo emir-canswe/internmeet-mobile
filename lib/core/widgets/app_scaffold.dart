@@ -38,6 +38,11 @@ class AppScaffold extends ConsumerWidget {
   /// Ana sayfada başlık yerine mavi zemin üzerinde logo ve uygulama adı görünür.
   final bool isHome;
 
+  /// Alt menüsü olmayan kaydırılan sayfaların boşluğu; son satır telefonun gezinme çubuğunun altında kalmaz.
+  static EdgeInsets pagePaddingOf(BuildContext context) =>
+      EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.screen, AppSpacing.screen,
+          AppSpacing.screen + MediaQuery.paddingOf(context).bottom);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);

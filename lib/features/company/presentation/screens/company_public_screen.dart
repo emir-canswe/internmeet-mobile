@@ -28,7 +28,7 @@ class CompanyPublicScreen extends ConsumerWidget {
         value: ref.watch(companyByIdProvider(companyId)),
         onRetry: () => ref.invalidate(companyByIdProvider(companyId)),
         data: (company) => SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.screen),
+          padding: AppScaffold.pagePaddingOf(context),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: Breakpoints.medium),

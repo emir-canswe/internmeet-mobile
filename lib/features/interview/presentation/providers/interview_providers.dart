@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_role.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/session/session.dart';
+import '../../../../core/utils/provider_cache.dart';
 import '../../domain/entities/interview.dart';
 import '../../domain/repositories/interview_repository.dart';
 import '../../domain/usecases/cancel_interview_use_case.dart';
@@ -29,7 +30,7 @@ Duration? _noRetry(int retryCount, Object error) => null;
 final myInterviewsProvider = StreamProvider.autoDispose<List<Interview>>((ref) {
   final session = ref.watch(sessionProvider);
   if (session.role != AppRole.student) return Stream.value(const []);
-  return ref.watch(watchMyInterviewsUseCaseProvider)(session.userId!);
+  return ref.cached(ref.watch(watchMyInterviewsUseCaseProvider)(session.userId!));
 }, retry: _noRetry);
 
 /// Bir başvurunun mülakatları, canlı (S12, S19).

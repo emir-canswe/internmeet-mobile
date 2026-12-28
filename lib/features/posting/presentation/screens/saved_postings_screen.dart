@@ -72,7 +72,7 @@ class _SavedPostingsScreenState extends ConsumerState<SavedPostingsScreen> {
           onAction: () => context.go(AppRoutes.postings),
         ),
         data: (postings) => ListView.separated(
-          padding: const EdgeInsets.all(AppSpacing.screen),
+          padding: AppScaffold.pagePaddingOf(context),
           itemCount: postings.length,
           separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
           itemBuilder: (_, index) => _SavedPostingCard(posting: postings[index], onRemove: _remove),

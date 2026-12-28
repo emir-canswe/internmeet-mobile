@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/utils/provider_cache.dart';
 import '../../../auth/presentation/providers/current_user_provider.dart';
 import '../../domain/entities/posting.dart';
 import '../../domain/usecases/change_posting_status_use_case.dart';
@@ -47,5 +48,5 @@ final companyPublishedPostingsProvider =
 final myPostingsProvider = StreamProvider.autoDispose<List<Posting>>((ref) {
   final companyId = ref.watch(currentUserProvider.select((user) => user.value?.companyId));
   if (companyId == null) return Stream.value(const []);
-  return ref.watch(watchCompanyPostingsUseCaseProvider)(companyId);
+  return ref.cached(ref.watch(watchCompanyPostingsUseCaseProvider)(companyId));
 }, retry: noRetry);

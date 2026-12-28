@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_role.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/session/session.dart';
+import '../../../../core/utils/provider_cache.dart';
 import '../../domain/entities/saved_posting.dart';
 import '../../domain/usecases/toggle_saved_posting_use_case.dart';
 import 'posting_providers.dart';
@@ -11,7 +12,7 @@ import 'posting_providers.dart';
 final savedPostingsProvider = StreamProvider.autoDispose<List<SavedPosting>>((ref) {
   final session = ref.watch(sessionProvider);
   if (session.role != AppRole.student) return Stream.value(const []);
-  return ref.watch(watchSavedPostingsUseCaseProvider)(session.userId!);
+  return ref.cached(ref.watch(watchSavedPostingsUseCaseProvider)(session.userId!));
 }, retry: noRetry);
 
 /// İlan kayıtlı mı? Liste henüz okunmadıysa null.

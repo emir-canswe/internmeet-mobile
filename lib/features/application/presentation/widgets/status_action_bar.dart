@@ -24,7 +24,10 @@ class StatusActionBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (ApplicationStatusPolicy.isFinal(application.status)) return const SizedBox.shrink();
+    // Buton yokken de telefonun gezinme çubuğuna yer bırakılır.
+    if (ApplicationStatusPolicy.isFinal(application.status)) {
+      return const SafeArea(top: false, child: SizedBox.shrink());
+    }
     bool can(ApplicationStatus to) => ApplicationStatusPolicy.canCompanyChange(application.status, to);
 
     final isLoading = ref.watch(applicationActionControllerProvider).isLoading;

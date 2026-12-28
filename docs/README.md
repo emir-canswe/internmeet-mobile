@@ -302,10 +302,17 @@ görüyordu (`lib/core/data/optional_document_stream.dart`). Sonuçlar: [07-test
 **8. Demo veri hazırladık.** Yükleme script'ine `--demo` seçeneği ekledik: demo şirket hesabını, onaylı şirketi ve 5 ilanı
 oluşturuyor (`tool/seed/demo_company.dart`, `demo_data.json`). Emulator'de denendi, canlı projeye henüz yüklenmedi.
 
-**Kalan:** Son sürüm telefona kuruldu ve açıldı; akışlar canlı Firebase projesinde **henüz denenmedi**. Uçtan uca testler bilgisayarda, Chrome'da ve Firebase
+**9. Kasmayı ve kaydet butonunu düzelttik.** Telefonda kasma ve uzun formlarda butonun altta kalması fark edildi.
+- `provider_cache.dart` (`lib/core/utils/`): ana sekmelerin verisi oturum boyunca hazır duruyor, sekme değişince yeniden
+  beklenmiyor; oturum değişince siliniyor
+- `form_page_layout.dart`: kaydet butonu altta sabit, klavye açıkken de görünüyor; hatada ilk hatalı alana kaydırılıyor
+- Alt menüsü olmayan sayfalarda son satır telefonun gezinme çubuğunun altında kalmıyor
+- Telefona debug yerine release sürümü kurulacak: APK 170 MB'tan 21 MB'a düştü. Bu sürüm telefonda **henüz denenmedi**
+
+**Kalan:** 9. maddeden önceki sürüm telefona kuruldu ve açıldı; akışlar canlı Firebase projesinde **henüz denenmedi**. Uçtan uca testler bilgisayarda, Chrome'da ve Firebase
 emulator'ünde çalıştırıldı.
 
-**Test durumu:** 415 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti, kod analizi hatasız.
+**Test durumu:** 421 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti, kod analizi hatasız.
 
 ---
 

@@ -6,6 +6,7 @@ import '../errors/failure.dart';
 import 'app_button.dart';
 import 'app_card.dart';
 import 'app_snack_bar.dart';
+import 'bottom_action_bar.dart';
 import 'confirm_dialog.dart';
 
 /// Formun ikinci kaydetme seçeneği (ör. "Taslak kaydet").
@@ -49,18 +50,27 @@ class FormPageLayout extends StatefulWidget {
 
 class _FormPageLayoutState extends State<FormPageLayout> {
   final _formKey = GlobalKey<FormState>();
+  final _barKey = GlobalKey();
   bool _isDirty = false;
 
+  /// Hata mesajı sabit butonun üstünü kapatmasın.
+  void _showError(String message) =>
+      showAppSnackBar(context, message, isError: true, bottomInset: _barKey.currentContext?.size?.height ?? 0);
+
   Future<void> _save(Future<Failure?> Function() onSave, String successMessage) async {
-    if (!_formKey.currentState!.validate()) {
-      showAppSnackBar(context, 'Lütfen işaretli alanları düzeltin.', isError: true);
+    final invalidFields = _formKey.currentState!.validateGranularly();
+    if (invalidFields.isNotEmpty) {
+      _showError('Lütfen işaretli alanları düzeltin.');
+      // Hatalı alan ekranın dışında kalmış olabilir; ilkine kaydırılır.
+      Scrollable.ensureVisible(invalidFields.first.context,
+          alignment: 0.1, duration: const Duration(milliseconds: 300));
       return;
     }
     FocusScope.of(context).unfocus();
     final failure = await onSave();
     if (!mounted) return;
-    showAppSnackBar(context, failure?.message ?? successMessage, isError: failure != null);
-    if (failure != null) return;
+    if (failure != null) return _showError(failure.message);
+    showAppSnackBar(context, successMessage);
     setState(() => _isDirty = false);
     widget.onSaved();
   }
@@ -88,40 +98,57 @@ class _FormPageLayoutState extends State<FormPageLayout> {
         onChanged: () {
           if (!_isDirty) setState(() => _isDirty = true);
         },
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.screen),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: Breakpoints.medium),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSpacing.lg,
-                children: [
-                  AppCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppSpacing.lg,
-                      children: widget.fieldsBuilder(!widget.isLoading),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.screen),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: Breakpoints.medium),
+                    child: AppCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: AppSpacing.lg,
+                        children: widget.fieldsBuilder(!widget.isLoading),
+                      ),
                     ),
                   ),
-                  AppButton(
-                    label: widget.submitLabel,
-                    isLoading: widget.isLoading,
-                    // Değerler basıldığı anda alınır; kayıt sırasında veri yenilenip değişebilir.
-                    onPressed: widget.isSubmitEnabled ? () => _save(widget.onSave, widget.successMessage) : null,
-                  ),
-                  if (widget.secondaryAction case final action?)
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                      onPressed: widget.isLoading ? null : () => _save(action.onSave, action.successMessage),
-                      child: Text(action.label),
-                    ),
-                ],
+                ),
               ),
             ),
-          ),
+            // Form uzun olsa da, klavye açık olsa da kaydet butonu hep görünür.
+            BottomActionBar(key: _barKey, child: _buildButtons()),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildButtons() {
+    final submit = AppButton(
+      label: widget.submitLabel,
+      isLoading: widget.isLoading,
+      // Değerler basıldığı anda alınır; kayıt sırasında veri yenilenip değişebilir.
+      onPressed: widget.isSubmitEnabled ? () => _save(widget.onSave, widget.successMessage) : null,
+    );
+    final action = widget.secondaryAction;
+    if (action == null) return submit;
+    return Row(
+      spacing: AppSpacing.md,
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            ),
+            onPressed: widget.isLoading ? null : () => _save(action.onSave, action.successMessage),
+            child: Text(action.label, textAlign: TextAlign.center),
+          ),
+        ),
+        Expanded(child: submit),
+      ],
     );
   }
 }

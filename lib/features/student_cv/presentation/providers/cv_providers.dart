@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/session/session.dart';
+import '../../../../core/utils/provider_cache.dart';
 import '../../domain/entities/student_cv.dart';
 import '../../domain/usecases/delete_cv_item_use_case.dart';
 import '../../domain/usecases/get_student_cv_use_case.dart';
@@ -16,9 +17,9 @@ final savePersonalInfoUseCaseProvider = Provider<SavePersonalInfoUseCase>((ref) 
 final saveCvItemUseCaseProvider = Provider<SaveCvItemUseCase>((ref) => sl());
 final deleteCvItemUseCaseProvider = Provider<DeleteCvItemUseCase>((ref) => sl());
 
-/// Giriş yapan öğrencinin CV'si, canlı. Ekran kapanınca dinleme de biter.
+/// Giriş yapan öğrencinin CV'si, canlı.
 final myCvProvider = StreamProvider.autoDispose<StudentCv>((ref) {
   final studentId = ref.watch(sessionProvider.select((session) => session.userId));
   if (studentId == null) return const Stream.empty();
-  return ref.watch(watchMyCvUseCaseProvider)(studentId);
+  return ref.cached(ref.watch(watchMyCvUseCaseProvider)(studentId));
 }, retry: (_, _) => null); // hata olursa kullanıcı "Tekrar dene"ye basar

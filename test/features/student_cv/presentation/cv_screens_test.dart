@@ -132,6 +132,8 @@ void main() {
 
     await tap(tester, find.widgetWithText(FilledButton, 'Ekle').first);
     expect(find.text('Eğitim Ekle'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5)); // önceki sayfanın mesajı kapansın, butonun önünde durmasın
+    await tester.pumpAndSettle();
     await tester.enterText(field('Okul adı'), 'ODTÜ');
     await tester.enterText(field('Bölüm'), 'Bilgisayar Mühendisliği');
     await pickFromDropdown(tester, 'Derece', 'Lisans');

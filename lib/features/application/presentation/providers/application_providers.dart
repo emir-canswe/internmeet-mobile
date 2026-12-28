@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_role.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/session/session.dart';
+import '../../../../core/utils/provider_cache.dart';
 import '../../../auth/presentation/providers/current_user_provider.dart';
 import '../../../student_cv/domain/entities/student_cv.dart';
 import '../../../student_cv/presentation/providers/cv_providers.dart';
@@ -30,7 +31,7 @@ Duration? _noRetry(int retryCount, Object error) => null;
 final myApplicationsProvider = StreamProvider.autoDispose<List<Application>>((ref) {
   final session = ref.watch(sessionProvider);
   if (session.role != AppRole.student) return Stream.value(const []);
-  return ref.watch(watchMyApplicationsUseCaseProvider)(session.userId!);
+  return ref.cached(ref.watch(watchMyApplicationsUseCaseProvider)(session.userId!));
 }, retry: _noRetry);
 
 /// Başvuru ve durum geçmişi, canlı (S12, S19).
@@ -62,9 +63,9 @@ final companyApplicationsProvider =
     StreamProvider.autoDispose.family<List<Application>, String?>((ref, postingId) {
   final companyId = ref.watch(currentUserProvider.select((user) => user.value?.companyId));
   if (companyId == null) return Stream.value(const []);
-  return ref.watch(watchCompanyApplicationsUseCaseProvider)(
+  return ref.cached(ref.watch(watchCompanyApplicationsUseCaseProvider)(
     companyId,
     postingId: postingId,
     limit: ref.watch(companyApplicationsLimitProvider(postingId)),
-  );
+  ));
 }, retry: _noRetry);

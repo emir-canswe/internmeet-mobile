@@ -121,6 +121,8 @@ void main() {
     await tap(tester, find.text('Mülakata çağır'));
     expect(applications.applications.single.status, ApplicationStatus.interview);
     expect(find.text('Mülakat Planla'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5)); // önceki sayfanın mesajı kapansın, butonun önünde durmasın
+    await tester.pumpAndSettle();
 
     await tap(tester, find.text('Mülakatı planla'));
     expect(find.text('Mülakat tarihini seçin.'), findsOneWidget);

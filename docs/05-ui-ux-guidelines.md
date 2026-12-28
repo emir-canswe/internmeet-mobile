@@ -75,7 +75,7 @@ Durum → renk/etiket eşlemesi tek yerde tutulur: `core/widgets/status_chip.dar
 | `AppTextField` | Etiket, hata mesajı, şifre göster/gizle desteği olan form alanı |
 | `AppDateField` | Dokununca Türkçe takvim açan tarih alanı |
 | `AppDropdownField<T>` | Az seçenekli açılır liste (ör. sınıf, dil seviyesi) |
-| `FormPageLayout` | Tam sayfa form düzeni: doğrulama, kaydet butonu, isteğe bağlı ikinci buton ("Taslak kaydet"), "kaydedilmedi" uyarısı |
+| `FormPageLayout` | Tam sayfa form düzeni: doğrulama, altta sabit kaydet butonu, isteğe bağlı ikinci buton ("Taslak kaydet"), "kaydedilmedi" uyarısı |
 | `InfoRow` | Etiket–değer satırı |
 | `AppButton` | `isLoading` durumunda spinner gösteren, çift tıklamayı engelleyen buton |
 | `StatusChip` | Durum etiketi (§2.2) |
@@ -113,6 +113,8 @@ Veri gösteren **her ekran** dört durumu ele alır:
 - Gönder butonu form geçersizken pasif değil, basıldığında hataları gösterir.
 - Kaydedilmemiş değişiklik varken geri basılırsa "Değişiklikler kaydedilmedi. Çıkılsın mı?" diyaloğu.
 - Klavye açıkken form kaydırılabilir; "İleri" tuşu sonraki alana geçer.
+- Tam sayfa formlarda kaydet butonu altta sabittir; form uzun olsa da klavye açık olsa da görünür.
+- Hata varsa form ilk hatalı alana kendiliğinden kaydırılır.
 
 ---
 

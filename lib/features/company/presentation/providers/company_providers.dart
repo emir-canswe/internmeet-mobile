@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/utils/provider_cache.dart';
 import '../../../auth/presentation/providers/current_user_provider.dart';
 import '../../domain/entities/company.dart';
 import '../../domain/entities/company_status.dart';
@@ -28,7 +29,7 @@ Duration? _noRetry(int retryCount, Object error) => null;
 final myCompanyProvider = StreamProvider.autoDispose<Company?>((ref) {
   final companyId = ref.watch(currentUserProvider.select((user) => user.value?.companyId));
   if (companyId == null) return Stream.value(null);
-  return ref.watch(watchMyCompanyUseCaseProvider)(companyId);
+  return ref.cached(ref.watch(watchMyCompanyUseCaseProvider)(companyId));
 }, retry: _noRetry);
 
 /// Herkese açık şirket sayfasının verisi.

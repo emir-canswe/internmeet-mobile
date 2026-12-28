@@ -6,7 +6,7 @@
 
 | Test türü | Sayı | Sonuç | Nasıl çalıştırılır |
 |---|---|---|---|
-| Birim ve ekran testleri | 415 | Hepsi geçti | `flutter test` |
+| Birim ve ekran testleri | 421 | Hepsi geçti | `flutter test` |
 | Güvenlik kuralı testleri | 65 (`06` §7'deki 20 senaryonun 20'si dahil) | Hepsi geçti | `test/rules/README.md` |
 | Uçtan uca senaryolar | 5 | Hepsi geçti (tarayıcıda, bkz. §2) | Ana `README.md` |
 | Kod analizi | – | Hatasız | `dart analyze` |

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/session/session.dart';
+import '../../../../core/utils/provider_cache.dart';
 import '../../domain/entities/app_notification.dart';
 import '../../domain/usecases/delete_notification_use_case.dart';
 import '../../domain/usecases/mark_all_notifications_as_read_use_case.dart';
@@ -36,7 +37,8 @@ class NotificationsLimit extends Notifier<int> {
 final myNotificationsProvider = StreamProvider.autoDispose<List<AppNotification>>((ref) {
   final userId = ref.watch(sessionProvider.select((session) => session.userId));
   if (userId == null) return Stream.value(const []);
-  return ref.watch(watchMyNotificationsUseCaseProvider)(userId, limit: ref.watch(notificationsLimitProvider));
+  return ref.cached(
+      ref.watch(watchMyNotificationsUseCaseProvider)(userId, limit: ref.watch(notificationsLimitProvider)));
 }, retry: _noRetry);
 
 final _unreadCountStreamProvider = StreamProvider<int>((ref) {

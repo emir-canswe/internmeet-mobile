@@ -62,7 +62,7 @@ class _InterviewList extends StatelessWidget {
   Widget build(BuildContext context) {
     if (interviews.isEmpty) return empty;
     return ListView.separated(
-      padding: const EdgeInsets.all(AppSpacing.screen),
+      padding: AppScaffold.pagePaddingOf(context),
       itemCount: interviews.length,
       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
       itemBuilder: (context, index) => InterviewCard(

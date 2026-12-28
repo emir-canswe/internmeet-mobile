@@ -45,6 +45,8 @@ Ayrıntılı gereksinimler, mimari ve veritabanı tasarımı `docs/` klasöründ
 flutter pub get
 flutterfire configure   # kendi Firebase projenle bağla (yapılandırma dosyaları repoda yok)
 flutter run
+# Sunum ve gerçek kullanım için hızlı sürüm (debug sürümü telefonda kasar):
+flutter build apk --release --target-platform android-arm64
 ```
 
 Testler:
