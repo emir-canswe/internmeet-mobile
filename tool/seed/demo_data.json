@@ -1,0 +1,50 @@
+{
+  "ownerName": "Demo Yetkili",
+  "ownerTitle": "İnsan Kaynakları Uzmanı",
+  "company": {
+    "name": "Demo Yazılım A.Ş.",
+    "taxNumber": "1234567890",
+    "sectorId": "sec_software",
+    "cityId": "34",
+    "address": "Örnek Mahallesi, Demo Sokak No: 1, İstanbul",
+    "employeeCount": "11-50",
+    "description": "Sunum için oluşturulmuş örnek şirkettir. Mobil ve web uygulamaları geliştirir."
+  },
+  "postings": {
+    "demo_posting_1": {
+      "title": "Flutter Mobil Uygulama Stajyeri",
+      "description": "Mobil ekibimizle birlikte Flutter uygulamaları geliştireceksin. Yeni ekranlar yazacak, Firebase bağlantılarında görev alacak ve kod incelemelerine katılacaksın.",
+      "sectorId": "sec_software", "cityId": "34", "workMode": "hybrid", "internshipType": "mandatory",
+      "durationWeeks": 8, "quota": 3, "deadlineInDays": 30,
+      "requiredSkillIds": ["skill_flutter", "skill_dart", "skill_firebase", "skill_git"]
+    },
+    "demo_posting_2": {
+      "title": "Backend Geliştirme Stajyeri",
+      "description": "Spring Boot ile REST servisleri geliştiren ekibimize destek olacaksın. Veritabanı sorguları yazacak, servisleri test edecek ve dokümantasyona katkı vereceksin.",
+      "sectorId": "sec_software", "cityId": "06", "workMode": "onsite", "internshipType": "mandatory",
+      "durationWeeks": 10, "quota": 2, "deadlineInDays": 45,
+      "requiredSkillIds": ["skill_java", "skill_spring", "skill_sql", "skill_rest_api"]
+    },
+    "demo_posting_3": {
+      "title": "Veri Analizi Stajyeri",
+      "description": "Kullanım verilerini inceleyip raporlar hazırlayacaksın. Python ve SQL ile veri temizleyecek, sonuçları grafiklerle ekibe sunacaksın.",
+      "sectorId": "sec_finance", "cityId": "35", "workMode": "remote", "internshipType": "voluntary",
+      "durationWeeks": 6, "quota": 2, "deadlineInDays": 40,
+      "requiredSkillIds": ["skill_python", "skill_sql", "skill_data_analysis"]
+    },
+    "demo_posting_4": {
+      "title": "UI/UX Tasarım Stajyeri",
+      "description": "Mobil uygulamalarımızın ekranlarını Figma'da tasarlayacaksın. Kullanıcı görüşmelerine katılacak ve tasarımları geliştirme ekibiyle birlikte iyileştireceksin.",
+      "sectorId": "sec_software", "cityId": "34", "workMode": "remote", "internshipType": "voluntary",
+      "durationWeeks": 8, "quota": 1, "deadlineInDays": 25,
+      "requiredSkillIds": ["skill_figma", "skill_communication"]
+    },
+    "demo_posting_5": {
+      "title": "Yazılım Test Stajyeri",
+      "description": "Sağlık alanındaki uygulamalarımızın test senaryolarını yazıp uygulayacaksın. Bulduğun hataları kayıt altına alacak ve düzeltmeleri takip edeceksin.",
+      "sectorId": "sec_health", "cityId": "16", "workMode": "hybrid", "internshipType": "mandatory",
+      "durationWeeks": 5, "quota": 2, "deadlineInDays": 35,
+      "requiredSkillIds": ["skill_postman", "skill_jira", "skill_analytical"]
+    }
+  }
+}

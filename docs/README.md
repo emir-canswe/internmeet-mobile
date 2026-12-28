@@ -299,10 +299,13 @@ açıyor. Panel yine hesabın rolüne göre açılıyor. Giriş, açılış, ana
 ekranlarla denedik (`integration_test/`). Bir hata bulup düzelttik: CV'si boş öğrenci yanlışlıkla "internet yok" mesajı
 görüyordu (`lib/core/data/optional_document_stream.dart`). Sonuçlar: [07-test-report.md](07-test-report.md).
 
-**Kalan:** Canlı Firebase projesinde ve telefonda **henüz denenmedi**. Uçtan uca testler bilgisayarda, Chrome'da ve Firebase
-emulator'ünde çalıştırıldı. Uygulama derlendi, bu sürüm telefona kurulmadı.
+**8. Demo veri hazırladık.** Yükleme script'ine `--demo` seçeneği ekledik: demo şirket hesabını, onaylı şirketi ve 5 ilanı
+oluşturuyor (`tool/seed/demo_company.dart`, `demo_data.json`). Emulator'de denendi, canlı projeye henüz yüklenmedi.
 
-**Test durumu:** 413 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti, kod analizi hatasız.
+**Kalan:** Son sürüm telefona kuruldu ve açıldı; akışlar canlı Firebase projesinde **henüz denenmedi**. Uçtan uca testler bilgisayarda, Chrome'da ve Firebase
+emulator'ünde çalıştırıldı.
+
+**Test durumu:** 415 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti, kod analizi hatasız.
 
 ---
 

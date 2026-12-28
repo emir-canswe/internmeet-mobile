@@ -440,3 +440,4 @@ Uygulama ilk kurulumda aşağıdaki verilerle doldurulur:
 - `universities`: örnek üniversiteler
 - `skills`: ~40 yetenek
 - İlk `admin` kullanıcısı (Firebase Console'dan `role: admin` atanarak)
+- İsteğe bağlı (`--demo`): demo şirket hesabı, onaylı "Demo Yazılım A.Ş." ve yayında 5 ilan (`tool/seed/demo_data.json`)

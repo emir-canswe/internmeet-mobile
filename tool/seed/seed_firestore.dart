@@ -9,6 +9,9 @@
 //        dart run tool/seed/seed_firestore.dart
 //      E-posta ve şifre sorulur. Şifre ekranda görünmez, hiçbir yere kaydedilmez.
 //
+// `--demo` eklenirse bir demo şirket hesabı, onaylı şirket ve yayında ilanlar da oluşturulur (demo_company.dart).
+// Demo hesabının şifresi çalışırken sorulur; repoya yazılmaz.
+//
 // Kayıtlar sabit ID'lerle ve "merge" ile yazılır: script tekrar çalıştırılınca kayıtlar çoğalmaz (SYS-R6).
 // DİKKAT: Tekrar çalıştırmak, adminin bu kayıtlarda yaptığı değişiklikleri başlangıç değerine döndürür.
 //
@@ -17,6 +20,10 @@
 // oturumuyla gider, yani güvenlik kuralları burada da geçerlidir (Admin SDK kullanılmaz).
 import 'dart:convert';
 import 'dart:io';
+
+import 'package:internmeet_mobile/core/utils/search_keyword_builder.dart';
+
+part 'demo_company.dart';
 
 const _seedPath = 'tool/seed/seed_data.json';
 const _googleServicesPath = 'android/app/google-services.json';
@@ -32,9 +39,9 @@ const _collections = {
 };
 
 Future<void> main(List<String> args) async {
-  final unknown = args.where((a) => a != '--emulator');
+  final unknown = args.where((a) => a != '--emulator' && a != '--demo');
   if (unknown.isNotEmpty) {
-    stderr.writeln('Bilinmeyen parametre: ${unknown.join(' ')}. Yalnızca --emulator kullanılabilir.');
+    stderr.writeln('Bilinmeyen parametre: ${unknown.join(' ')}. Kullanılabilenler: --emulator, --demo.');
     exitCode = 64;
     return;
   }
@@ -57,6 +64,7 @@ Future<void> main(List<String> args) async {
       await client.upsertAll(collection, docs, hasUpdatedAt: hasUpdatedAt);
       stdout.writeln('  ${collection.padRight(13)} ${docs.length} kayıt yazıldı');
     }
+    if (args.contains('--demo')) await seedDemoCompany(target, admin: client, lookups: seed);
     stdout.writeln('Tamamlandı.');
   } on SeedException catch (e) {
     stderr.writeln('Hata: ${e.message}');
@@ -218,6 +226,12 @@ class SeedClient {
     ], token: 'owner', what: 'users');
   }
 
+  /// Kayıt yoksa ya da okuma izni yoksa null.
+  Future<Map<String, dynamic>?> _fieldsOf(String path) async {
+    final res = await _send('GET', '${_target.firestoreBase}/${_target.documentsPath}/$path', token: _idToken);
+    return res.status == 200 ? res.body['fields'] as Map<String, dynamic>? : null;
+  }
+
   Future<void> _commit(List<Map<String, dynamic>> writes, {required String token, required String what}) async {
     final res = await _send(
       'POST',
@@ -252,6 +266,10 @@ Map<String, dynamic> toFirestoreValue(Object? value) => switch (value) {
       final int v => {'integerValue': '$v'},
       final double v => {'doubleValue': v},
       final String v => {'stringValue': v},
+      final DateTime v => {'timestampValue': v.toUtc().toIso8601String()},
+      final Map<String, Object?> v => {
+          'mapValue': {'fields': v.map((key, value) => MapEntry(key, toFirestoreValue(value)))},
+        },
       final List<dynamic> v => {
           'arrayValue': {'values': v.map(toFirestoreValue).toList()},
         },

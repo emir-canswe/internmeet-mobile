@@ -68,8 +68,11 @@ Sonraki adminleri ilk admin, uygulamadaki kullanıcı yönetimi ekranından atar
 
 ```bash
 dart run tool/seed/seed_firestore.dart             # gerçek proje, admin e-posta ve şifresini sorar
+dart run tool/seed/seed_firestore.dart --demo      # ayrıca demo şirket hesabı ve 5 yayında ilan
 dart run tool/seed/seed_firestore.dart --emulator  # deneme, emulator açık olmalı
 ```
+
+Demo şirketin e-postası `demo.sirket@example.com`; şifresini script sorar, repoya yazılmaz.
 
 Güvenlik kuralı testleri: [test/rules/README.md](test/rules/README.md)
 
