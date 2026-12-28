@@ -96,25 +96,25 @@ class _LookupListTabState<T extends LookupItem> extends ConsumerState<LookupList
       padding: EdgeInsets.zero,
       onTap: onEdit == null ? null : () => onEdit(item),
       child: ListTile(
-      contentPadding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.xs),
-      title: Text(
-        item.name,
-        style: TextStyle(fontWeight: FontWeight.w600, color: item.isActive ? null : scheme.onSurfaceVariant),
-      ),
-      subtitle: subtitle.isEmpty ? null : Text(subtitle),
-      trailing: onEdit == null
-          ? null
-          : PopupMenuButton<void Function()>(
-              tooltip: '${item.name} işlemleri',
-              onSelected: (action) => action(),
-              itemBuilder: (_) => [
-                PopupMenuItem(value: () => onEdit(item), child: const Text('Düzenle')),
-                PopupMenuItem(
-                  value: () => _setActive(item, !item.isActive),
-                  child: Text(item.isActive ? 'Pasifleştir' : 'Aktifleştir'),
-                ),
-              ],
-            ),
+        contentPadding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.xs),
+        title: Text(
+          item.name,
+          style: TextStyle(fontWeight: FontWeight.w600, color: item.isActive ? null : scheme.onSurfaceVariant),
+        ),
+        subtitle: subtitle.isEmpty ? null : Text(subtitle),
+        trailing: onEdit == null
+            ? null
+            : PopupMenuButton<void Function()>(
+                tooltip: '${item.name} işlemleri',
+                onSelected: (action) => action(),
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: () => onEdit(item), child: const Text('Düzenle')),
+                  PopupMenuItem(
+                    value: () => _setActive(item, !item.isActive),
+                    child: Text(item.isActive ? 'Pasifleştir' : 'Aktifleştir'),
+                  ),
+                ],
+              ),
       ),
     );
   }

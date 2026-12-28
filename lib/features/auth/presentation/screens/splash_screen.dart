@@ -22,24 +22,24 @@ class SplashScreen extends StatelessWidget {
           child: HeaderBackdrop(
             child: Center(
               child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const AppLogo(size: 96),
-                const SizedBox(height: AppSpacing.xl),
-                Text(
-                  'InternMeet',
-                  style: text.headlineLarge?.copyWith(color: brand.onHeader, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  'Stajını bul, geleceğine başla',
-                  style: text.bodyLarge?.copyWith(color: brand.onHeader.withValues(alpha: 0.88)),
-                ),
-                const SizedBox(height: AppSpacing.xxl),
-                CircularProgressIndicator(color: brand.onHeader, strokeWidth: 3),
-              ],
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const AppLogo(size: 96),
+                  const SizedBox(height: AppSpacing.xl),
+                  Text(
+                    'InternMeet',
+                    style: text.headlineLarge?.copyWith(color: brand.onHeader, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    'Stajını bul, geleceğine başla',
+                    style: text.bodyLarge?.copyWith(color: brand.onHeader.withValues(alpha: 0.88)),
+                  ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  CircularProgressIndicator(color: brand.onHeader, strokeWidth: 3),
+                ],
+              ),
             ),
-          ),
           ),
         ),
       ),

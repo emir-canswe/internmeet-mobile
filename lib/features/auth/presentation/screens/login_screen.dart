@@ -73,7 +73,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AppSegmentedControl(
+              AppSegmentedControl<AppRole>(
                 segments: _audiences,
                 selected: _audience,
                 onChanged: isLoading ? null : (value) => setState(() => _audience = value),

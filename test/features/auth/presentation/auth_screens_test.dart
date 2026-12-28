@@ -30,6 +30,9 @@ class _FakeAuthRepository implements AuthRepository {
   final _changes = StreamController<AppUser?>.broadcast();
   AppUser? _user;
   Failure? nextFailure;
+
+  /// Giriş yapan hesabın veritabanındaki rolü.
+  AppRole nextLogin = AppRole.student;
   final calls = <String>[];
 
   void _setUser(AppUser? user) => _changes.add(_user = user);
@@ -46,7 +49,7 @@ class _FakeAuthRepository implements AuthRepository {
   Future<Result<AppUser>> signIn({required String email, required String password}) async {
     calls.add('signIn $email $password');
     if (_fail<AppUser>() case final failure?) return failure;
-    _setUser(user(AppRole.student));
+    _setUser(user(nextLogin));
     return Success(_user!);
   }
 
