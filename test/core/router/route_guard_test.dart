@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:internmeet_mobile/core/constants/app_role.dart';
+import 'package:internmeet_mobile/core/constants/permission.dart';
 import 'package:internmeet_mobile/core/router/app_routes.dart';
 import 'package:internmeet_mobile/core/router/route_guard.dart';
+import 'package:internmeet_mobile/core/services/permission_service.dart';
 import 'package:internmeet_mobile/core/session/session.dart';
 
 /// docs/06 §4 route erişim matrisi. `guard` saf fonksiyon olduğu için ekran açmadan test edilir.
@@ -85,5 +87,48 @@ void main() {
   test('rolü olup userId\'si olmayan oturum misafir sayılır', () {
     const broken = Session(role: AppRole.admin);
     expect(guard(broken, AppRoutes.adminUsers).redirectTo, AppRoutes.login);
+  });
+
+  group('Yetkiye bağlı sayfalar (ROLE-R2)', () {
+    const pages = {
+      AppRole.student: [
+        AppRoutes.cvProfile, '/profile/cv/education', AppRoutes.myApplications, '/applications/a1',
+        AppRoutes.savedPostings, AppRoutes.myInterviews, AppRoutes.notifications, AppRoutes.reports,
+      ],
+      AppRole.company: [
+        AppRoutes.companyProfile, AppRoutes.companyPostings, AppRoutes.postingNew, '/company/postings/p1/edit',
+        AppRoutes.companyApplications, '/company/applicants/a1', AppRoutes.interviewNew, '/company/interviews/i1',
+        AppRoutes.notifications, AppRoutes.reports,
+      ],
+      AppRole.careerCenter: [AppRoutes.companyApprovals, AppRoutes.notifications, AppRoutes.reports],
+      AppRole.admin: [
+        AppRoutes.companyApprovals, AppRoutes.adminUsers, AppRoutes.adminRoles, AppRoutes.adminLookups,
+        AppRoutes.adminAuditLogs, AppRoutes.notifications, AppRoutes.reports,
+      ],
+    };
+
+    test('varsayılan yetkilerle her rol kendi sayfalarının hepsine girer', () {
+      for (final MapEntry(key: role, value: locations) in pages.entries) {
+        for (final location in locations) {
+          final result = guard(loggedIn(role), location, can: DefaultPermissions.of(role).contains);
+          expect(result.redirectTo, isNull, reason: '${role.code} → $location');
+        }
+      }
+    });
+
+    test('yetki kaldırılınca sayfa kapanır; ana sayfa ve ayarlar hep açıktır', () {
+      final student = loggedIn(AppRole.student);
+      bool canNothing(Permission permission) => false;
+      for (final location in pages[AppRole.student]!) {
+        expect(guard(student, location, can: canNothing).denied, isTrue, reason: location);
+      }
+      expect(guard(student, AppRoutes.home, can: canNothing).redirectTo, isNull);
+      expect(guard(student, AppRoutes.settings, can: canNothing).redirectTo, isNull);
+      expect(guard(student, AppRoutes.postings, can: canNothing).redirectTo, isNull); // herkese açık
+    });
+
+    test('fazladan verilen yetki başka rolün sayfasını açmaz', () {
+      expect(guard(loggedIn(AppRole.student), AppRoutes.adminUsers, can: (_) => true).denied, isTrue);
+    });
   });
 }

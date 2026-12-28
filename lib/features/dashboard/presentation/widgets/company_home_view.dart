@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/constants/permission.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/icon_badge.dart';
+import '../../../../core/widgets/role_gate.dart';
 import '../../../../core/widgets/stat_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../company/domain/entities/company.dart';
@@ -118,10 +120,13 @@ class _CompanyStatusCard extends StatelessWidget {
       children: [
         if (company case final company? when !isApproved)
           CompanyStatusBanner(company: company, onResubmit: () => context.push(AppRoutes.companyProfileEdit)),
-        AppButton(
-          label: 'Yeni ilan',
-          icon: Icons.add,
-          onPressed: isApproved ? () => context.push(AppRoutes.postingNew) : null,
+        RoleGate(
+          permission: Permission.postingCreate,
+          child: AppButton(
+            label: 'Yeni ilan',
+            icon: Icons.add,
+            onPressed: isApproved ? () => context.push(AppRoutes.postingNew) : null,
+          ),
         ),
       ],
     );

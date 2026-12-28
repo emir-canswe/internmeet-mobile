@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/breakpoints.dart';
 import '../../../../core/theme/brand_colors.dart';
+import '../../../../core/widgets/header_backdrop.dart';
 import '../../../../core/widgets/initials_avatar.dart';
 import '../../../auth/domain/entities/app_user.dart';
 
@@ -43,9 +44,11 @@ class HomeLayout extends StatelessWidget {
                   colors: [brand.headerStart, brand.headerEnd],
                 ),
               ),
-              child: _constrained(
-                const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.xl),
-                [_Greeting(user: user), ?headerAction],
+              child: HeaderBackdrop(
+                child: _constrained(
+                  const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.xl),
+                  [_Greeting(user: user), ?headerAction],
+                ),
               ),
             ),
             ColoredBox(

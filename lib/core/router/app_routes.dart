@@ -1,4 +1,5 @@
 import '../constants/app_role.dart';
+import '../constants/permission.dart';
 
 /// Tüm route'lar – docs/05 §6 ve docs/06 §4.
 class AppRoutes {
@@ -8,6 +9,9 @@ class AppRoutes {
   static const splash = '/splash';
   static const login = '/login';
   static const register = '/register';
+
+  /// Kayıt ekranı, hesap türü "Şirketim" seçili açılır.
+  static const registerCompany = '$register?tur=sirket';
   static const forgotPassword = '/forgot-password';
   static const postings = '/postings';
   static const postingDetail = '/postings/:id';
@@ -123,4 +127,33 @@ RouteAccess? accessFor(String location) {
     default:
       return null;
   }
+}
+
+/// Sayfanın gerektirdiği yetki; admin yetkiyi rolden kaldırınca sayfa kapanır (ROLE-R2).
+/// null ise yalnızca [accessFor] denetlenir (ör. ana sayfa, ayarlar, herkese açık ilanlar).
+Permission? permissionFor(String location) {
+  final path = Uri.parse(location).path;
+  bool under(String route) => path == route || path.startsWith('$route/');
+  return switch (path) {
+    AppRoutes.postingNew => Permission.postingCreate,
+    AppRoutes.interviewNew => Permission.interviewCreate,
+    AppRoutes.companyPostings => Permission.postingRead,
+    AppRoutes.companyApprovals => Permission.companyApprove,
+    AppRoutes.adminUsers => Permission.userRead,
+    AppRoutes.adminRoles => Permission.roleUpdate,
+    AppRoutes.adminLookups => Permission.lookupUpdate,
+    AppRoutes.adminAuditLogs => Permission.auditRead,
+    AppRoutes.notifications => Permission.notificationRead,
+    AppRoutes.reports => Permission.reportRead,
+    AppRoutes.savedPostings => Permission.savedRead,
+    _ when under(AppRoutes.companyPostings) => Permission.postingUpdate, // ilan düzenleme
+    _ when under(AppRoutes.companyApplications) || under('/company/applicants') => Permission.applicationRead,
+    _ when under('/company/interviews') => Permission.interviewUpdate,
+    _ when under(AppRoutes.companyProfile) => Permission.companyRead,
+    _ when under('/applications') => Permission.applicationRead,
+    _ when under('/interviews') => Permission.interviewRead,
+    AppRoutes.cvProfile => Permission.cvRead,
+    _ when under(AppRoutes.cvProfile) => Permission.cvUpdate, // CV bölüm formu
+    _ => null,
+  };
 }

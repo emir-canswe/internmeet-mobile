@@ -125,6 +125,29 @@ void main() {
   Finder field(String label) => find.widgetWithText(TextFormField, label);
   Finder button(String label) => find.widgetWithText(FilledButton, label);
 
+  group('Şirket girişi (S02)', () {
+    testWidgets('şirket hesabı giriş yapınca şirket ana sayfası açılır', (tester) async {
+      await open(tester, AppRoutes.login);
+      await tapVisible(tester, find.text('Şirket'));
+      expect(find.text('Şirket girişi'), findsOneWidget);
+      repository.nextLogin = AppRole.company;
+      await tester.enterText(field('Şirket yetkilisinin e-postası'), 'ik@test.com');
+      await tester.enterText(field('Şifre'), 'sifre123');
+      await tapVisible(tester, button('Giriş Yap'));
+      expect(path(), AppRoutes.home);
+      expect(find.text('Şirketim'), findsOneWidget); // şirket menüsü
+    });
+
+    testWidgets('"Şirketini kaydet" kayıt ekranını şirket seçili açar', (tester) async {
+      await open(tester, AppRoutes.login);
+      await tapVisible(tester, find.text('Şirket'));
+      await tapVisible(tester, find.text('Şirketini kaydet'));
+      expect(path(), AppRoutes.register);
+      expect(find.byIcon(Icons.check_circle), findsOneWidget);
+      expect(find.byIcon(Icons.business_outlined), findsNothing); // "Şirketim" kartı seçili simgeye döndü
+    });
+  });
+
   group('Yönlendirme', () {
     testWidgets('misafir /home\'a gidince girişe yönlenir (T-AUTH-06)', (tester) async {
       await open(tester, AppRoutes.home);

@@ -19,7 +19,10 @@ import '../widgets/role_selector.dart';
 
 /// S03 – Kayıt (FR-AUTH-01, FR-AUTH-02).
 class RegisterScreen extends ConsumerStatefulWidget {
-  const RegisterScreen({super.key});
+  const RegisterScreen({super.key, this.initialRole});
+
+  /// Şirket girişinden gelindiyse hesap türü seçili gelir.
+  final AppRole? initialRole;
 
   @override
   ConsumerState<RegisterScreen> createState() => _RegisterScreenState();
@@ -73,7 +76,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              RoleSelector(enabled: !isLoading, onSaved: (role) => _role = role),
+              RoleSelector(
+                initialValue: widget.initialRole,
+                enabled: !isLoading,
+                onSaved: (role) => _role = role,
+              ),
               const SizedBox(height: AppSpacing.xl),
               AppTextField(
                 label: 'Ad soyad',

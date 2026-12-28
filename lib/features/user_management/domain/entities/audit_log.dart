@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/constants/app_role.dart';
+import '../../../../core/constants/permission.dart';
 import 'audit_action.dart';
 
 /// `audit_logs` koleksiyonundaki bir kayıt – docs/04 §3.22.
@@ -39,6 +40,7 @@ class AuditLog extends Equatable {
       AuditTargetType.user => details['userName'],
       AuditTargetType.company => details['companyName'],
       AuditTargetType.posting => details['postingTitle'],
+      AuditTargetType.role => details['roleName'],
     };
     return name is String && name.isNotEmpty ? name : targetId;
   }
@@ -47,10 +49,20 @@ class AuditLog extends Equatable {
   String? get description => switch (action) {
         AuditAction.userRoleChanged =>
           '${_roleName(details['oldRole'])} → ${_roleName(details['newRole'])}',
+        AuditAction.rolePermissionChanged => _permissionChange,
         AuditAction.companyRejected => details['reason'] as String?,
         AuditAction.postingRemoved => details['companyName'] as String?,
         _ => null,
       };
+
+  /// Ör. "Kayıtlı ilan: Ekle yetkisi kaldırıldı".
+  String get _permissionChange {
+    final permission = Permission.fromId('${details['permissionId']}');
+    final name = permission == null
+        ? details['permissionId']
+        : '${permission.moduleName}: ${permission.actionName}';
+    return '$name yetkisi ${details['isGranted'] == true ? 'verildi' : 'kaldırıldı'}';
+  }
 
   static String _roleName(Object? code) => AppRole.fromCode(code as String?).displayName;
 

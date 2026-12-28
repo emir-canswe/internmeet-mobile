@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_role.dart';
 import '../../../../core/constants/app_spacing.dart';
 
-/// Kayıtta hesap türü seçimi: iki büyük kart (AUTH-R1). Önceden seçili gelmez,
-/// çünkü rol sonradan kullanıcı tarafından değiştirilemez.
+/// Kayıtta hesap türü seçimi: iki büyük kart (AUTH-R1). Rol sonradan kullanıcı tarafından
+/// değiştirilemediği için önceden seçili gelmez; yalnızca şirket girişinden gelene "Şirketim" seçilidir.
 class RoleSelector extends FormField<AppRole> {
-  RoleSelector({super.key, super.enabled, super.onSaved})
+  RoleSelector({super.key, super.initialValue, super.enabled, super.onSaved})
       : super(
           validator: (role) => role == null ? 'Hesap türünü seçin.' : null,
           builder: (field) {

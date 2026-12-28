@@ -9,6 +9,7 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/theme/theme_mode_provider.dart';
 import '../../../../core/utils/use_case.dart';
+import '../../../../core/widgets/app_segmented_control.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
@@ -125,15 +126,14 @@ class _ThemeSelector extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return SegmentedButton<ThemeMode>(
-      showSelectedIcon: false,
+    return AppSegmentedControl<ThemeMode>(
       segments: const [
-        ButtonSegment(value: ThemeMode.light, label: Text('Açık')),
-        ButtonSegment(value: ThemeMode.dark, label: Text('Koyu')),
-        ButtonSegment(value: ThemeMode.system, label: Text('Sistem')),
+        (value: ThemeMode.light, label: 'Açık', icon: Icons.light_mode_outlined),
+        (value: ThemeMode.dark, label: 'Koyu', icon: Icons.dark_mode_outlined),
+        (value: ThemeMode.system, label: 'Sistem', icon: Icons.phone_android),
       ],
-      selected: {ref.watch(themeModeProvider)},
-      onSelectionChanged: (selection) => ref.read(themeModeProvider.notifier).select(selection.first),
+      selected: ref.watch(themeModeProvider),
+      onChanged: ref.read(themeModeProvider.notifier).select,
     );
   }
 }

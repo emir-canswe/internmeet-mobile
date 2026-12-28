@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/utils/turkish_text.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
@@ -74,9 +75,10 @@ class _LookupListTabState<T extends LookupItem> extends ConsumerState<LookupList
               child: visible.isEmpty
                   ? const SingleChildScrollView(child: EmptyView(message: 'Sonuç bulunamadı.', icon: Icons.search_off))
                   : ListView.separated(
-                      padding: const EdgeInsets.only(bottom: 88), // son satır "Ekle" butonunun altında kalmasın
+                      // Alttaki boşluk son satırın "Ekle" butonunun altında kalmasını önler.
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, 88),
                       itemCount: visible.length,
-                      separatorBuilder: (_, _) => const Divider(height: 1, indent: AppSpacing.screen),
+                      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
                       itemBuilder: (_, index) => _buildItem(visible[index]),
                     ),
             ),
@@ -90,11 +92,16 @@ class _LookupListTabState<T extends LookupItem> extends ConsumerState<LookupList
     final scheme = Theme.of(context).colorScheme;
     final subtitle = [?widget.subtitleOf?.call(item), if (!item.isActive) 'Pasif'].join(' · ');
     final onEdit = widget.onEdit;
-    return ListTile(
-      contentPadding: const EdgeInsets.only(left: AppSpacing.screen, right: AppSpacing.xs),
-      title: Text(item.name, style: item.isActive ? null : TextStyle(color: scheme.onSurfaceVariant)),
-      subtitle: subtitle.isEmpty ? null : Text(subtitle),
+    return AppCard(
+      padding: EdgeInsets.zero,
       onTap: onEdit == null ? null : () => onEdit(item),
+      child: ListTile(
+      contentPadding: const EdgeInsets.only(left: AppSpacing.lg, right: AppSpacing.xs),
+      title: Text(
+        item.name,
+        style: TextStyle(fontWeight: FontWeight.w600, color: item.isActive ? null : scheme.onSurfaceVariant),
+      ),
+      subtitle: subtitle.isEmpty ? null : Text(subtitle),
       trailing: onEdit == null
           ? null
           : PopupMenuButton<void Function()>(
@@ -108,6 +115,7 @@ class _LookupListTabState<T extends LookupItem> extends ConsumerState<LookupList
                 ),
               ],
             ),
+      ),
     );
   }
 }

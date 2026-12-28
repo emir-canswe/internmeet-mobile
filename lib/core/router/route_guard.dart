@@ -1,4 +1,5 @@
 import '../constants/app_role.dart';
+import '../constants/permission.dart';
 import '../session/session.dart';
 import 'app_routes.dart';
 
@@ -16,7 +17,8 @@ class GuardResult {
 }
 
 /// go_router redirect mantığı – docs/06 §4. Saf fonksiyon: Flutter'a bağımlı değil, birim test edilebilir.
-GuardResult guard(Session session, String location) {
+/// [can]: rolün yetkileri (ROLE-R2); verilmezse yalnızca rol denetlenir.
+GuardResult guard(Session session, String location, {bool Function(Permission permission)? can}) {
   // Oturum kontrol edilirken Splash'te bekle.
   if (session.isLoading) {
     return location == AppRoutes.splash ? GuardResult.stay : const GuardResult(AppRoutes.splash);
@@ -37,7 +39,9 @@ GuardResult guard(Session session, String location) {
       return GuardResult(location == AppRoutes.register ? _firstStepAfterRegister(session.role) : AppRoutes.home);
     case RoleAccess(:final roles):
       if (!session.isLoggedIn) return const GuardResult(AppRoutes.login);
-      if (roles.contains(session.role)) return GuardResult.stay;
+      final permission = permissionFor(location);
+      final isPermitted = permission == null || can == null || can(permission);
+      if (roles.contains(session.role) && isPermitted) return GuardResult.stay;
       return const GuardResult(AppRoutes.home, denied: true);
   }
 }

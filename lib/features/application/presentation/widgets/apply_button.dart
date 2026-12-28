@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_role.dart';
+import '../../../../core/constants/permission.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/services/permission_service.dart';
 import '../../../../core/session/session.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../posting/domain/entities/posting.dart';
@@ -24,6 +26,11 @@ class ApplyButton extends ConsumerWidget {
       return posting.isOpenForApplication
           ? AppButton(label: 'Başvurmak için giriş yap', onPressed: () => context.go(AppRoutes.login))
           : closed;
+    }
+
+    // Admin bu yetkiyi öğrenci rolünden kaldırabilir (ROLE-R2).
+    if (!ref.watch(permissionServiceProvider).can(Permission.applicationCreate)) {
+      return const AppButton(label: 'Başvuru yetkiniz yok', onPressed: null);
     }
 
     final applications = ref.watch(myApplicationsProvider);

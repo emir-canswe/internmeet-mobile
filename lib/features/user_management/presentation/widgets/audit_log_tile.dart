@@ -56,6 +56,7 @@ class AuditLogTile extends ConsumerWidget {
         AuditAction.companyApproved => Icons.verified_outlined,
         AuditAction.companyRejected => Icons.cancel_outlined,
         AuditAction.postingRemoved => Icons.work_off_outlined,
+        AuditAction.rolePermissionChanged => Icons.admin_panel_settings_outlined,
       };
 
   static bool _isNegative(AuditAction action) => switch (action) {

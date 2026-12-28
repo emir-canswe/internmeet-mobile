@@ -27,12 +27,15 @@ import '../../features/posting/presentation/screens/posting_list_screen.dart';
 import '../../features/posting/presentation/screens/saved_postings_screen.dart';
 import '../../features/posting/presentation/widgets/company_postings_section.dart';
 import '../../features/report/presentation/screens/reports_screen.dart';
+import '../../features/role_management/presentation/screens/role_management_screen.dart';
 import '../../features/student_cv/domain/entities/cv_section.dart';
 import '../../features/student_cv/presentation/screens/cv_profile_screen.dart';
 import '../../features/student_cv/presentation/screens/cv_section_form_screen.dart';
 import '../../features/system_data/presentation/screens/system_data_screen.dart';
 import '../../features/user_management/presentation/screens/audit_logs_screen.dart';
 import '../../features/user_management/presentation/screens/user_management_screen.dart';
+import '../constants/app_role.dart';
+import '../services/permission_service.dart';
 import '../session/session.dart';
 import 'app_routes.dart';
 import 'placeholder_screen.dart';
@@ -41,17 +44,22 @@ import 'route_guard.dart';
 /// Yetkisiz erişim mesajını router dışından göstermek için.
 final rootScaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
-/// Uygulama router'ı. Oturum değişince ([sessionProvider]) redirect yeniden çalışır.
+/// Uygulama router'ı. Oturum ya da yetkiler değişince redirect yeniden çalışır.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
+  ref.listen(permissionServiceProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
     initialLocation: AppRoutes.splash,
     refreshListenable: refresh,
     redirect: (context, state) {
-      final result = guard(ref.read(sessionProvider), state.matchedLocation);
+      final result = guard(
+        ref.read(sessionProvider),
+        state.matchedLocation,
+        can: ref.read(permissionServiceProvider).can,
+      );
       if (result.denied) _showDeniedMessage();
       return result.redirectTo;
     },
@@ -59,7 +67,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()), // S01
       GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()), // S02
-      GoRoute(path: AppRoutes.register, builder: (_, _) => const RegisterScreen()), // S03
+      GoRoute(
+        path: AppRoutes.register, // S03
+        builder: (_, state) => RegisterScreen(
+          initialRole: state.uri.queryParameters['tur'] == 'sirket' ? AppRole.company : null,
+        ),
+      ),
       GoRoute(path: AppRoutes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()), // S04
       GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()), // S05
       GoRoute(path: AppRoutes.reports, builder: (_, _) => const ReportsScreen()), // S22
@@ -131,11 +144,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.adminLookups, builder: (_, _) => const SystemDataScreen()), // S27
       GoRoute(path: AppRoutes.adminUsers, builder: (_, _) => const UserManagementScreen()), // S25
       GoRoute(path: AppRoutes.adminAuditLogs, builder: (_, _) => const AuditLogsScreen()), // S28
-      for (final entry in _placeholders.entries)
-        GoRoute(
-          path: entry.key,
-          builder: (_, _) => PlaceholderScreen(title: entry.value),
-        ),
+      GoRoute(path: AppRoutes.adminRoles, builder: (_, _) => const RoleManagementScreen()), // S26
     ],
   );
 });
@@ -155,8 +164,3 @@ void _showDeniedMessage() {
       ..showSnackBar(const SnackBar(content: Text('Bu sayfaya erişim yetkiniz yok.')));
   });
 }
-
-/// Henüz yazılmamış ekranlar – docs/05 §6. Modüller yazıldıkça buradan çıkıp yukarıdaki listeye geçer.
-const _placeholders = <String, String>{
-  AppRoutes.adminRoles: 'Rol ve Yetkiler', // S26
-};

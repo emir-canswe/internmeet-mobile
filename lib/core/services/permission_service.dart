@@ -101,21 +101,21 @@ class DefaultPermissions {
       Permission.lookupRead,
     },
   };
+
+  static Set<Permission> of(AppRole role) => byRole[role] ?? const {};
 }
 
-/// Rolün varsayılan yetkileriyle çalışan implementasyon.
-/// Prompt 17'de `roles` koleksiyonundan okuyan implementasyonla değiştirilecek.
-class DefaultPermissionService implements PermissionService {
-  const DefaultPermissionService(this.role);
+/// Verilen yetki kümesiyle çalışır; küme `roles` koleksiyonundan gelir (ROLE-R2).
+class RolePermissionService implements PermissionService {
+  const RolePermissionService(this.permissions);
 
-  final AppRole role;
+  final Set<Permission> permissions;
 
   @override
-  bool can(Permission permission) =>
-      DefaultPermissions.byRole[role]?.contains(permission) ?? false;
+  bool can(Permission permission) => permissions.contains(permission);
 }
 
-final permissionServiceProvider = Provider<PermissionService>((ref) {
-  final role = ref.watch(sessionProvider).role;
-  return DefaultPermissionService(role);
-});
+/// Varsayılan: rolün kod içi yetkileri. Uygulama açılırken `main.dart`, bunu `roles` koleksiyonunu okuyan
+/// haliyle değiştirir (`permissionServiceFromRoles`).
+final permissionServiceProvider = Provider<PermissionService>(
+    (ref) => RolePermissionService(DefaultPermissions.of(ref.watch(sessionProvider).role)));

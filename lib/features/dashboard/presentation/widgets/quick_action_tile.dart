@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/icon_badge.dart';
+import '../../../../core/widgets/role_gate.dart';
 
 /// Başka bir sayfayı açan satır.
 class QuickActionTile extends StatelessWidget {
@@ -24,7 +26,7 @@ class QuickActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
+    final tile = AppCard(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
       onTap: () => push ? context.push(route) : context.go(route),
       child: Row(
@@ -41,5 +43,8 @@ class QuickActionTile extends StatelessWidget {
         ],
       ),
     );
+    // Açacağı sayfanın yetkisi kaldırılmışsa satır görünmez (ROLE-R2).
+    final permission = permissionFor(route);
+    return permission == null ? tile : RoleGate(permission: permission, child: tile);
   }
 }

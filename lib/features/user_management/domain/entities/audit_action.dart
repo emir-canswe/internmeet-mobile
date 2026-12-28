@@ -5,7 +5,8 @@ enum AuditAction {
   userActivated('user.activated', 'Hesap aktifleştirildi', AuditTargetType.user),
   companyApproved('company.approved', 'Şirket onaylandı', AuditTargetType.company),
   companyRejected('company.rejected', 'Şirket reddedildi', AuditTargetType.company),
-  postingRemoved('posting.removed', 'İlan kaldırıldı', AuditTargetType.posting);
+  postingRemoved('posting.removed', 'İlan kaldırıldı', AuditTargetType.posting),
+  rolePermissionChanged('role.permission_changed', 'Yetki değiştirildi', AuditTargetType.role);
 
   const AuditAction(this.code, this.displayName, this.targetType);
 
@@ -30,7 +31,8 @@ enum AuditAction {
 enum AuditTargetType {
   user('user'),
   company('company'),
-  posting('posting');
+  posting('posting'),
+  role('role');
 
   const AuditTargetType(this.code);
 

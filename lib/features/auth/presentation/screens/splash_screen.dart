@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/app_logo.dart';
+import '../../../../core/widgets/header_backdrop.dart';
 
 /// S01 – Oturum kontrol edilirken görünür. Nereye gidileceğine router karar verir (`guard`).
 class SplashScreen extends StatelessWidget {
@@ -18,8 +19,9 @@ class SplashScreen extends StatelessWidget {
       child: Scaffold(
         body: DecoratedBox(
           decoration: BoxDecoration(gradient: brand.headerGradient),
-          child: Center(
-            child: Column(
+          child: HeaderBackdrop(
+            child: Center(
+              child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const AppLogo(size: 96),
@@ -37,6 +39,7 @@ class SplashScreen extends StatelessWidget {
                 CircularProgressIndicator(color: brand.onHeader, strokeWidth: 3),
               ],
             ),
+          ),
           ),
         ),
       ),

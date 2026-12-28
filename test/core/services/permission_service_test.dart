@@ -3,9 +3,9 @@ import 'package:internmeet_mobile/core/constants/app_role.dart';
 import 'package:internmeet_mobile/core/constants/permission.dart';
 import 'package:internmeet_mobile/core/services/permission_service.dart';
 
-/// docs/06 §3 yetki matrisi + role-management.md T-ROLE-04 (kod içi varsayılan yetkiler).
+/// docs/06 §3 yetki matrisi + role-management.md T-ROLE-01, T-ROLE-04 (kod içi varsayılan yetkiler).
 void main() {
-  bool can(AppRole role, Permission p) => DefaultPermissionService(role).can(p);
+  bool can(AppRole role, Permission p) => RolePermissionService(DefaultPermissions.of(role)).can(p);
 
   test('Her rolün varsayılan yetki kümesi tanımlı (T-ROLE-04)', () {
     for (final role in AppRole.values) {

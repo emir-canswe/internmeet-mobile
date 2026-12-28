@@ -49,6 +49,11 @@ class AdminHomeView extends ConsumerWidget {
                 route: AppRoutes.companyApprovals,
               ),
               QuickActionTile(
+                label: 'Roller ve yetkiler',
+                icon: Icons.admin_panel_settings_outlined,
+                route: AppRoutes.adminRoles,
+              ),
+              QuickActionTile(
                 label: 'Sabit veriler',
                 icon: Icons.list_alt_outlined,
                 route: AppRoutes.adminLookups,

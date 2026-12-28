@@ -5,11 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app.dart';
 import 'core/di/firebase_emulators.dart';
 import 'core/di/injection.dart';
+import 'core/services/permission_service.dart';
 import 'core/session/session.dart';
 import 'core/session/unread_notifications.dart';
 import 'core/widgets/startup_error_app.dart';
 import 'features/auth/presentation/providers/current_user_provider.dart';
 import 'features/notification/presentation/providers/notification_providers.dart';
+import 'features/role_management/presentation/providers/role_permissions_provider.dart';
 import 'firebase_options.dart';
 
 /// Açılış sırası: Firebase → bağımlılıklar (get_it) → uygulama.
@@ -28,6 +30,7 @@ Future<void> main() async {
   runApp(ProviderScope(
     overrides: [
       sessionProvider.overrideWith(sessionFromAuth),
+      permissionServiceProvider.overrideWith(permissionServiceFromRoles),
       unreadNotificationCountProvider.overrideWith(unreadCountFromNotifications),
     ],
     child: const App(),

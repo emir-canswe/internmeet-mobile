@@ -8,6 +8,7 @@ import '../constants/app_spacing.dart';
 import '../constants/breakpoints.dart';
 import '../router/app_routes.dart';
 import '../router/nav_destinations.dart';
+import '../services/permission_service.dart';
 import '../session/session.dart';
 import '../theme/brand_colors.dart';
 import 'app_logo.dart';
@@ -40,7 +41,16 @@ class AppScaffold extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
-    final destinations = showNavigation ? destinationsFor(session.role) : const <NavDestination>[];
+    final permissions = ref.watch(permissionServiceProvider);
+    // Yetkisi kaldırılmış sayfanın sekmesi görünmez (ROLE-R2).
+    final permitted = [
+      if (showNavigation)
+        for (final destination in destinationsFor(session.role))
+          if (permissionFor(destination.route) case final permission
+              when permission == null || permissions.can(permission))
+            destination,
+    ];
+    final destinations = permitted.length < 2 ? const <NavDestination>[] : permitted; // menü en az iki sekme ister
     final location = GoRouterState.of(context).uri.path;
     final selected = selectedIndexFor(destinations, location);
 

@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/constants/permission.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/app_tab_bar.dart';
 import '../../../../core/widgets/async_value_view.dart';
 import '../../../../core/widgets/empty_view.dart';
+import '../../../../core/widgets/role_gate.dart';
 import '../../../company/domain/entities/company.dart';
 import '../../../company/presentation/providers/company_providers.dart';
 import '../../domain/entities/posting.dart';
@@ -35,10 +37,13 @@ class CompanyPostingsScreen extends ConsumerWidget {
         title: 'İlanlarım',
         floatingActionButton: company.value == null
             ? null
-            : FloatingActionButton.extended(
-                onPressed: create,
-                icon: const Icon(Icons.add),
-                label: const Text('Yeni ilan'),
+            : RoleGate(
+                permission: Permission.postingCreate,
+                child: FloatingActionButton.extended(
+                  onPressed: create,
+                  icon: const Icon(Icons.add),
+                  label: const Text('Yeni ilan'),
+                ),
               ),
         body: AsyncValueView<Company?>(
           value: company,

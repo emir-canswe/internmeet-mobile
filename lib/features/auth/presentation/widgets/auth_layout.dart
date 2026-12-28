@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/app_logo.dart';
+import '../../../../core/widgets/header_backdrop.dart';
 
 /// Giriş, kayıt ve şifre sıfırlama ekranlarının ortak düzeni – docs/05 §7 S02–S04:
 /// üstte mavi başlık alanı, altta köşeleri yuvarlak beyaz form alanı.
@@ -68,11 +69,8 @@ class AuthLayout extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, BrandColors brand) {
     final text = Theme.of(context).textTheme;
-    return Stack(
-      children: [
-        _circle(brand, size: 180, top: -50, right: -50),
-        _circle(brand, size: 90, top: 90, right: 90),
-        SafeArea(
+    return HeaderBackdrop(
+      child: SafeArea(
           bottom: false,
           child: _constrained(
             Padding(
@@ -119,7 +117,6 @@ class AuthLayout extends StatelessWidget {
             ),
           ),
         ),
-      ],
     );
   }
 
@@ -146,15 +143,6 @@ class AuthLayout extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: _maxContentWidth),
           child: SizedBox(width: double.infinity, child: child),
-        ),
-      );
-
-  Widget _circle(BrandColors brand, {required double size, required double top, required double right}) => Positioned(
-        top: top,
-        right: right,
-        child: DecoratedBox(
-          decoration: BoxDecoration(shape: BoxShape.circle, color: brand.onHeader.withValues(alpha: 0.07)),
-          child: SizedBox.square(dimension: size),
         ),
       );
 }

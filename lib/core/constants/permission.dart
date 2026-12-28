@@ -53,6 +53,33 @@ enum Permission {
   String get module => id.split('.').first;
   String get action => id.split('.').last;
 
+  /// Kullanıcıya gösterilen modül adı (S26).
+  String get moduleName => switch (module) {
+        'cv' => 'CV',
+        'company' => 'Şirket',
+        'posting' => 'İlan',
+        'application' => 'Başvuru',
+        'interview' => 'Mülakat',
+        'saved' => 'Kayıtlı ilan',
+        'notification' => 'Bildirim',
+        'user' => 'Kullanıcı',
+        'role' => 'Rol',
+        'lookup' => 'Sabit veri',
+        'report' => 'Rapor',
+        'audit' => 'İşlem kaydı',
+        _ => module,
+      };
+
+  /// Kullanıcıya gösterilen işlem adı (S26).
+  String get actionName => switch (action) {
+        'create' => 'Ekle',
+        'read' => 'Gör',
+        'update' => 'Düzenle',
+        'delete' => 'Sil',
+        'approve' => 'Onayla',
+        _ => action,
+      };
+
   static Permission? fromId(String id) {
     for (final p in Permission.values) {
       if (p.id == id) return p;
