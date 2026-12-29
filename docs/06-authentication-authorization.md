@@ -132,7 +132,7 @@ ve şirket hesabını silerken `isActive`'i `false` yapabilir (AUTH-R7), geri a�
 | `/notifications`, `/settings` | ✔ | ✔ | ✔ | ✔ | – |
 | `/profile/cv`, `/profile/cv/:section`, `/applications/mine`, `/applications/:id`, `/saved`, `/interviews/mine` | – | – | – | ✔ | – |
 | `/company/profile`, `/company/postings`, `/company/postings/new`, `/company/postings/:id/edit`, `/company/applications`, `/company/applicants/:applicationId`, `/company/interviews/new`, `/company/interviews/:id` | – | – | ✔ | – | – |
-| `/career/company-approvals` | ✔ | ✔ | – | – | – |
+| `/career/company-approvals`, `/career/applications`, `/career/applications/:id` | ✔ | ✔ | – | – | – |
 | `/reports` | ✔ | ✔ | ✔ (kendi) | ✔ (kendi) | – |
 | `/admin/users`, `/admin/roles`, `/admin/lookups`, `/admin/audit-logs` | ✔ | – | – | – | – |
 

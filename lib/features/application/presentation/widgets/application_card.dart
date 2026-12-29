@@ -7,17 +7,24 @@ import '../../../../core/widgets/initials_avatar.dart';
 import '../../../../core/widgets/status_chip.dart';
 import '../../domain/entities/application.dart';
 
-/// Başvuru kartı. Öğrenci ilanı ve şirketi (S11), şirket adayı (S18) görür.
+/// Başvuru kartı. Öğrenci ilanı ve şirketi (S11), şirket adayı (S18), kariyer merkezi ikisini de (S29) görür.
 class ApplicationCard extends StatelessWidget {
   const ApplicationCard.forStudent({super.key, required this.application, required this.onTap})
-      : _forStudent = true;
+      : _forStudent = true,
+        _showCompany = false;
 
   const ApplicationCard.forCompany({super.key, required this.application, required this.onTap})
-      : _forStudent = false;
+      : _forStudent = false,
+        _showCompany = false;
+
+  const ApplicationCard.forStaff({super.key, required this.application, required this.onTap})
+      : _forStudent = false,
+        _showCompany = true;
 
   final Application application;
   final VoidCallback onTap;
   final bool _forStudent;
+  final bool _showCompany;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +33,11 @@ class ApplicationCard extends StatelessWidget {
     final muted = text.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     final lines = _forStudent
         ? [application.companyName]
-        : [if (application.studentUniversity.isNotEmpty) application.studentUniversity, application.postingTitle];
+        : [
+            if (application.studentUniversity.isNotEmpty) application.studentUniversity,
+            application.postingTitle,
+            if (_showCompany) application.companyName,
+          ];
     return AppCard(
       onTap: onTap,
       child: Row(

@@ -1,13 +1,13 @@
 # 07 - Test Raporu
 
-**Tarih:** 28 Aralık 2026 · **Kapsam:** Prompt 00–18
+**Tarih:** 29 Aralık 2026 · **Kapsam:** Prompt 00–18
 
 ## 1. Özet
 
 | Test türü | Sayı | Sonuç | Nasıl çalıştırılır |
 |---|---|---|---|
-| Birim ve ekran testleri | 421 | Hepsi geçti | `flutter test` |
-| Güvenlik kuralı testleri | 65 (`06` §7'deki 20 senaryonun 20'si dahil) | Hepsi geçti | `test/rules/README.md` |
+| Birim ve ekran testleri | 426 | Hepsi geçti | `flutter test` |
+| Güvenlik kuralı testleri | 66 (`06` §7'deki 20 senaryonun 20'si dahil) | Hepsi geçti | `test/rules/README.md` |
 | Uçtan uca senaryolar | 5 | Hepsi geçti (tarayıcıda, bkz. §2) | Ana `README.md` |
 | Kod analizi | – | Hatasız | `dart analyze` |
 
@@ -40,7 +40,6 @@ Artık sunucunun onayı bekleniyor. Düzeltme: `lib/core/data/optional_document_
 
 | Konu | Durum | Öneri |
 |---|---|---|
-| FR-CAR-03: kariyer merkezi tüm başvuruları görüntüler | Güvenlik kuralı izin veriyor ve raporlarda sayılar var, ama `05`'te başvuruları listeleyen bir ekran tanımlı değil | Gereksinimi "ilanları ve başvuru istatistiklerini görür" diye daraltmak ya da ekran eklemek; karar bekliyor |
 | FR-AUTH-05: oturumun korunması | Firebase Auth sağlıyor; uygulamayı kapatıp açma otomatik denenmedi | Telefonda elle denemek |
 | FR-AUTH-04: sıfırlama e-postası | Ekran ve istek test edildi; gerçek e-postanın geldiği denenmedi | Gerçek hesapla elle denemek |
 | Canlı Firebase projesi | Kurallar ve indeksler yüklü; başlangıç verileri (şehir, sektör, rol) henüz yüklenmedi | Ana `README.md` → "Başlangıç verileri ve ilk admin" |
@@ -107,7 +106,7 @@ Artık sunucunun onayı bekleniyor. Düzeltme: `lib/core/data/optional_document_
 | FR-NOT-06 | O | "yeni bildirim gelince rozet anında artar" – `…/notification/presentation/notification_screen_test.dart` | Geçti |
 | FR-CAR-01 | Y | "onaylanan şirket "Onaylanan" sekmesine geçer" – `…/company/presentation/company_screens_test.dart`<br>Senaryo B1 – `integration_test/app_flow_test.dart` | Geçti |
 | FR-CAR-02 | Y | T-COMP-04 – `…/company/data/company_repository_impl_test.dart`<br>"red için gerekçe zorunlu" – `…/company/presentation/company_screens_test.dart`<br>AT-17 – `test/rules/rules.test.js`<br>Senaryo B1 – `integration_test/app_flow_test.dart` | Geçti |
-| FR-CAR-03 | O | EK-41 – `test/rules/rules.test.js` | Kısmen – okuma yetkisi ve sayılar var, tüm başvuruları listeleyen ekran yok (§4) |
+| FR-CAR-03 | O | "başvuruları görür, süzer, inceler ama değiştiremez" – `…/application/presentation/application_screens_test.dart`<br>EK-46 – `test/rules/rules.test.js` | Geçti – ilan listesinde yayındakiler, başvurusu olan kapalı ilanlar başvuru detayından görünür |
 | FR-ADM-01 | Y | "e-posta araması ve rol filtresi" – `…/user_management/presentation/user_management_screens_test.dart`<br>EK-43 – `test/rules/rules.test.js`<br>Senaryo C – `integration_test/app_flow_test.dart` | Geçti |
 | FR-ADM-02 | Y | "rol onayla değişir" – `…/user_management/presentation/user_management_screens_test.dart`<br>T-USR-03 – `…/user_management/data/user_management_repositories_test.dart`<br>Senaryo C, Senaryo D – `integration_test/app_flow_test.dart` | Geçti |
 | FR-ADM-03 | Y | "hesap pasifleştirilir; hata olursa" – `…/user_management/presentation/user_management_screens_test.dart`<br>"pasifleştirme ve aktifleştirme" – `…/user_management/data/user_management_repositories_test.dart`<br>Senaryo D – `integration_test/app_flow_test.dart` | Geçti |

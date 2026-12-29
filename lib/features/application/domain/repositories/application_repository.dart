@@ -11,6 +11,9 @@ abstract interface class ApplicationRepository {
   /// Şirkete gelen başvurular, en yeni üstte; [postingId] verilirse yalnızca o ilanınkiler.
   Stream<List<Application>> watchOfCompany(String companyId, {String? postingId, required int limit});
 
+  /// Sistemdeki bütün başvurular, en yeni üstte (FR-CAR-03).
+  Stream<List<Application>> watchAll({required int limit});
+
   Stream<ApplicationDetail> watchDetail(String applicationId);
 
   Future<Result<bool>> hasApplied({required String studentId, required String postingId});

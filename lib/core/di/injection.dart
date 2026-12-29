@@ -7,6 +7,7 @@ import '../../features/application/data/repositories/application_repository_impl
 import '../../features/application/domain/repositories/application_repository.dart';
 import '../../features/application/domain/usecases/apply_to_posting_use_case.dart';
 import '../../features/application/domain/usecases/change_application_status_use_case.dart';
+import '../../features/application/domain/usecases/watch_all_applications_use_case.dart';
 import '../../features/application/domain/usecases/watch_application_detail_use_case.dart';
 import '../../features/application/domain/usecases/watch_company_applications_use_case.dart';
 import '../../features/application/domain/usecases/watch_my_applications_use_case.dart';
@@ -226,6 +227,7 @@ void _registerApplication() {
     ..registerLazySingleton(() => ApplyToPostingUseCase(sl()))
     ..registerLazySingleton(() => ChangeApplicationStatusUseCase(sl()))
     ..registerLazySingleton(() => WatchApplicationDetailUseCase(sl()))
+    ..registerLazySingleton(() => WatchAllApplicationsUseCase(sl()))
     ..registerLazySingleton(() => WatchCompanyApplicationsUseCase(sl()))
     ..registerLazySingleton(() => WatchMyApplicationsUseCase(sl()))
     ..registerLazySingleton(() => WithdrawApplicationUseCase(sl()));

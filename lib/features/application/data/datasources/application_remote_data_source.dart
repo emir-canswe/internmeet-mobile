@@ -32,6 +32,10 @@ class ApplicationRemoteDataSource {
     return query.orderBy('createdAt', descending: true).limit(limit).snapshots().map(_documents);
   }
 
+  /// Koşulsuz sorgu; güvenlik kuralı yalnızca kariyer merkezi ve admin'e izin verir.
+  Stream<List<ApplicationDocument>> watchAll({required int limit}) =>
+      _applications.orderBy('createdAt', descending: true).limit(limit).snapshots().map(_documents);
+
   Stream<ApplicationDocument> watchById(String applicationId) =>
       _applications.doc(applicationId).snapshots().map((snapshot) {
         final data = snapshot.data();

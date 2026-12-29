@@ -43,4 +43,4 @@ Son olarak testleri tamamlayıp her şeyi kontrol edelim.
 - **Eklenen paket:** `integration_test` (Flutter ile gelir, yalnızca testte)
 - **Prompt'tan sapmalar ve nedenleri:** Telefon bağlı olmadığı için uçtan uca testler uygulamanın geçici web kopyasıyla
   Chrome'da çalıştırıldı. (b) senaryosu ikiye bölündü, anlık değişiklikler için bir senaryo daha eklendi.
-- **Açık soru:** FR-CAR-03 için ekran yok (rapor §4).
+- **Açık soru:** FR-CAR-03 için ekran yoktu; 29 Aralık'ta eklendi ([11-application.md](11-application.md), Çalıştırma #2).

@@ -635,6 +635,17 @@ describe('Kötüye kullanım engellenir', () => {
     await assertSucceeds(getDoc(doc(as('stu1'), 'roles/student')));
     await assertFails(getDoc(doc(guest(), 'roles/student')));
   });
+  it('EK-46 bütün başvuruları personel listeler ve inceler; başkası listeleyemez, personel değiştiremez (FR-CAR-03)', async () => {
+    const all = (uid) => getDocs(query(collection(as(uid), 'applications'), orderBy('createdAt', 'desc'), limit(50)));
+    for (const uid of ['career1', 'admin1']) {
+      assert.equal((await assertSucceeds(all(uid))).size >= 1, true);
+      await assertSucceeds(getDoc(doc(as(uid), 'applications/postB_stu2')));
+      await assertSucceeds(getDocs(collection(as(uid), 'applications/postB_stu2/status_history')));
+      await assertSucceeds(getDoc(doc(as(uid), 'student_profiles/stu2')));
+      await assertFails(updateDoc(doc(as(uid), 'applications/postB_stu2'), { status: 'accepted', updatedAt: serverTimestamp() }));
+    }
+    for (const uid of ['stu1', 'ownerA']) await assertFails(all(uid));
+  });
   it('EK-20 misafir kullanıcı, CV ve başvuru okuyamaz', async () => {
     for (const p of ['users/stu1', 'student_profiles/stu1', 'applications/postB_stu2']) {
       await assertFails(getDoc(doc(guest(), p)));

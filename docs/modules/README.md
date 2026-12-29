@@ -9,7 +9,7 @@ modüle özel iş kurallarını, use case'leri ve test senaryolarını ekler.
 | 2 | Öğrenci CV | [student-cv.md](student-cv.md) | `features/student_cv` | S09, S10 |
 | 3 | Şirket Yönetimi | [company-management.md](company-management.md) | `features/company` | S08, S15, S21 |
 | 4 | Staj İlanları ve Arama | [internship-posting.md](internship-posting.md) | `features/posting` | S06, S07, S13, S16, S17 |
-| 5 | Başvurular | [application.md](application.md) | `features/application` | S11, S12, S18, S19 |
+| 5 | Başvurular | [application.md](application.md) | `features/application` | S11, S12, S18, S19, S29, S30 |
 | 6 | Mülakatlar | [interview.md](interview.md) | `features/interview` | S14, S20 |
 | 7 | Bildirimler | [notification.md](notification.md) | `features/notification` | S23 |
 | 8 | Ana Sayfa | [dashboard.md](dashboard.md) | `features/dashboard` | S05 |
@@ -20,22 +20,22 @@ modüle özel iş kurallarını, use case'leri ve test senaryolarını ekler.
 
 ## Kodlama Durumu
 Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olması kodlandığı anlamına gelmez.
-27 Aralık 2026 itibarıyla:
+29 Aralık 2026 itibarıyla hepsi kodlandı. Hiçbiri canlı Firebase'de baştan sona denenmedi:
 
 | Modül | Durum |
 |---|---|
-| Kimlik Doğrulama | Bütün ekranları kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. Tema seçimi kalıcı değil |
-| Bildirimler | Ekranı ve menüdeki rozeti kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
-| Kullanıcı Yönetimi | Yalnızca işlem kaydını (audit log) yazan kısım; ekranları yok |
+| Kimlik Doğrulama | Bütün ekranları kodlandı, testleri geçti. Tema seçimi kalıcı değil |
+| Bildirimler | Ekranı ve menüdeki rozeti kodlandı, testleri geçti |
+| Kullanıcı Yönetimi | İki ekranı (kullanıcılar, işlem kayıtları) kodlandı, testleri geçti |
 | Sabit Veriler | Seçim alanları ve yönetim ekranı kodlandı, testleri geçti; gerçek veritabanı boş olduğu için henüz gerçek veriyle denenmedi |
-| Öğrenci CV | İki ekranı ve şirketin göreceği salt okunur görünüm kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
-| Şirket Yönetimi | Üç ekranı kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. |
-| Staj İlanları ve Arama | Beş ekranı kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. |
-| Başvurular | Dört ekranı ve "Başvur" butonu kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi. |
-| Mülakatlar | İki ekranı ve başvuru detaylarındaki mülakat bölümü kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
-| Ana Sayfa | Dört rolün ana sayfası kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
-| Raporlar | Rapor ekranı ve grafikleri kodlandı, testleri geçti; gerçek Firebase ile henüz denenmedi |
-| Rol ve Yetki | Henüz başlanmadı |
+| Öğrenci CV | İki ekranı ve şirketin göreceği salt okunur görünüm kodlandı, testleri geçti |
+| Şirket Yönetimi | Üç ekranı kodlandı, testleri geçti |
+| Staj İlanları ve Arama | Beş ekranı kodlandı, testleri geçti |
+| Başvurular | Altı ekranı ve "Başvur" butonu kodlandı, testleri geçti |
+| Mülakatlar | İki ekranı ve başvuru detaylarındaki mülakat bölümü kodlandı, testleri geçti |
+| Ana Sayfa | Dört rolün ana sayfası kodlandı, testleri geçti |
+| Raporlar | Rapor ekranı ve grafikleri kodlandı, testleri geçti |
+| Rol ve Yetki | Yetki tablosu ekranı kodlandı, testleri geçti; menü ve butonlar yetkiye göre gizleniyor |
 
 ## Şablon
 1. Amaç ve kapsam

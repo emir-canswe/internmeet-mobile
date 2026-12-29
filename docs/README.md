@@ -53,7 +53,7 @@ Bütün ekranlar yazıldı, geçici boş sayfa kalmadı.
 - `docs/01-project-overview.md`: projenin amacı, roller ve kapsam
 - `docs/02-functional-requirements.md`: numaralı gereksinimler
 - `docs/04-database-design.md`: 23 koleksiyon, alanları ve ilişkileri
-- `docs/05-ui-ux-guidelines.md`: 28 ekranın tasarımı
+- `docs/05-ui-ux-guidelines.md`: 28 ekranın tasarımı (sonradan 30 oldu)
 - `docs/06-authentication-authorization.md`: kim neyi yapabilir
 
 **Aldığımız kararlar:** CV'yi PDF olarak değil form olarak tutmak ve Cloud Functions kullanmamak.
@@ -307,12 +307,30 @@ oluşturuyor (`tool/seed/demo_company.dart`, `demo_data.json`). Emulator'de dene
   beklenmiyor; oturum değişince siliniyor
 - `form_page_layout.dart`: kaydet butonu altta sabit, klavye açıkken de görünüyor; hatada ilk hatalı alana kaydırılıyor
 - Alt menüsü olmayan sayfalarda son satır telefonun gezinme çubuğunun altında kalmıyor
-- Telefona debug yerine release sürümü kurulacak: APK 170 MB'tan 21 MB'a düştü. Bu sürüm telefonda **henüz denenmedi**
+- Telefona debug yerine release sürümü kuruldu ve açıldı: APK 170 MB'tan 21 MB'a düştü
 
-**Kalan:** 9. maddeden önceki sürüm telefona kuruldu ve açıldı; akışlar canlı Firebase projesinde **henüz denenmedi**. Uçtan uca testler bilgisayarda, Chrome'da ve Firebase
+**Kalan:** Son sürüm telefona kuruldu ve açıldı; akışlar canlı Firebase projesinde **henüz denenmedi**. Uçtan uca testler bilgisayarda, Chrome'da ve Firebase
 emulator'ünde çalıştırıldı.
 
 **Test durumu:** 421 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti, kod analizi hatasız.
+
+---
+
+## 29 Aralık – Son eksiklerin tamamlanması
+
+**1. Kariyer merkezi artık bütün başvuruları görüyor (FR-CAR-03).** Test raporundaki tek eksik gereksinimdi. Kariyer merkezi ve
+admin başvuruları listeliyor, duruma göre süzüyor, öğrencinin CV'sini ve durum geçmişini inceliyor; hiçbir şeyi değiştiremiyor.
+Ana sayfadaki "Tüm başvurular" kartından açılıyor. Hepsi `lib/features/application/` içinde:
+- `all_applications_screen.dart`: liste
+- `applicant_detail_screen.dart`: şirketin aday sayfası, `.readOnly` ile butonsuz açılıyor
+- `application_filter_list.dart`: şirketin ve kariyer merkezinin listesi aynı kodu kullanıyor
+
+**2. Eski kalmış dokümanları düzelttik.** Ana `README.md`, modül durum tablosu ve başarı kriterleri artık projenin son halini
+anlatıyor.
+
+**Kalan:** Canlı projeye başlangıç ve demo verisini yüklemek (admin hesabı gerekiyor), sonra akışları telefonda denemek.
+
+**Test durumu:** 426 Flutter testi ve 66 güvenlik kuralı testi geçti, kod analizi hatasız.
 
 ---
 

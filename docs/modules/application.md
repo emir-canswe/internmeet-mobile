@@ -6,7 +6,7 @@ listeleyip durumlarını yönetmesi; her durum değişikliğinin geçmişe yazı
 **Projenin en kritik modülüdür** – kontenjan ve durum kuralları burada uygulanır.
 
 ## 2. İlgili Gereksinimler
-FR-APP-01..09, FR-CV-08, FR-NOT-01, FR-NOT-02, FR-POST-05
+FR-APP-01..09, FR-CAR-03, FR-CV-08, FR-NOT-01, FR-NOT-02, FR-POST-05
 
 ## 3. Veri
 `applications`, `applications/{id}/status_history` – `04` §3.13–3.14.
@@ -29,16 +29,17 @@ features/application/
 │       ├── withdraw_application_use_case.dart
 │       ├── watch_my_applications_use_case.dart
 │       ├── watch_company_applications_use_case.dart  # şirket, ilana göre
+│       ├── watch_all_applications_use_case.dart      # kariyer merkezi ve admin, yalnızca okuma
 │       ├── watch_application_detail_use_case.dart     # + status_history, canlı
 │       └── change_application_status_use_case.dart   # reviewing / interview / accepted / rejected
 └── presentation/
     ├── providers/  application_providers (listeler, detay) · application_action_controller (başvur, geri çek, karar ver)
-    ├── screens/  my_applications_screen (S11) · application_detail_screen (S12) · company_applications_screen (S18) · applicant_detail_screen (S19)
-    └── widgets/  application_card · status_timeline · status_action_bar · cover_letter_sheet · rejection_sheet · apply_button (S07) · application_section
+    ├── screens/  my_applications_screen (S11) · application_detail_screen (S12) · company_applications_screen (S18) · applicant_detail_screen (S19; `.readOnly` ile S30) · all_applications_screen (S29)
+    └── widgets/  application_card · application_filter_list (S18, S29) · status_timeline · status_action_bar · cover_letter_sheet · rejection_sheet · apply_button (S07) · application_section
 ```
 
 ## 5. Ekranlar
-S11, S12, S18, S19 – `05` §7.
+S11, S12, S18, S19, S29, S30 – `05` §7.
 
 ## 6. İş Kuralları ve Backend İşlemleri
 

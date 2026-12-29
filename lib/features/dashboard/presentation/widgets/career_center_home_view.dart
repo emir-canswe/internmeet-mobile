@@ -10,8 +10,9 @@ import '../../../report/presentation/providers/report_providers.dart';
 import '../../../report/presentation/widgets/system_stat_card.dart';
 import 'home_layout.dart';
 import 'home_section.dart';
+import 'quick_action_tile.dart';
 
-/// Kariyer merkezinin ana sayfası: onay bekleyen şirketler ve genel sayılar.
+/// Kariyer merkezinin ana sayfası: onay bekleyen şirketler, bütün başvurular ve genel sayılar.
 class CareerCenterHomeView extends ConsumerWidget {
   const CareerCenterHomeView({super.key, required this.user});
 
@@ -26,6 +27,12 @@ class CareerCenterHomeView extends ConsumerWidget {
         SystemStatCard(
           SystemCount.pendingCompanies,
           onTap: () => context.go(AppRoutes.companyApprovals),
+        ),
+        const QuickActionTile(
+          label: 'Tüm başvurular',
+          icon: Icons.assignment_outlined,
+          route: AppRoutes.allApplications,
+          push: true,
         ),
         HomeSection(
           title: 'Genel istatistikler',

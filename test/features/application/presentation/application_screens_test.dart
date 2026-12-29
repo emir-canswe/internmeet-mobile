@@ -10,6 +10,7 @@ import 'package:internmeet_mobile/core/session/session.dart';
 import 'package:internmeet_mobile/features/application/domain/entities/application_status.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/apply_to_posting_use_case.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/change_application_status_use_case.dart';
+import 'package:internmeet_mobile/features/application/domain/usecases/watch_all_applications_use_case.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/watch_application_detail_use_case.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/watch_company_applications_use_case.dart';
 import 'package:internmeet_mobile/features/application/domain/usecases/watch_my_applications_use_case.dart';
@@ -79,6 +80,7 @@ void main() {
       withdrawApplicationUseCaseProvider.overrideWithValue(WithdrawApplicationUseCase(repository)),
       changeApplicationStatusUseCaseProvider.overrideWithValue(ChangeApplicationStatusUseCase(repository)),
       watchMyApplicationsUseCaseProvider.overrideWithValue(WatchMyApplicationsUseCase(repository)),
+      watchAllApplicationsUseCaseProvider.overrideWithValue(WatchAllApplicationsUseCase(repository)),
       watchCompanyApplicationsUseCaseProvider.overrideWithValue(WatchCompanyApplicationsUseCase(repository)),
       watchApplicationInterviewsUseCaseProvider
           .overrideWithValue(WatchApplicationInterviewsUseCase(FakeInterviewRepository())),
@@ -192,6 +194,35 @@ void main() {
     });
   });
 
+  group('S29–S30 Tüm Başvurular', () {
+    for (final role in [AppRole.careerCenter, AppRole.admin]) {
+      testWidgets('${role.name}: başvuruları görür, süzer, inceler ama değiştiremez (FR-CAR-03)', (tester) async {
+        repository.applications.addAll([
+          sampleApplication(ApplicationStatus.pending, id: 'p1_a', studentName: 'Ali Veli'),
+          sampleApplication(ApplicationStatus.reviewing, id: 'p2_b', postingId: 'p2', studentName: 'Ece Su'),
+        ]);
+        await open(tester, AppRoutes.allApplications, role: role, size: const Size(400, 1600));
+        expect(find.text('Test Yazılım A.Ş.'), findsNWidgets(2)); // kartta şirket de yazar
+        await tap(tester, find.widgetWithText(ChoiceChip, 'İnceleniyor'));
+        expect(find.text('Ali Veli'), findsNothing);
+
+        await tap(tester, find.text('Ece Su'));
+        expect(find.text('Başvuru Detayı'), findsOneWidget);
+        expect(find.text('ODTÜ'), findsOneWidget); // öğrencinin CV'si
+        expect(find.text('Flutter öğreniyorum.'), findsOneWidget);
+        expect(find.text('İlanı gör'), findsOneWidget);
+        for (final action in ['İncelemeye al', 'Mülakata çağır', 'Kabul et', 'Reddet']) {
+          expect(find.text(action), findsNothing);
+        }
+      });
+    }
+
+    testWidgets('öğrenci ve şirket açamaz', (tester) async {
+      await open(tester, AppRoutes.allApplications);
+      expect(find.text('Tüm Başvurular'), findsNothing);
+    });
+  });
+
   group('S19 Aday Detayı', () {
     Future<void> openApplicant(WidgetTester tester, ApplicationStatus status) {
       repository.applications.add(sampleApplication(status));
@@ -244,6 +275,8 @@ void main() {
     (AppRoutes.applicationDetailOf('p1_u1'), AppRole.student),
     (AppRoutes.companyApplications, AppRole.company),
     (AppRoutes.applicantDetailOf('p1_u1'), AppRole.company),
+    (AppRoutes.allApplications, AppRole.careerCenter),
+    (AppRoutes.staffApplicationDetailOf('p1_u1'), AppRole.careerCenter),
   ]) {
     testWidgets('küçük ekran ve büyük yazıda taşma olmaz: $location (NFR-04)', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.6;

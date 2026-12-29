@@ -40,6 +40,10 @@ class ApplicationRepositoryImpl implements ApplicationRepository {
       .handleError(_throwFailure);
 
   @override
+  Stream<List<Application>> watchAll({required int limit}) =>
+      _remote.watchAll(limit: limit).map(_toEntities).handleError(_throwFailure);
+
+  @override
   Stream<ApplicationDetail> watchDetail(String applicationId) => combineLatest<Object>([
         _remote.watchById(applicationId),
         _remote.watchHistory(applicationId),

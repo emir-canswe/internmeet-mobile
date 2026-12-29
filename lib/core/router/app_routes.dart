@@ -63,6 +63,9 @@ class AppRoutes {
 
   // Kariyer merkezi + admin
   static const companyApprovals = '/career/company-approvals';
+  static const allApplications = '/career/applications';
+  static const staffApplicationDetail = '/career/applications/:id';
+  static String staffApplicationDetailOf(String id) => '/career/applications/$id';
 
   // Admin
   static const adminUsers = '/admin/users';
@@ -150,7 +153,7 @@ Permission? permissionFor(String location) {
     _ when under(AppRoutes.companyApplications) || under('/company/applicants') => Permission.applicationRead,
     _ when under('/company/interviews') => Permission.interviewUpdate,
     _ when under(AppRoutes.companyProfile) => Permission.companyRead,
-    _ when under('/applications') => Permission.applicationRead,
+    _ when under('/applications') || under(AppRoutes.allApplications) => Permission.applicationRead,
     _ when under('/interviews') => Permission.interviewRead,
     AppRoutes.cvProfile => Permission.cvRead,
     _ when under(AppRoutes.cvProfile) => Permission.cvUpdate, // CV bölüm formu

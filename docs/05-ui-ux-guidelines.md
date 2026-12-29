@@ -173,6 +173,9 @@ flowchart TD
     S19 --> S20[S20 Mülakat Planla]
 
     S05 -->|career/admin| S21[S21 Şirket Onayları]
+    S05 -->|career/admin| S29[S29 Tüm Başvurular]
+    S29 --> S30[S30 Başvuru Detayı - salt okunur]
+    S30 --> S07
     S05 --> S22[S22 Raporlar]
     S05 -->|admin| S25[S25 Kullanıcı Yönetimi]
     S05 -->|admin| S26[S26 Rol ve Yetkiler]
@@ -186,7 +189,7 @@ flowchart TD
 
 ---
 
-## 6. Ekran Listesi (28 ekran)
+## 6. Ekran Listesi (30 ekran)
 
 | ID | Ekran | Route | Rol | Gereksinim |
 |---|---|---|---|---|
@@ -218,6 +221,8 @@ flowchart TD
 | S26 | Rol ve Yetki Yönetimi | `/admin/roles` | admin | FR-ADM-04 |
 | S27 | Sabit Veri Yönetimi | `/admin/lookups` | admin | FR-ADM-05 |
 | S28 | İşlem Kayıtları | `/admin/audit-logs` | admin | FR-ADM-07 |
+| S29 | Tüm Başvurular | `/career/applications` | career_center, admin | FR-CAR-03 |
+| S30 | Başvuru Detayı (salt okunur) | `/career/applications/:id` | career_center, admin | FR-CAR-03 |
 
 ---
 
@@ -254,8 +259,8 @@ flowchart TD
 |---|---|
 | student | CV doluluk kartı (%; eksikse "CV'ni tamamla" butonu), başvuru özeti (toplam/bekleyen/kabul/red), yaklaşan mülakat, önerilen son ilanlar |
 | company | Onay bekliyorsa uyarı banner'ı (FR-COMP-04), aktif ilan sayısı, yeni başvurular, ilan bazlı başvuru sayıları, "Yeni ilan" butonu |
-| career_center | Onay bekleyen şirket sayısı (dokununca S21), genel istatistik kartları |
-| admin | Toplam kullanıcı/şirket/ilan/başvuru kartları, hızlı erişim: S25, S21, S26, S27, S28 |
+| career_center | Onay bekleyen şirket sayısı (dokununca S21), "Tüm başvurular" (S29), genel istatistik kartları |
+| admin | Toplam kullanıcı/şirket/ilan/başvuru kartları, hızlı erişim: S25, S21, S29, S26, S27, S28 |
 - Empty (öğrenci, ilan yok): "Şu an yayında ilan bulunmuyor."
 
 ### S06 – İlan Listesi + Arama/Filtre
@@ -371,6 +376,14 @@ flowchart TD
 ### S28 – İşlem Kayıtları
 - Kronolojik liste: işlem, yapan, hedef, tarih. İşlem türüne göre filtre. Salt okunur.
 - Empty: "Kayıt bulunmuyor."
+
+### S29 – Tüm Başvurular
+- Durum chip'leri + liste, en yeni üstte, 50'şer büyür. Kart: öğrenci, üniversite, ilan, şirket, tarih, `StatusChip`. Dokununca S30.
+- Empty: "Bu filtreye uygun başvuru yok."
+
+### S30 – Başvuru Detayı (salt okunur)
+- S19 ile aynı içerik: CV, ön yazı, durum geçmişi. Karar butonları ve mülakat bölümü yoktur.
+- **İlanı gör** → S07 (ilan kapanmış olsa da açılır).
 
 ---
 

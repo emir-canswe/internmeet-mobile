@@ -11,6 +11,7 @@ import '../../domain/entities/application.dart';
 import '../../domain/entities/application_detail.dart';
 import '../../domain/usecases/apply_to_posting_use_case.dart';
 import '../../domain/usecases/change_application_status_use_case.dart';
+import '../../domain/usecases/watch_all_applications_use_case.dart';
 import '../../domain/usecases/watch_application_detail_use_case.dart';
 import '../../domain/usecases/watch_company_applications_use_case.dart';
 import '../../domain/usecases/watch_my_applications_use_case.dart';
@@ -19,6 +20,7 @@ import '../../domain/usecases/withdraw_application_use_case.dart';
 /// get_it'teki use case'ler; testlerde sahteleriyle değiştirilir.
 final applyToPostingUseCaseProvider = Provider<ApplyToPostingUseCase>((ref) => sl());
 final changeApplicationStatusUseCaseProvider = Provider<ChangeApplicationStatusUseCase>((ref) => sl());
+final watchAllApplicationsUseCaseProvider = Provider<WatchAllApplicationsUseCase>((ref) => sl());
 final watchApplicationDetailUseCaseProvider = Provider<WatchApplicationDetailUseCase>((ref) => sl());
 final watchCompanyApplicationsUseCaseProvider = Provider<WatchCompanyApplicationsUseCase>((ref) => sl());
 final watchMyApplicationsUseCaseProvider = Provider<WatchMyApplicationsUseCase>((ref) => sl());
@@ -39,17 +41,19 @@ final applicationDetailProvider = StreamProvider.autoDispose.family<ApplicationD
     (ref, applicationId) => ref.watch(watchApplicationDetailUseCaseProvider)(applicationId),
     retry: _noRetry);
 
-/// Şirketin gördüğü öğrenci CV'si (S19).
+/// Şirketin (S19) ve kariyer merkezinin (S30) gördüğü öğrenci CV'si.
 final applicantCvProvider = FutureProvider.autoDispose.family<StudentCv, String>((ref, studentId) async {
   final result = await ref.watch(getStudentCvUseCaseProvider)(studentId);
   return result.when(success: (cv) => cv, failure: (failure) => throw failure);
 }, retry: _noRetry);
 
-/// Şirketin başvuru listesinde o an okunan kayıt sayısı; "Daha fazla göster" ile artar (NFR-05).
+/// Başvuru listesinde o an okunan kayıt sayısı; "Daha fazla göster" ile artar (NFR-05).
 final companyApplicationsLimitProvider = NotifierProvider.autoDispose
-    .family<CompanyApplicationsLimit, int, String?>((_) => CompanyApplicationsLimit());
+    .family<ApplicationsLimit, int, String?>((_) => ApplicationsLimit());
 
-class CompanyApplicationsLimit extends Notifier<int> {
+final allApplicationsLimitProvider = NotifierProvider.autoDispose<ApplicationsLimit, int>(ApplicationsLimit.new);
+
+class ApplicationsLimit extends Notifier<int> {
   static const pageSize = 50;
 
   @override
@@ -69,3 +73,8 @@ final companyApplicationsProvider =
     limit: ref.watch(companyApplicationsLimitProvider(postingId)),
   ));
 }, retry: _noRetry);
+
+/// Sistemdeki bütün başvurular, canlı (S29).
+final allApplicationsProvider = StreamProvider.autoDispose<List<Application>>(
+    (ref) => ref.watch(watchAllApplicationsUseCaseProvider)(limit: ref.watch(allApplicationsLimitProvider)),
+    retry: _noRetry);

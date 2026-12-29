@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/application/presentation/screens/all_applications_screen.dart';
 import '../../features/application/presentation/screens/applicant_detail_screen.dart';
 import '../../features/application/presentation/screens/application_detail_screen.dart';
 import '../../features/application/presentation/screens/company_applications_screen.dart';
@@ -139,6 +140,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => InterviewFormScreen.edit(interviewId: state.pathParameters['id']!),
       ),
       GoRoute(path: AppRoutes.companyApprovals, builder: (_, _) => const CompanyApprovalsScreen()), // S21
+      GoRoute(path: AppRoutes.allApplications, builder: (_, _) => const AllApplicationsScreen()), // S29
+      GoRoute(
+        path: AppRoutes.staffApplicationDetail, // S30
+        builder: (_, state) => ApplicantDetailScreen.readOnly(applicationId: state.pathParameters['id']!),
+      ),
       GoRoute(path: AppRoutes.notifications, builder: (_, _) => const NotificationsScreen()), // S23
       GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsScreen()), // S24
       GoRoute(path: AppRoutes.adminLookups, builder: (_, _) => const SystemDataScreen()), // S27

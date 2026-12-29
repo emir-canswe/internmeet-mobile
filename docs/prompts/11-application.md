@@ -56,3 +56,13 @@ _Testler ve emülatörle doğrulandı; gerçek Firebase'de henüz denenmedi._
 - **Sonraki prompt'a kalan (12):** "Mülakata çağır" şimdilik yalnızca durumu `interview` yapıyor; S20 (mülakat planlama)
   bu butona bağlanacak. Bildirimler yazılıyor ama ekranı 13'te.
 - **Dokümanda yapılan güncellemeler:** `modules/application.md` §4, §6; `modules/README.md`
+
+### Çalıştırma #2
+- **Tarih:** 2026-12-29
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **İstek:** Projede kalan eksikleri bulup tamamlamak. Test raporundaki tek açık gereksinim FR-CAR-03'tü.
+- **Sonuç:** Kariyer merkezi ve admin için S29 (Tüm Başvurular) ve S30 (salt okunur detay) eklendi. Yeni güvenlik kuralı,
+  indeks ya da paket gerekmedi. Test sayıları: [07-test-report.md](../07-test-report.md). Canlı projede henüz denenmedi.
+- **Oluşan dosyalar:** `all_applications_screen.dart`, `application_filter_list.dart` (S18 ile ortak),
+  `watch_all_applications_use_case.dart`
+- **Dokümanda yapılan güncellemeler:** `05` §5–7, `06` §4, `modules/application.md`, `07-test-report.md`

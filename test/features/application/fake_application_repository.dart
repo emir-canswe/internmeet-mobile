@@ -49,6 +49,9 @@ class FakeApplicationRepository implements ApplicationRepository {
           .toList());
 
   @override
+  Stream<List<Application>> watchAll({required int limit}) => _watch(() => applications.take(limit).toList());
+
+  @override
   Stream<ApplicationDetail> watchDetail(String applicationId) => _watch(() => ApplicationDetail(
         application: applications.firstWhere((item) => item.id == applicationId),
         history: [

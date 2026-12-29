@@ -34,8 +34,8 @@ android {
 
     buildTypes {
         release {
-            // TODO: Yayın sürümü için kendi imza ayarımızı ekle.
-            // Şimdilik debug anahtarıyla imzalanıyor, böylece `flutter run --release` çalışıyor.
+            // Debug anahtarıyla imzalanır; telefona kurmak için yeterlidir.
+            // Play Store'a yüklenecek olursa kendi imza anahtarımız gerekir.
             signingConfig = signingConfigs.getByName("debug")
         }
     }

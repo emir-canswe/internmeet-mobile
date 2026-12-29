@@ -5,14 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/app_scaffold.dart';
-import '../../../../core/widgets/async_value_view.dart';
-import '../../../../core/widgets/choice_chip_bar.dart';
-import '../../../../core/widgets/empty_view.dart';
 import '../../../posting/presentation/providers/posting_providers.dart';
-import '../../domain/entities/application.dart';
-import '../../domain/entities/application_status.dart';
 import '../providers/application_providers.dart';
 import '../widgets/application_card.dart';
+import '../widgets/application_filter_list.dart';
 
 /// S18 – Şirkete gelen başvurular; ilana ve duruma göre filtrelenir (FR-APP-05).
 class CompanyApplicationsScreen extends ConsumerStatefulWidget {
@@ -27,12 +23,10 @@ class CompanyApplicationsScreen extends ConsumerStatefulWidget {
 
 class _CompanyApplicationsScreenState extends ConsumerState<CompanyApplicationsScreen> {
   late String? _postingId = widget.postingId;
-  ApplicationStatus? _status;
 
   @override
   Widget build(BuildContext context) {
     final provider = companyApplicationsProvider(_postingId);
-    final limit = ref.watch(companyApplicationsLimitProvider(_postingId));
     return AppScaffold(
       title: 'Gelen Başvurular',
       body: Column(
@@ -41,26 +35,15 @@ class _CompanyApplicationsScreenState extends ConsumerState<CompanyApplicationsS
             padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, 0),
             child: _postingDropdown(),
           ),
-          ChoiceChipBar(
-            values: ApplicationStatus.values,
-            labelOf: (status) => status.displayName,
-            selected: _status,
-            onSelected: (status) => setState(() => _status = status),
-          ),
           Expanded(
-            child: AsyncValueView<List<Application>>(
+            child: ApplicationFilterList(
               value: ref.watch(provider),
-              keepPreviousData: true,
+              limit: ref.watch(companyApplicationsLimitProvider(_postingId)),
+              onShowMore: ref.read(companyApplicationsLimitProvider(_postingId).notifier).showMore,
               onRetry: () => ref.invalidate(provider),
-              data: (applications) => _ApplicationList(
-                applications: [
-                  for (final item in applications)
-                    if (_status == null || item.status == _status) item,
-                ],
-                // Liste sınıra ulaştıysa arkasında başka başvuru olabilir.
-                onShowMore: applications.length < limit
-                    ? null
-                    : ref.read(companyApplicationsLimitProvider(_postingId).notifier).showMore,
+              cardBuilder: (application) => ApplicationCard.forCompany(
+                application: application,
+                onTap: () => context.push(AppRoutes.applicantDetailOf(application.id)),
               ),
             ),
           ),
@@ -83,36 +66,6 @@ class _CompanyApplicationsScreenState extends ConsumerState<CompanyApplicationsS
         const DropdownMenuItem(value: null, child: Text('Tüm ilanlar')),
         for (final posting in postings)
           DropdownMenuItem(value: posting.id, child: Text(posting.info.title, overflow: TextOverflow.ellipsis)),
-      ],
-    );
-  }
-}
-
-class _ApplicationList extends StatelessWidget {
-  const _ApplicationList({required this.applications, required this.onShowMore});
-
-  final List<Application> applications;
-
-  /// null ise başka başvuru yoktur.
-  final VoidCallback? onShowMore;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.screen),
-      children: [
-        if (applications.isEmpty)
-          const EmptyView(message: 'Bu filtreye uygun başvuru yok.', icon: Icons.people_outline),
-        for (final application in applications)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: ApplicationCard.forCompany(
-              application: application,
-              onTap: () => context.push(AppRoutes.applicantDetailOf(application.id)),
-            ),
-          ),
-        if (onShowMore != null)
-          TextButton(onPressed: onShowMore, child: const Text('Daha fazla göster')),
       ],
     );
   }

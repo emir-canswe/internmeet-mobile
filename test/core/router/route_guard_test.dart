@@ -100,7 +100,7 @@ void main() {
         AppRoutes.companyApplications, '/company/applicants/a1', AppRoutes.interviewNew, '/company/interviews/i1',
         AppRoutes.notifications, AppRoutes.reports,
       ],
-      AppRole.careerCenter: [AppRoutes.companyApprovals, AppRoutes.notifications, AppRoutes.reports],
+      AppRole.careerCenter: [AppRoutes.companyApprovals, AppRoutes.allApplications, AppRoutes.notifications, AppRoutes.reports],
       AppRole.admin: [
         AppRoutes.companyApprovals, AppRoutes.adminUsers, AppRoutes.adminRoles, AppRoutes.adminLookups,
         AppRoutes.adminAuditLogs, AppRoutes.notifications, AppRoutes.reports,

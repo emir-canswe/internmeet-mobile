@@ -77,13 +77,13 @@ Beklemede ──► İnceleniyor ──► Mülakat ──► Kabul Edildi
 | Geliştirme yaklaşımı | PDD – Prompt Driven Development |
 
 ## 9. Başarı Kriterleri (Hoca gereksinimleri)
-- [ ] En az 15 Firestore koleksiyonu ve ilişkileri (`04-database-design.md`)
-- [ ] En az 15 ekran (`05-ui-ux-guidelines.md`)
-- [ ] Online Firebase entegrasyonu, gerçek CRUD işlemleri
-- [ ] Authentication + backend tarafında Authorization (Security Rules)
-- [ ] En az 4 rol ve işlem bazlı (CRUD) yetkilendirme
-- [ ] Android'de çalışan uygulama
-- [ ] PDD dokümanları ve prompt kayıtları (`docs/`)
+- [x] En az 15 Firestore koleksiyonu ve ilişkileri (`04-database-design.md`) – 23 tasarlandı, 22'si kodda kullanılıyor (`app_settings` kullanılmıyor)
+- [x] En az 15 ekran (`05-ui-ux-guidelines.md`) – 30 ekran
+- [ ] Online Firebase entegrasyonu, gerçek CRUD işlemleri – kodlandı, emulator'de denendi; canlı projede başlangıç verisi yüklenip denenecek
+- [x] Authentication + backend tarafında Authorization (Security Rules)
+- [x] En az 4 rol ve işlem bazlı (CRUD) yetkilendirme
+- [x] Android'de çalışan uygulama
+- [x] PDD dokümanları ve prompt kayıtları (`docs/`)
 
 ## 10. Doküman Haritası
 | Doküman | İçerik |
