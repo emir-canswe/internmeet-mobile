@@ -19,16 +19,20 @@ Dosyalar: `lib/features/posting/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-İlan ekranlarını yapalım (05 §7 S06, S07, S13, S16, S17).
+İlan ekranlarını yapalım.
 
-1. S06: arama + filtre bottom sheet'i + sonsuz kaydırma.
-2. S07: 05 §7 S07'deki bütün durumlara göre alttaki buton değişsin; "Başvur" şimdilik ApplyButton'da
-   placeholder callback olsun.
-3. S13: kayıtlı ilanlar.
-4. S16: 3 sekme (yayında / taslak / kapalı).
-5. S17: taslak kaydet / yayınla.
+İlan listesinde arama ve filtre olsun, aşağı kaydırdıkça yenileri gelsin.
+
+İlana girince alttaki buton duruma göre değişsin. Misafirse giriş yap desin, CV'si eksikse onu tamamlatsın,
+başvurduysa başvurdun yazsın, ilan kapalıysa onu göstersin. "Başvur" şimdilik boş dursun, başvuru
+modülünde bağlarız.
+
+Öğrencinin kaydettiği ilanlar için de bir ekran olsun.
+
+Şirket kendi ilanlarını yayında, taslak, kapalı diye ayrı görsün. İlan yazarken ister taslak kaydetsin
+ister yayınlasın.
 ```
 
 ## Kabul Kriterleri

@@ -16,15 +16,17 @@ Dosyalar: `lib/features/interview/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Mülakat ekranlarını yapalım (05 §7 S14, S20).
+Mülakat ekranlarını yapalım.
 
-1. S20: tarih ve saat seçici (geçmiş tarih seçilemesin), türe göre link ya da adres alanı, düzenlerken
-   "İptal et" ve tarih geçmişse "Sonuç gir".
-2. S14: yaklaşan / geçmiş diye ayır. Linke dokununca panoya kopyalasın + SnackBar göstersin
-   (url_launcher ekleme, dokümanda yok).
-3. S19'daki "Mülakata çağır" butonu başvuruyu interview yapıp S20'ye götürsün.
+Şirket takvimden gün ve saat seçsin, geçmiş gün seçilemesin. Online seçerse link, yüz yüze seçerse adres
+yeri çıksın. Sonradan girince iptal edebilsin, saati geçtiyse sonucunu yazabilsin.
+
+Öğrenci mülakatlarını yaklaşan ve geçmiş diye ayrı görsün. Linke dokununca kopyalansın, bunun için yeni
+paket ekleme.
+
+Başvurudaki "Mülakata çağır" butonuna basınca da direkt bu ekrana gelsin.
 ```
 
 ## Kabul Kriterleri

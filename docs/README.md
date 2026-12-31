@@ -356,6 +356,9 @@ emulator'de).
 **5. Dört modül dokümanındaki eksiği tamamladık.** Ana sayfa, raporlar, rol yönetimi ve sabit veriler dokümanlarında hata
 yönetimi bölümü yoktu; koddaki davranışa göre eklendi.
 
+**6. Prompt metinlerini sadeleştirdik.** `prompts/` altındaki istekler teknik terimler yerine gündelik dille yeniden yazıldı.
+Teknik ayrıntılar `docs/` içinde duruyor. Kod ilk metinlerle üretilmişti ve değişmedi; ilk metinler git geçmişinde.
+
 **Kalan:** Başvuru, mülakat ve bildirim akışını telefonda canlı verilerle denemek.
 
 ---

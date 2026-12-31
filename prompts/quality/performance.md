@@ -15,14 +15,18 @@ butonu aşağıda kalıyor, onu düzelt.
 ```
 Aynı sonucu almak için kullanılacak ayrıntılı hali (sonradan yazıldı):
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-1. Ana sekmelerin verisi oturum boyunca hazır dursun; sekmeye dönünce sunucudan yeniden beklenmesin.
-   Oturum değişince önceki kullanıcının verisi hemen silinsin. Hata saklanmasın. Paket ekleme.
-2. Tam sayfa formlarda kaydet butonu altta sabit olsun, klavye açıkken de görünsün. Hata varsa ilk
-   hatalı alana kaydırılsın.
-3. Telefona debug değil release sürümü kur.
-4. Üçünün de testini yaz; başka kullanıcının verisinin görünmediğini özellikle test et.
+Sekmeler arası geçerken her seferinde baştan yüklenmesin, bir kere gelen veri dursun. Ama çıkış yapıp
+başkası girince önceki kişinin bilgileri kesinlikle görünmesin. Hata olduysa da öyle takılı kalmasın,
+tekrar denesin. Yeni paket ekleme.
+
+Uzun formlarda kaydet butonu hep altta sabit dursun, klavye açılınca da görünsün. Yanlış doldurduğum yer
+varsa oraya kaydırsın.
+
+Telefona da hızlı olan sürümü kur, deneme sürümü kasıyor.
+
+Bunların testini yaz, en çok da başkasının bilgisi görünüyor mu ona bak.
 ```
 
 ## Kabul Kriterleri

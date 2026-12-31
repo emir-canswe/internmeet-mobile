@@ -1,6 +1,6 @@
 # Ortak Kurallar
 
-Prompt'ların başındaki **`[Ortak Kurallar]`** satırı bu klasördeki dört dosyanın tamamı demektir. Kurallar tek yerde
+Prompt'ların başındaki **"Önce rules klasöründeki kurallara bak"** satırı bu klasördeki dört dosyanın tamamı demektir. Kurallar tek yerde
 durur; her prompt'a kopyalanmaz. Bir kural değişince yalnızca buradaki dosya güncellenir.
 
 | Dosya | Konu |

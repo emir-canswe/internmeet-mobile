@@ -24,21 +24,23 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Başvuru modülünün yetkilerini yaz. Uygulamadaki her kontrolün aynısı sunucuda da olsun; biri uygulamayı
-atlatıp doğrudan Firestore'a yazsa bile kural engellesin.
+Başvuruda kim ne yapabilir onu ayarlayalım. Sadece uygulamada değil sunucuda da kontrol olsun, biri
+uygulamayı atlatıp veritabanına kendisi yazmaya kalkarsa engellensin.
 
-1. Başvuru oluştururken: doküman ID'si {postingId}_{uid} olsun (DB-01, ikinci başvuru böyle engelleniyor),
-   studentId kendi uid'si, durum pending, CV tamam olsun; ilan yayında olsun, tarihi geçmemiş ve
-   kontenjanı dolmamış olsun.
-2. Durum geçişleri 06 §3.1'deki tabloyla aynı olsun. Örneğin pending → accepted reddedilsin.
-3. Kabul edilirken ilanın acceptedCount'u aynı işlemde 1 artmıyorsa reddet (DB-02).
-4. Öğrenci yalnızca withdrawn yapabilsin, accepted yapamasın.
-5. Şirket yalnızca kendi companyId'sinin başvurularını okuyabilsin. Kariyer merkezi ve admin okusun ama
-   değiştiremesin.
-6. Durum geçmişi (status_history) gerçek durumla aynı olsun, sonradan değiştirilemesin ve silinemesin.
-7. Bunların her biri için rules.test.js'e izinli ve reddedilen test yaz.
+Öğrenci sadece kendi adına başvursun. CV'si eksikse, ilan yayında değilse, tarihi geçmişse ya da
+kontenjan dolmuşsa başvuramasın. Aynı ilana ikinci başvuruyu da kabul etme.
+
+Öğrenci başvurusunu sadece geri çekebilsin, kendini kabul edemesin.
+
+Şirket sadece kendine gelen başvuruları görsün. Beklemedeki başvuruyu direkt kabul edemesin, sırayla gitsin.
+Kabul edince ilandaki kabul sayısı da artmıyorsa reddet.
+
+Kariyer merkezi ile admin hepsini görsün ama değiştiremesin. Durum geçmişini de kimse sonradan
+değiştiremesin, silemesin.
+
+Hem izin verilenlerin hem reddedilenlerin testini yaz.
 ```
 
 ## Kabul Kriterleri

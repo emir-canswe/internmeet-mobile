@@ -1,9 +1,9 @@
 # Kural – Veri ve Yetki
 
 ```text
-- Firestore'daki koleksiyon ve alan adlarını docs/04-database-design.md'den birebir al.
-  Koleksiyon adlarını sadece core/constants/firestore_collections.dart'tan kullan.
-- Yetkiler docs/06-authentication-authorization.md'ye uysun.
+- Veritabanındaki isimleri veritabanı dokümanından aynen al, kendin isim uydurma. Bu isimler kodda da tek
+  yerde dursun.
+- Kim ne yapabilir yetki dokümanında yazıyor, ona uy.
 ```
 
 **Kodda karşılığı:** `lib/core/constants/firestore_collections.dart`, `lib/core/services/permission_service.dart`,

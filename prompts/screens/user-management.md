@@ -16,13 +16,14 @@ Dosyalar: `lib/features/user_management/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Kullanıcı yönetimi ekranlarını yapalım (05 §7 S25, S28).
+Kullanıcı yönetimi ekranlarını yapalım.
 
-1. S25: e-postanın başına göre arama + rol filtresi + sayfalama; kullanıcıya dokununca bottom sheet
-   (rol değiştir, pasifleştir). Admin kendi kartında bu butonları görmesin.
-2. S28: işlem türüne göre filtre, sadece okunur liste.
+Admin e-postaya göre arasın, role göre filtrelesin. Kullanıcıya dokununca alttan açılsın, oradan rolünü
+değiştirsin ya da hesabını kapatsın. Kendi hesabında bu butonlar çıkmasın.
+
+İşlem kayıtları için de ayrı ekran olsun, ne yapıldığına göre filtrelensin, sadece bakılsın.
 ```
 
 ## Kabul Kriterleri

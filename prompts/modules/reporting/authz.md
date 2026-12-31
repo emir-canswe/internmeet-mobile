@@ -24,15 +24,17 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Raporların yetkilerini ayarla: herkes sadece kendi verisini görsün (REP-R4).
+Raporlarda kim ne görür onu ayarlayalım.
 
-1. Şirket raporu sorgularında her zaman companyId, öğrenci raporunda studentId koşulu olsun.
-2. Sistem geneli sorguları yalnızca kariyer merkezi ve admin çalıştırabilsin; koşulsuz sayım sorgusunu
-   şirket gönderirse kural reddetsin.
-3. /reports sayfası report.read yetkisini istesin.
-4. count() sorgularının izinli ve reddedilen hallerini kural testine ekle.
+Herkes sadece kendi raporunu görsün. Şirket kendi ilanlarınınkini, öğrenci kendi başvurularınınkini görsün.
+Bütün sistemin raporunu sadece kariyer merkezi ile admin görsün.
+
+Şirket bütün sistemin sayılarını çekmeye çalışırsa sunucu reddetsin. Rapor yetkisi olmayan bu sayfaya
+hiç giremesin.
+
+Hem izin verileni hem reddedileni test et.
 ```
 
 ## Kabul Kriterleri

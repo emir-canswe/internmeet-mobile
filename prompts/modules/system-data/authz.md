@@ -22,15 +22,16 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Sabit verilerin yetkilerini ayarla.
+Bu listelerde kim ne yapabilir onu ayarlayalım.
 
-1. firestore.rules: sectors, cities, universities ve skills koleksiyonlarını herkes okusun (misafir de
-   ilan filtresinde kullanıyor), yalnızca admin yazsın.
-2. /admin/lookups sayfasına yalnızca admin girsin, sayfa lookup.update yetkisini istesin.
-3. Kayıt silinmesin, pasifleştirilsin (SYS-R3); ekrana silme butonu koyma.
-4. Öğrencinin sektör ekleyemediğini kural testiyle göster.
+Listeleri herkes görsün, misafir de görsün çünkü ilan filtrelerken lazım. Ama sadece admin eklesin ve
+değiştirsin, o sayfaya da sadece admin girsin.
+
+Silme butonu koyma, pasif yapmak yeterli. Silersek eski ilanlar bozulur.
+
+Öğrenci sektör eklemeye çalışırsa reddediyor mu test et.
 ```
 
 ## Kabul Kriterleri

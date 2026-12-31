@@ -31,14 +31,14 @@ teknoloji tablosuna eklenmeli.
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Rapor modülünü yazalım: features/report, reporting.md §4'teki gibi. fl_chart'ı ekledim.
+Şimdi raporları yapalım, grafik için fl_chart'ı ekledim onu kullan.
 
-1. Sayıları count() aggregate sorgularıyla al, bütün dokümanları indirme.
-2. REP-R1 kabul oranı (payda 0 ise "–" yazsın), REP-R2 sektör dağılımı, REP-R3 en çok başvuru alan
-   5 ilan.
-3. T-REP-01..03 testlerini yaz.
+Kaç başvuru var, yüzde kaçı kabul edilmiş, ilanlar hangi sektörde, en çok başvuru alan 5 ilan hangisi,
+bunlar görünsün. Hiç veri yoksa yüzde yerine "–" yazsın.
+
+Sayıları alırken bütün kayıtları indirme, sadece sayısını al ki hızlı olsun. Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

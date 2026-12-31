@@ -23,12 +23,12 @@ prompts/
 |---|---|
 | 1. Gereksinim | [02-functional-requirements.md](../docs/02-functional-requirements.md) → FR-APP-07 |
 | 2. İş kuralı | [application.md](../docs/modules/application.md) §6.3 |
-| 3. Prompt | [application/base.md](modules/application/base.md) madde 4, [authz.md](modules/application/authz.md) madde 3 |
+| 3. Prompt | [application/base.md](modules/application/base.md) → "Kabul ederken kontenjana bak", [authz.md](modules/application/authz.md) |
 | 4. Kod | `application_repository_impl.dart` → `_addAcceptance`, `firestore.rules` → `companyDecides` |
 | 5. Test | T-APP-04, AT-12 → [07-test-report.md](../docs/07-test-report.md) |
 
 ## Kullanım
-1. [rules/](rules/README.md) içindeki kuralları ver (`[Ortak Kurallar]`).
+1. [rules/](rules/README.md) içindeki kuralları ver; prompt'ların ilk satırı bunlara gönderir.
 2. Prompt dosyasının **Bağlam** bölümündeki dokümanları ekle.
 3. Modülde sıra: `base.md` → `authz.md` → `screens/<modül>.md`.
 4. Üretilen kodu incele → `flutter analyze` → `flutter test` → kabul kriterlerini tek tek kontrol et.
@@ -72,9 +72,11 @@ Numaralar geliştirme sırasıdır; dokümanlarda "Prompt 11" gibi geçer.
 ## Bu Yapı Nasıl Oluştu
 Prompt'lar ilk başta modül başına tek dosyaydı (`docs/prompts/00…18`) ve **kod o hâlleriyle yazdırıldı**. 31 Aralık
 2026'da hocanın önerdiği yapıya göre klasörlere bölündü:
-- `base.md` ve `screens/` içindeki istekler eski dosyalardan taşındı, maddeler yeniden numaralandı.
+- `base.md` ve `screens/` içindeki istekler eski dosyalardan taşındı.
 - `authz.md` dosyaları o gün yazıldı. İstekler önceden 05 numaralı prompt'ta ve `docs/06`'da dağınıktı.
 - Çalıştırma kayıtları olduğu gibi `base.md` içinde kaldı. Bölme sırasında uygulama kodu değişmedi.
+- Aynı gün prompt metinleri sade bir dille yeniden yazıldı; teknik ayrıntılar `docs/` içinde. Kayıtlardaki
+  sonuçlar ilk metinlerle alındı, o metinler git geçmişinde duruyor.
 
 ## Çalıştırma Kaydı Şablonu
 ```markdown

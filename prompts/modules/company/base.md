@@ -28,17 +28,20 @@
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Şirket modülünü yazalım: features/company, company-management.md §4'teki gibi.
+Şimdi şirket kısmını yapalım.
 
-1. Şirket oluşturma tek batch'te olsun: companies + company_members + users.companyId (COMP-R1).
-   COMP-R2 kontrolünü de yap.
-2. Onay ve red de tek batch: şirket alanları + bildirim (NOT-R3) + audit log (COMP-R4, COMP-R5).
-3. Reddedilen şirket düzenleyip tekrar gönderebilsin: rejected → pending (COMP-R6).
-4. Şirket adı, sektörü ya da şehri değişirse ilanlardaki kopyaları da batch ile güncelle (COMP-R7).
-   internship_postings sorgusunu bu modülün data katmanında yap, posting feature'ına bağımlılık ekleme.
-5. T-COMP-01..04 ve T-COMP-06 testlerini yaz.
+Şirket hesabı açan kişi şirketinin bilgilerini girsin, bir kişinin tek şirketi olsun. Şirket hemen
+yayına girmesin, önce kariyer merkezi onaylasın.
+
+Onaylanınca ya da reddedilince şirkete bildirim gitsin, kimin yaptığı da işlem kayıtlarına yazılsın.
+Reddedilirse sebebini görsün, düzeltip tekrar gönderebilsin.
+
+Şirket adını, sektörünü ya da şehrini değiştirirse ilanlarında da değişsin, eskisi kalmasın. Ama bunun
+için şirket modülünü ilan modülüne bağlama, ayrı dursunlar.
+
+Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

@@ -29,14 +29,16 @@ admin'in rol yetkilerini yönettiği ekran.
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Rol ve yetki yönetimini yazalım: features/role_management, role-management.md §4'teki gibi.
+Şimdi rol ve yetki kısmını yapalım.
 
-1. RolePermissionsProvider giriş yapan kullanıcının rol dokümanını dinleyip Set<Permission> versin
-   (ROLE-R1). Okuyamazsa DefaultPermissions'a dönsün (ROLE-R3).
-2. PermissionService'in firestore'dan okuyan halini yaz, DI'da varsayılanın yerine bu geçsin (ROLE-R2).
-3. T-ROLE-01..04 testlerini yaz.
+Admin hangi rolün ne yapabileceğini uygulamadan değiştirebilsin. Bir yetkiyi kapatınca o roldeki
+kullanıcıda hemen etkisini göstersin, uygulamayı kapatıp açması gerekmesin.
+
+İnternet falan yüzünden yetkiler okunamazsa uygulama bozulmasın, varsayılan yetkilerle devam etsin.
+
+Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

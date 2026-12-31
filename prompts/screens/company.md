@@ -17,13 +17,18 @@ Dosyalar: `lib/features/company/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Şirket ekranlarını yapalım (05 §7 S08, S15, S21).
+Şirket ekranlarını yapalım.
 
-1. S15: şirket formu, üstte durum banner'ı (onay bekliyor / onaylı / reddedildi + gerekçe).
-2. S08: herkese açık şirket sayfası. Şirketin yayındaki ilanlarını da listele (10'da eklenecek).
-3. S21: 3 sekme (bekleyen / onaylanan / reddedilen) + inceleme bottom sheet'i.
+Şirket bilgilerini doldurduğu bir form olsun, üstünde de durumu yazsın: onay bekliyor, onaylandı ya da
+reddedildi. Reddedildiyse sebebi de görünsün.
+
+Herkesin görebileceği bir şirket sayfası olsun, orada yayındaki ilanları da çıksın. İlanları sonraki
+adımda ekleriz.
+
+Kariyer merkezi için de bekleyen, onaylanan, reddedilen diye üç sekme olsun, şirkete dokununca açılıp
+inceleyebilsin.
 ```
 
 ## Kabul Kriterleri

@@ -20,28 +20,31 @@ Dosyalar: `lib/features/application/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Başvuru ekranlarını yapalım (05 §7 S11, S12, S18, S19).
+Başvuru ekranlarını yapalım.
 
-1. S11: 3 sekme (tümü / devam eden / sonuçlanan).
-2. S12: durum geçmişi zaman çizelgesi olarak.
-3. S18: ilan + durum filtresi.
-4. S19: CvReadonlyView + sadece geçerli geçişlerin butonları; kontenjan doluysa "Kabul et" pasif.
-5. posting modülündeki ApplyButton placeholder'ını gerçek başvuru akışına bağla (cover_letter_sheet).
+Öğrenci başvurularını tümü, devam eden, sonuçlanan diye ayrı ayrı görsün. Birine girince başvurusunun
+hangi gün ne olduğunu sırayla görsün.
+
+Şirket gelen başvuruları ilana ve duruma göre filtrelesin. Adaya girince CV'sini görsün, altta da sadece
+o an yapabileceği butonlar çıksın. Kontenjan doluysa "Kabul et" basılmasın.
+
+İlandaki "Başvur" butonu şimdilik boştu, onu da gerçek başvuruya bağla, ön yazı da yazabilsin.
 ```
 
 ### S29 ve S30 (29 Aralık'ta eklendi)
 S29 ve S30 ilk planda yoktu. Test raporu FR-CAR-03'ün karşılanmadığını gösterince eklendi
 ([base.md](../modules/application/base.md), Çalıştırma #2). Aynı sonucu almak için:
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Kariyer merkezi ve admin bütün başvuruları görsün ama hiçbirini değiştiremesin (FR-CAR-03).
+Kariyer merkezi ile admin de bütün başvuruları görsün ama hiçbirini değiştiremesin.
 
-1. S29: durum filtresi + en yeni üstte liste. Filtre kodunu S18'den kopyalama, ortak widget yap.
-2. S30: S19'un salt okunur hali. Karar butonları ve mülakat bölümü olmasın, "İlanı gör" olsun.
-3. Ana sayfaya "Tüm başvurular" kartı ekle.
+En yeni üstte olsun, duruma göre filtreleyebilsinler. Filtreyi baştan yazma, şirkettekini kullan.
+
+Başvurunun içine girince kabul, red, mülakat butonları olmasın, sadece baksınlar. Oradan ilana da
+gidebilsinler. Ana sayfalarına da "Tüm başvurular" diye bir kart koy.
 ```
 
 ## Kabul Kriterleri

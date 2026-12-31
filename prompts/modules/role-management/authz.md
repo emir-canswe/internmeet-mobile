@@ -23,16 +23,19 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Rol yönetiminin yetkilerini yaz.
+Rol yönetiminde kim ne yapabilir onu ayarlayalım.
 
-1. roles ve permissions koleksiyonlarını giriş yapan herkes okusun, yalnızca admin yazsın, kimse silemesin.
-2. Admin rolünden role.update ve user.update kaldırılamasın (ROLE-R4); yoksa admin kendini kilitler.
-3. PermissionService'i üç yerde kullan: sayfa yönlendirmesi (router), alt menü ve butonlar (RoleGate).
-   Admin yetkiyi kaldırınca üçü de anında değişsin (ROLE-R2).
-4. Her yetki değişikliği işlem kaydıyla aynı batch'te yazılsın (ROLE-R5).
-5. Unutma: buradaki yetkiler arayüz içindir. Asıl koruma firestore.rules'daki rol kontrolüdür.
+Rolleri giriş yapan herkes okuyabilsin ama sadece admin değiştirsin, kimse silemesin.
+
+Admin yanlışlıkla kendi yetkisini kapatıp kendini kilitlemesin, buna izin verme.
+
+Bir yetki kapanınca hem menüden gitsin, hem buton kaybolsun, hem de o sayfaya giremesin.
+
+Yetki değişince kim değiştirdi işlem kaydına yazılsın.
+
+Unutma, buton gizlemek yetmez. Asıl kontrol sunucuda olsun.
 ```
 
 ## Kabul Kriterleri

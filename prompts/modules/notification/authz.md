@@ -21,15 +21,18 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Bildirimlerin yetkilerini yaz.
+Bildirimlerde kim ne yapabilir onu ayarlayalım.
 
-1. Herkes yalnızca userId'si kendisi olan bildirimleri okusun ve silsin.
-2. Güncellemede yalnızca isRead alanı değişebilsin; başlık ve metin değiştirilemesin.
-3. Bildirim başkasına yazıldığı için (ör. şirket → öğrenci) oluşturma izni aktif kullanıcılarda olsun; ama
-   createdBy kendi uid'si olsun ve bildirim okunmamış başlasın.
-4. Başkasının bildirimini okuma denemesinin reddedildiğini test et.
+Herkes sadece kendi bildirimini görsün ve silsin, başkasınınkine bakamasın.
+
+Bildirimin yazısını kimse değiştiremesin, sadece okundu yapılabilsin.
+
+Şirket öğrenciye bildirim gönderebiliyor, o yüzden başkasına bildirim yazmak serbest olsun. Ama kimin
+gönderdiği belli olsun, başkasının adıyla gönderemesin. Hesabı kapalı olan da gönderemesin.
+
+Başkasının bildirimini okumayı dene, reddediyor mu test et.
 ```
 
 ## Kabul Kriterleri

@@ -34,20 +34,19 @@ Backend tarafı yetkilendirmeyi uygulamak ve 20 yetkilendirme senaryosunu otomat
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Şimdi firestore güvenlik kurallarını ve testlerini yazalım. Hoca özellikle yetkinin backend'de de
-kontrol edilmesini istiyor, burası önemli.
+Şimdi güvenlik kurallarını yazalım. Hoca yetkinin arka tarafta da kontrol edilmesini istiyor, burası önemli.
 
-1. firestore.rules → 06 §6'daki taslağı temel al. Taslakta sözdizimi hatası varsa düzelt ama neyi
-   değiştirdiysen en sonda "Dokümandan Sapmalar" başlığı altında yaz. Bunlara ek olarak:
-   - createdAt / updatedAt alanları request.time'a eşit mi kontrol et (DB-12).
-   - Zorunlu alanlar var mı ve tipleri doğru mu kontrol eden yardımcı fonksiyonlar yaz (validPosting(data)
-     gibi), en azından users, companies, internship_postings ve applications için.
-2. test/rules/ klasörü (Node.js): package.json (@firebase/rules-unit-testing, mocha) ve rules.test.js.
-   06 §7'deki AT-01'den AT-20'ye kadar her senaryo ayrı bir test olsun. Test adı senaryo numarasıyla
-   başlasın, mesela "AT-07 öğrenci aynı ilana ikinci kez başvuramaz".
-3. Testlerin emulator'de nasıl çalıştırılacağını (firebase emulators:exec) test/rules/README.md'ye yaz.
+Kim neyi okuyabilir, neyi yazabilir dokümanda taslağı var, onu temel al. Taslakta hata bulursan düzelt
+ama neyi değiştirdiğini de bana yaz.
+
+Eksik ya da yanlış bilgiyle kayıt yapılamasın. Tarihleri de kullanıcı uyduramasın, sunucunun saati olsun.
+
+Dokümandaki 20 senaryonun hepsini ayrı ayrı test et, isminden ne olduğu anlaşılsın. Mesela "AT-07 öğrenci
+aynı ilana ikinci kez başvuramaz".
+
+Testleri nasıl çalıştıracağımı da bir README'ye yaz.
 ```
 
 ## Kabul Kriterleri

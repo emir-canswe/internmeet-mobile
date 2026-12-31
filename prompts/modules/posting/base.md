@@ -28,21 +28,24 @@
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-İlan modülünü yazalım: features/posting, internship-posting.md §4'teki gibi.
+Şimdi ilan kısmını yapalım.
 
-1. domain → Posting entity'sinde isOpenForApplication getter'ı olsun (POST-R5), başvuruya açık mı
-   hesabı sadece burada yapılsın. SearchKeywordBuilder da yaz (POST-R4), Türkçe küçük harfe çevirirken
-   İ→i, I→ı olmasına dikkat et.
-2. data → ilan listesi: status == published + deadline > now + filtreler + startAfterDocument ile
-   20'şer sayfalama (POST-R11). Sorgular 04 §6'daki indekslere uysun.
-3. Yayınla / kapat tek batch: ilan + companies.activePostingCount (POST-R3). POST-R8 ve POST-R9
-   kontrollerini de yap.
-4. Kariyer merkezi ilan kaldırınca: closed / by_career_center + bildirim + audit log (POST-R10).
-5. Kayıtlı ilan aç/kapa (POST-R12).
-6. 09'dan kalan iş: şirket adı değişince (COMP-R7) ilanların searchKeywords alanını da yenile.
-7. T-POST-01..04, T-POST-06 ve T-POST-07 testlerini yaz.
+Şirket ilan açsın. İsterse taslak olarak kaydetsin, isterse yayınlasın, sonra kapatabilsin.
+
+Öğrenciler yayındaki ilanları görsün, arasın, filtrelesin, beğendiğini kaydetsin. Tarihi geçmiş ilan
+listede çıkmasın. İlanlar 20'şer 20'şer gelsin, hepsi birden yüklenip kastırmasın.
+
+Aramada Türkçe harflere dikkat et, büyük İ ile I karışmasın.
+
+İlan başvuruya açık mı kapalı mı, bunu tek bir yerde hesapla, her ekranda ayrı ayrı yazma.
+
+Kariyer merkezi uygunsuz ilanı kaldırabilsin, şirkete bildirim gitsin, işlem kaydına da yazılsın.
+
+Şirket adını değiştirirse ilan yeni adıyla da aranınca çıksın, bu geçen adımdan kalmıştı.
+
+Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

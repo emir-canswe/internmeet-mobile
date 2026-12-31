@@ -15,12 +15,13 @@ Dosyalar: `lib/features/report/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Rapor ekranını yapalım (05 §7 S22).
+Rapor ekranını yapalım.
 
-1. Widget'lar: StatCardGrid, PieChartCard, BarChartCard (fl_chart ile).
-2. Veri yoksa grafik yerine EmptyView göster (REP-R5).
+Üstte sayılar kart kart dursun, altında pasta ve çubuk grafik olsun.
+
+Veri yoksa boş grafik gösterme, daha veri yok diye yazsın.
 ```
 
 ## Kabul Kriterleri

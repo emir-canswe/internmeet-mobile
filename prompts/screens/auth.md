@@ -25,34 +25,39 @@ Tasarımı iyi olsun, beyaz mavi renkler ağırlıkta olsun.
 ```
 Aynı sonucu almak için kullanılacak ayrıntılı hali:
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Giriş, kayıt ve şifre sıfırlama ekranlarını beyaz–mavi tasarla.
+Giriş, kayıt ve şifre sıfırlama ekranlarını güzel yapalım. Arka plan beyaz, ana renk mavi olsun, uygulama
+açık renkle açılsın. Renkleri tek yerden ayarla, her ekrana ayrı ayrı yazma.
 
-1. Renkler: zemin beyaz, ana renk mavi (#1456D9), yardımcı yüzeyler çok açık mavi. Renkleri ekranlara
-   yazma, core/theme'e koy. Uygulama açık temayla açılsın.
-2. Üç ekran ortak bir AuthLayout kullansın: üstte koyu maviden maviye geçişli başlık alanı (logo,
-   "InternMeet", ekran başlığı, kısa açıklama), altta üst köşeleri yuvarlak beyaz form alanı.
-3. Giriş: e-posta, şifre (göster/gizle), "Şifremi unuttum", "Giriş Yap", "Kayıt ol",
-   "Giriş yapmadan ilanlara göz at".
-4. Kayıt: en üstte iki büyük kart (Öğrenciyim / Şirketim), önceden seçili gelmesin. Sonra ad soyad, e-posta,
-   şifre, şifre tekrar, kişisel veri onayı ve "Verilerim nasıl kullanılıyor?" açıklaması.
-5. Şifre sıfırlama: e-posta ve "Bağlantı Gönder". Gönderince aynı ekranda sonuç göster; hesabın var olup
-   olmadığını söyleme.
-6. Hatalar alanın altında, sunucu hataları SnackBar'da. İşlem sürerken buton dönen simge göstersin.
-7. Telefonun geri tuşu kayıt ve sıfırlamadan girişe, girişten ilanlara dönsün.
-8. 360 dp telefonda büyük yazıyla ve tablette taşma olmasın, testini yaz.
+Üçü de aynı tarzda olsun: üstte mavi bir alan, içinde logo ile InternMeet yazsın, altta köşeleri yuvarlak
+beyaz form olsun.
+
+Girişte e-posta, şifre, şifreyi göster, "Şifremi unuttum", "Kayıt ol" ve "Giriş yapmadan ilanlara göz at"
+olsun.
+
+Kayıtta en üstte öğrenci misin şirket misin diye iki büyük kart olsun, hiçbiri seçili gelmesin. Altında ad
+soyad, e-posta, şifre ve şifre tekrar olsun. Kişisel veri onayını da koy, veriler nasıl kullanılıyor yazsın.
+
+Şifre sıfırlamada e-postayı yazıp göndersin, sonucu aynı ekranda görsün. Ama öyle bir hesap var mı yok mu
+onu söyleme.
+
+Hata olursa alanın altında yazsın. Beklerken butonda dönen bir şey olsun. Telefonun geri tuşu da düzgün
+çalışsın, uygulamadan atmasın.
+
+Küçük telefonda ve tablette taşma olmasın, onu da test et.
 ```
 
 ## Prompt 2 – Ayarlar (Bölüm 2)
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Ayarlar ekranını (S24) tamamla.
+Ayarlar ekranını da bitirelim.
 
-1. Şifre değiştir ve hesabı sil alttan açılan sayfada olsun; kuralları authentication.md'de.
-2. Tema seçimi (FR-SET-01): Açık / Koyu / Sistem. Varsayılan açık.
-3. En altta uygulama sürümü; pubspec.yaml ile aynı olduğunu test et.
+Şifre değiştirme ve hesap silme alttan açılsın. Tema seçilebilsin: açık, koyu, telefona göre. İlk başta
+açık olsun.
+
+En altta uygulamanın sürümü yazsın, gerçek sürümle aynı mı test et.
 ```
 
 ## Kabul Kriterleri

@@ -28,13 +28,16 @@ Mülakat planlama, güncelleme, iptal, sonuç girme; öğrencinin mülakat liste
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Mülakat modülünü yazalım: features/interview, interview.md §4'teki gibi.
+Şimdi mülakat kısmını yapalım.
 
-1. INT-R1'den R8'e kadar kuralları use case'lerde uygula. Her planlama, güncelleme ve iptalde öğrenciye
-   bildirim gitsin (aynı batch'te).
-2. T-INT-01..05 testlerini yaz.
+Şirket mülakata çağırdığı öğrenciye gün ve saat versin. Online ise link, yüz yüze ise adres girsin.
+Sonradan değiştirebilsin, iptal edebilsin, mülakat bitince de sonucunu yazabilsin.
+
+Mülakat planlanınca, değişince ya da iptal olunca öğrenciye bildirim gitsin.
+
+Kuralların hepsi mülakat dokümanında yazıyor, ona göre yap. Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

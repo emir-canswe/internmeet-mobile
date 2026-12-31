@@ -16,13 +16,15 @@ Dosyalar: `lib/features/student_cv/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Öğrenci CV ekranlarını yapalım (05 §7 S09, S10).
+CV ekranlarını yapalım.
 
-1. S09: bölüm kartları, doluluk progress bar'ı, eksik alan uyarısı.
-2. S10: :section parametresine göre form, validasyonlar student-cv.md §8'den.
-3. CvReadonlyView: şirketin göreceği, değiştirilemeyen CV (bunu S19'da kullanacağız).
+CV sayfasında bölümler kart kart dursun, üstte yüzde kaçı dolu çubuk olsun, eksik varsa yazsın.
+
+Karta basınca o bölümün formu açılsın. Yanlış ya da boş bilgi girerse uyarsın.
+
+Bir de şirketin göreceği hali olsun, sadece bakabilsin, değiştiremesin. Bunu başvuru kısmında kullanacağız.
 ```
 
 ## Kabul Kriterleri

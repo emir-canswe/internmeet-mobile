@@ -15,12 +15,13 @@ Dosyalar: `lib/features/role_management/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Rol ve yetki ekranını yapalım (05 §7 S26).
+Rol ve yetki ekranını yapalım.
 
-1. Rol listesi + modül × işlem checkbox tablosu (PermissionMatrixTable).
-2. ROLE-R4'teki kilitler tabloda görünsün; kilitli kutuya dokunulamasın.
+Rolleri görsün, birini seçince hangi yetkileri var tablo gibi çıksın, kutucuğa basıp açıp kapatsın.
+
+Kapatılmaması gereken yetkiler kilitli görünsün, basınca da değişmesin.
 ```
 
 ## Kabul Kriterleri

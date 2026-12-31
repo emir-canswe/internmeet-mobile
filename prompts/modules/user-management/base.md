@@ -28,14 +28,18 @@ Admin kullanıcı listesi, arama, rol değiştirme, pasifleştirme; işlem kayı
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Kullanıcı yönetimini tamamlayalım: features/user_management, user-management.md §4'teki gibi.
+Şimdi kullanıcı yönetimini bitirelim.
 
-1. USR-R1'den R6'ya kadar kuralları use case'lerde uygula. Rol değiştirme ve pasifleştirme
-   audit log ile aynı batch'te yazılsın.
-2. USR-R5 için aktif admin sayısını count() ile al.
-3. T-USR-01..03 ve T-USR-05 testlerini yaz.
+Admin bütün kullanıcıları görsün, arasın, rolünü değiştirsin, istediğinin hesabını kapatsın.
+
+Ama kendi rolünü değiştiremesin, kendi hesabını da kapatamasın. Sistemde en az bir tane admin kalsın,
+son admini de kimse kaldıramasın.
+
+Kim kimin rolünü değiştirdi, kimi kapattı hepsi işlem kayıtlarına yazılsın.
+
+Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

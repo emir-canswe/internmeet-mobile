@@ -23,17 +23,19 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Şirket modülünün yetkilerini yaz.
+Şirkette kim ne yapabilir onu ayarlayalım.
 
-1. Şirket kaydı her zaman pending başlasın; onay alanlarıyla (reviewedBy, reviewedAt, rejectionReason)
-   gelen kayıt reddedilsin (FR-COMP-02). Kullanıcının ikinci şirketi olamasın (COMP-R2).
-2. Şirket kendi status alanını yalnızca rejected → pending yapabilsin (COMP-R6), approved yapamasın.
-3. Kariyer merkezi ve admin yalnızca onay alanlarını değiştirebilsin. Reddederken en az 10 karakter
-   gerekçe zorunlu olsun, reviewedBy kendi uid'si olsun.
-4. Onaylı olmayan şirketi yalnızca kendi yetkilisi, kariyer merkezi ve admin okuyabilsin.
-5. Şirket dokümanı silinemesin.
+Yeni şirket her zaman onay bekliyor diye başlasın, kendi kendini onaylı kaydedemesin. İkinci bir şirket
+de açamasın.
+
+Şirket kendi durumunu değiştiremesin. Sadece reddedildiyse düzeltip tekrar onaya gönderebilsin.
+
+Onaylama ve reddetme işini kariyer merkezi ile admin yapsın, şirketin diğer bilgilerine dokunamasınlar.
+Reddederken en az 10 harf sebep yazsınlar, kimin yaptığı da belli olsun.
+
+Onaylanmamış şirketi kendisi, kariyer merkezi ve admin dışında kimse görmesin. Şirket silinemesin.
 ```
 
 ## Kabul Kriterleri

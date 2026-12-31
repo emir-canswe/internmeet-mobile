@@ -24,18 +24,20 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Kullanıcı yönetiminin yetkilerini yaz.
+Kullanıcı yönetiminde kim ne yapabilir onu ayarlayalım.
 
-1. Rol değiştirme ve pasifleştirmeyi yalnızca admin yapabilsin. Kimse kendi role, isActive ve companyId
-   alanını değiştiremesin (DB-06). Tek istisna: öğrenci ve şirket hesabını kapatırken isActive = false.
-2. Admin kendi rolünü ve aktifliğini değiştiremesin, son aktif admin kalsın (USR-R3, USR-R5). Bunu use
-   case'te kontrol et, ekranda da butonları gizle.
-3. Kullanıcı listesini personel dışında kimse okuyamasın. Kullanıcı dokümanı silinemesin.
-4. audit_logs: kayıt ekleyen actorId'yi kendi uid'siyle yazsın; yalnızca admin okusun; kayıtlar
-   değiştirilemesin ve silinemesin, admin bile silemesin (DB-11).
-5. Pasif kullanıcının hiçbir şey yazamadığını test et.
+Rol değiştirmeyi ve hesap kapatmayı sadece admin yapsın. Kimse kendi rolünü yükseltemesin. Öğrenci ile
+şirket sadece kendi hesabını kapatabilsin, o kadar.
+
+Admin kendine dokunamasın, son admin de silinmesin. Kendi kartında o butonları hiç gösterme.
+
+Kullanıcı listesini öğrenci ile şirket göremesin. Kullanıcı kaydı silinemesin.
+
+İşlem kayıtlarını sadece admin görsün ama admin bile değiştiremesin, silemesin.
+
+Hesabı kapatılan kişi hiçbir şey yazamıyor mu, onu da test et.
 ```
 
 ## Kabul Kriterleri

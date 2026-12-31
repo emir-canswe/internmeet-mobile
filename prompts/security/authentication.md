@@ -24,35 +24,35 @@ Modül iki parçada yapılır; her parça bitince ekranlar denenir, sonra diğer
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Giriş / kayıt modülünü yazalım: features/auth, klasör yapısı authentication.md §4'teki gibi olsun.
+Şimdi giriş ve kayıt kısmını yapalım.
 
-1. domain → AppUser entity, AuthRepository arayüzü (imzalar §4'tekiyle birebir aynı), 7 use case.
-2. data → AuthRemoteDataSource (FirebaseAuth + Firestore), AppUserModel (fromFirestore/toFirestore),
-   AuthRepositoryImpl. AUTH-R1'den R7'ye kadar bütün kurallar uygulansın, bütün hatalar
-   firebase_error_mapper ile Failure'a dönsün.
-3. presentation:
-   - currentUserProvider (StreamProvider<AppUser?>), router'daki redirect bunu dinlesin.
-   - SignInController ve SignUpController (AsyncNotifier).
-   - Ekranlar: screens/auth.md. Validasyonlar §8'deki tablodan.
-4. core/di/injection.dart'a kayıtları ekle, router'daki PlaceholderScreen'leri gerçek ekranlarla değiştir.
-5. Kayıttan sonra öğrenci → /profile/cv, şirket → /company/profile'a gitsin (onlar şimdilik placeholder).
-6. authentication.md §10'daki T-AUTH-01..08 testlerini de yaz.
+Öğrenci ve şirket e-posta ile şifreyle kayıt olsun, giriş yapsın, çıkış yapsın, şifresini unutursa
+sıfırlasın. Uygulamayı kapatıp açınca tekrar giriş istemesin.
+
+Öğrenci kayıt olunca CV sayfasına, şirket kayıt olunca şirket bilgilerine gitsin. O sayfalar daha yok,
+şimdilik boş dursun.
+
+Hatalar Türkçe ve anlaşılır olsun, İngilizce hata kodu çıkmasın.
+
+Klasörler dokümandaki gibi olsun, geçici koyduğumuz boş ekranların yerine de gerçeklerini koy.
+Testlerini de yaz.
 ```
 
 ### Ayarlar prompt'u (Bölüm 2)
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Ayarlar'daki hesap işlemlerini tamamla.
+Ayarlardaki hesap işlemlerini de bitirelim.
 
-1. Şifre değiştir (FR-SET-02): alttan açılan sayfada mevcut şifre, yeni şifre, yeni şifre tekrar.
-   Önce mevcut şifre Firebase'de doğrulansın; hatalıysa "Mevcut şifreniz hatalı." de.
-2. Hesabı sil (FR-SET-03, AUTH-R7): yalnızca öğrenci ve şirket görsün. Önce şifre, sonra onay diyaloğu.
-   Sıra: şifreyi doğrula → users.isActive = false → Auth hesabını sil. Bir adım başarısızsa sonrakine geçme.
-3. firestore.rules: öğrenci ve şirket kendi isActive alanını yalnızca false yapabilsin, başka hiçbir alanı
-   bu yolla değiştiremesin, geri açamasın. Hem izin verilen hem reddedilen halleri test et.
+Şifre değiştirirken önce eski şifresini sorsun, yanlışsa "Mevcut şifreniz hatalı." desin.
+
+Öğrenci ile şirket hesabını silebilsin. Önce şifresini sorsun, sonra emin misin desin. Önce hesabı
+kapatsın sonra silsin, arada bir şey ters giderse devam etmesin.
+
+Kendi hesabını kapatan geri açamasın, bu yolla başka bir bilgisini de değiştiremesin. Hem izin verileni
+hem reddedileni test et.
 ```
 
 ## Kabul Kriterleri

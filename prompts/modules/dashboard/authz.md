@@ -24,15 +24,16 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Ana sayfanın yetkilerini ayarla.
+Ana sayfada kim ne görür onu ayarlayalım.
 
-1. Bu modülün kendi koleksiyonu yok, yeni kural yazma. Her görünüm yalnızca o rolün zaten okuyabildiği
-   veriyi sorgulasın.
-2. Şirketin sayım sorgularında companyId koşulu olsun; kural, koşulsuz sorguyu reddediyor.
-3. Bir işlemi açan kartlar RoleGate ile yetkiye bağlı olsun; admin yetkiyi kaldırınca kart da kaybolsun.
-4. Şirketin başkasının, öğrencinin sistemin sayılarını okuyamadığını test et.
+Yeni kural yazmana gerek yok, herkes zaten görebildiği şeyi görsün. Şirket sadece kendi sayılarını görsün,
+öğrenci sistemin sayılarını görmesin.
+
+Admin bir yetkiyi kapatırsa ana sayfadaki kartı da kaybolsun.
+
+Şirket başkasının sayılarına bakabiliyor mu diye test et, bakamaması lazım.
 ```
 
 ## Kabul Kriterleri

@@ -28,16 +28,16 @@
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Bildirim modülünü tamamlayalım, domain'i 03. adımda kurmuştuk.
+Şimdi bildirimleri bitirelim, temelini daha önce atmıştık.
 
-1. data → NotificationRemoteDataSource, NotificationModel, NotificationRepositoryImpl. (addToBatch 09'da
-   NotificationWriter olarak yazıldı.)
-   Okunmamış sayısını count() aggregate ile al.
-2. use case'ler: watch_my_notifications (30'ar sayfalama), watch_unread_count, mark_as_read,
-   mark_all_as_read (batch), delete_notification.
-3. T-NOT-01..03 testlerini yaz.
+Kullanıcı kendi bildirimlerini görsün, kaç tane okunmamış var o da yazsın. Tek tek ya da hepsini birden
+okundu yapabilsin, istediğini silsin.
+
+Çok bildirim olursa kasmasın, 30'ar 30'ar gelsin. Okunmamış sayısı için de hepsini indirme, sadece sayısını al.
+
+Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

@@ -12,20 +12,21 @@ doküman–kod tutarlılığını kontrol etmek.
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Son olarak testleri tamamlayıp her şeyi kontrol edelim.
+Son olarak her şeyi baştan sona test edelim.
 
-1. Bütün modül dokümanlarındaki T-* test numaralarını listele, test/ altında karşılığı olmayanları yaz.
-2. Yüksek öncelikli (Y) her FR'nin en az bir testi var mı bak, yoksa ekle.
-3. integration_test/ altında emulator'e karşı 3 uçtan uca senaryo yaz:
-   a) Öğrenci kayıt olur → CV'sini doldurur → ilana başvurur → başvurularımda "Beklemede" görür.
-   b) Şirket kayıt olur → kariyer merkezi onaylar → ilan yayınlar → başvuruyu kabul eder → kontenjan düşer.
-   c) Admin bir kullanıcının rolünü değiştirir → o kullanıcının menüsü değişir.
-4. docs/07-test-report.md oluştur: FR → test numarası → dosya → sonuç tablosu; geçmeyen testleri ve
-   nedenlerini de yaz.
-5. Dokümanla kod arasında tutarsızlık bulursan düzeltme ÖNERİSİ yaz, kendi kafana göre kodu ya da
-   dokümanı değiştirme.
+Modül dokümanlarındaki testlere bak, yazılmayan var mı söyle. Önemli gereksinimlerin hepsinin en az bir
+testi olsun, yoksa ekle.
+
+Bir de gerçek kullanıcı gibi baştan sona şunları dene:
+- Öğrenci kayıt olsun, CV'sini doldursun, başvursun, başvurularında "Beklemede" görsün.
+- Şirket kayıt olsun, kariyer merkezi onaylasın, ilan açsın, başvuranı kabul etsin, kontenjan düşsün.
+- Admin birinin rolünü değiştirsin, o kişinin menüsü de değişsin.
+
+Sonuçları docs/07-test-report.md'ye yaz. Geçmeyen varsa onu da yaz, saklama.
+
+Dokümanla kod birbirini tutmuyorsa kafana göre değiştirme, bana söyle.
 ```
 
 ## Kabul Kriterleri

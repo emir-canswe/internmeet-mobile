@@ -13,17 +13,19 @@ Arayüzü hiç beğenmedim. Pro seviyede bir arayüz yapar mısın? Mavi beyaz o
 ```
 Aynı sonucu almak için kullanılacak ayrıntılı hali (sonradan yazıldı):
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Bütün ekranları aynı mavi–beyaz tasarıma geçir. Yeni özellik ekleme, yalnızca görünüm değişsin.
+Bütün ekranları aynı mavi beyaz tarza getirelim. Yeni özellik ekleme, sadece görünüm değişsin.
 
-1. Renk, yazı tipi, buton, form alanı ve pencere görünümü tek yerden gelsin: core/theme/app_theme.dart.
-   Ekranlara renk yazma. Açık ve koyu temanın ikisi de çalışsın.
-2. Yazı tipi Plus Jakarta Sans, assets/fonts altında; ücretsiz lisansını da koy.
-3. Tekrar eden parçaları core/widgets'a al: kart, simge kutusu, baş harf dairesi, sekme çubuğu,
-   boş ve hata görünümündeki simge.
-4. Uygulama adı InternMeet, simgesi mavi zeminde beyaz kep olsun.
-5. Küçük ekranda ve büyük yazıda taşma olmasın; mevcut testler geçmeye devam etsin.
+Renk, yazı tipi, buton falan hepsi tek yerden gelsin, ekranlara tek tek renk yazma. Koyu tema da bozulmasın.
+
+Yazı tipi Plus Jakarta Sans olsun, ücretsiz olanından, lisansını da koy.
+
+Kart, simge, sekme gibi her yerde tekrar edenleri ortak yap.
+
+Uygulamanın adı InternMeet olsun, simgesi de mavi üstüne beyaz kep olsun.
+
+Küçük ekranda taşma olmasın, testler de geçmeye devam etsin.
 ```
 
 ## Prompt 2 – Şirket girişi ve düzenlemeler (28 Aralık)
@@ -33,13 +35,16 @@ Arayüzü de güzelleştir, sonrasında şirket girişini de ayarla, şirket ile
 ```
 Aynı sonucu almak için kullanılacak ayrıntılı hali (sonradan yazıldı):
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-1. Giriş ekranının üstüne Öğrenci / Şirket seçimi koy. Seçim yalnızca karşılama metnini ve kayıt
-   bağlantısını değiştirsin; hangi panelin açılacağını yine hesabın veritabanındaki rolü belirlesin.
-2. "Şirketini kaydet" kayıt ekranını şirket seçili açsın.
-3. Giriş, açılış, ana sayfa, Ayarlar ve Sabit Veriler ekranlarının görünümünü düzenle.
-4. Şirket kaydı ve girişini uçtan uca test et.
+Giriş ekranının üstüne Öğrenci / Şirket diye seçim koy. Bu sadece yazıyı ve kayıt linkini değiştirsin.
+Kim olduğuna yine hesabındaki role göre baksın, buradan seçti diye şirket olmasın.
+
+"Şirketini kaydet"e basınca kayıt ekranı şirket seçili açılsın.
+
+Giriş, açılış, ana sayfa, ayarlar ve sabit veriler ekranlarını da biraz daha güzelleştir.
+
+Sonra şirket olarak kayıt olup giriş yapmayı baştan sona test et.
 ```
 
 ## Kabul Kriterleri

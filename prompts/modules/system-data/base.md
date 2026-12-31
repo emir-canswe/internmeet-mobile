@@ -28,15 +28,16 @@ dropdown/çoklu seçim widget'ları ve admin yönetim ekranı.
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Sabit veriler modülünü yazalım: features/system_data, system-data.md §4'teki gibi.
+Şimdi şehir, üniversite, sektör ve yetenek listelerini yapalım.
 
-1. domain + data. LookupRepository sektör, şehir, üniversite ve yetenekleri okusun; admin için ekleme,
-   güncelleme ve pasifleştirme metotları da olsun.
-2. Riverpod provider'ları keepAlive ile önbellekte kalsın (SYS-R1), sadece isActive olanları göstersin (SYS-R2).
-3. Aynı isimde kayıt kontrolü (SYS-R4) use case'in içinde olsun.
-4. T-SYS-01..02 testlerini yaz.
+Bunlar formlarda seçmeli olarak çıkacak. Admin yenisini eklesin, düzeltsin, istemediğini pasif yapsın.
+Pasif olan listelerde görünmesin. Aynı isimden iki tane eklenemesin.
+
+Her seferinde tekrar indirmesin, bir kere alsın yeter.
+
+Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

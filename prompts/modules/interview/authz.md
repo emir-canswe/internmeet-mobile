@@ -24,17 +24,19 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Mülakat modülünün yetkilerini yaz.
+Mülakatta kim ne yapabilir onu ayarlayalım.
 
-1. Şirket yalnızca kendi ilanına gelen ve durumu interview olan başvuruya mülakat planlayabilsin (INT-R1).
-2. Tarih gelecekte, süre 15–180 dakika olsun. Online ise link, yüz yüze ise adres zorunlu (INT-R2, INT-R3).
-   Bunu sunucuda da kontrol et.
-3. Sonuç yalnızca mülakat saatinden sonra girilsin (INT-R6). Sonuçlanmış ya da iptal edilmiş mülakat
-   değiştirilemesin (INT-R9).
-4. Öğrenci yalnızca kendi mülakatını okusun; tek yazma izni, başvurusunu geri çekerken iptal etmek olsun.
-5. Mülakat silinemesin; iptal = cancelled (INT-R8).
+Şirket sadece kendi ilanına başvuran ve mülakata çağırdığı kişiye mülakat koyabilsin.
+
+Geçmiş tarihe mülakat konulamasın, süresi 15 dakika ile 3 saat arası olsun. Online ise link, yüz yüze ise
+adres boş kalmasın. Bunlara sunucu da baksın.
+
+Sonuç, mülakat saati geçmeden girilemesin. Sonucu girilmiş ya da iptal olmuş mülakat bir daha değişmesin.
+
+Öğrenci sadece kendi mülakatını görsün, bir şey değiştiremesin. Başvurusunu geri çekerse mülakatı da
+iptal olsun. Mülakat silinmesin, iptal edildi diye kalsın.
 ```
 
 ## Kabul Kriterleri

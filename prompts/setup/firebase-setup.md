@@ -17,23 +17,17 @@ kurallar, indeksler ve emulator için yapılandırma dosyalarını oluşturmak.
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Şimdi firebase'i bağlayalım.
+Şimdi Firebase'i bağlayalım. flutterfire configure'u çalıştırdım, dosyası oluştu.
 
-flutterfire configure'u çalıştırdım, lib/firebase_options.dart oluştu. Şunları yap:
-- main.dart'ta önce Firebase.initializeApp (DefaultFirebaseOptions.currentPlatform), sonra
-  configureDependencies(), sonra runApp(ProviderScope(child: App())). Firebase açılmazsa
-  basit bir hata ekranı çıksın.
-- Proje köküne firebase.json koy: firestore rules ve indexes dosyalarının yolu + emulator ayarları
-  (auth 9099, firestore 8080, ui 4000).
-- firestore.rules şimdilik her şeyi reddetsin (allow read, write: if false;), gerçek kuralları
-  05. adımda yazacağız.
-- firestore.indexes.json'a docs/04-database-design.md §6'daki bütün indeksleri ekle.
-- android/app/build.gradle.kts'de minSdk 24 olsun (NFR-10).
-- .firebaserc'de default proje ayarlı olsun.
+Uygulama açılırken önce Firebase başlasın. Başlamazsa uygulama çökmesin, bir hata ekranı çıksın.
 
-Paket ekleme, ekran da yazma, sadece bunlar.
+Bilgisayarda deneme yapabilmemiz için emulator ayarlarını da yap.
+
+Güvenlik kuralları şimdilik her şeyi reddetsin, gerçeklerini sonra yazacağız. Dokümandaki indeksleri de ekle.
+
+Android 7 ve üstünde çalışsın. Paket ekleme, ekran da yazma, sadece bunlar.
 ```
 
 ## Kabul Kriterleri

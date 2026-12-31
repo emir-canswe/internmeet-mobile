@@ -15,13 +15,14 @@ Dosyalar: `lib/features/dashboard/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Ana sayfa ekranını yapalım (05 §7 S05).
+Ana sayfanın ekranını yapalım.
 
-1. HomeScreen rolü currentUserProvider'dan alsın, switch ile 4 view'dan birini göstersin (DASH-R1).
-2. Aşağı çekince yenilensin (DASH-R3).
-3. Şirket pending ya da rejected ise üstte banner çıksın (DASH-R4).
+Kim girdiyse ona göre sayfa açılsın. Aşağı çekince yenilensin.
+
+Şirket daha onaylanmadıysa ya da reddedildiyse üstte bunu yazsın, ilanı niye yayınlanmıyor diye
+düşünmesin.
 ```
 
 ## Kabul Kriterleri

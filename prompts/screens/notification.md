@@ -15,14 +15,15 @@ Dosyalar: `lib/features/notification/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Bildirim ekranını yapalım (05 §7 S23).
+Bildirim ekranını yapalım.
 
-1. Türe göre ikon, "2 saat önce" gibi göreli zaman (intl ile), okunmamışlar belli olsun.
-2. Dokununca okundu olsun ve relatedType / relatedId'ye göre ilgili ekrana gitsin.
-3. Kaydırarak silme, "Tümünü okundu işaretle" butonu.
-4. AppScaffold'daki alt menüye UnreadBadge ekle.
+Her bildirimin kendine göre simgesi olsun, "2 saat önce" gibi zamanı yazsın, okunmamışlar belli olsun.
+
+Dokununca okundu olsun ve neyle ilgiliyse oraya gitsin. Mesela başvuruysa başvuruyu açsın.
+
+Kaydırınca silinsin, "Tümünü okundu işaretle" de olsun. Alttaki menüde de kaç okunmamış var görünsün.
 ```
 
 ## Kabul Kriterleri

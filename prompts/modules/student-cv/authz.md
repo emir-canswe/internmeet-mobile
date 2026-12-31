@@ -24,17 +24,18 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-CV'nin yetkilerini yaz. CV kişisel veri, burada dikkatli ol.
+CV'yi kim görebilir onu ayarlayalım. Bunlar kişisel bilgi, burada dikkatli ol.
 
-1. firestore.rules: öğrenci yalnızca kendi student_profiles dokümanını ve alt koleksiyonlarını (eğitim,
-   deneyim, yetenek, sertifika, dil) yazabilsin.
-2. Şirket, CV'yi yalnızca öğrencinin visibleToCompanyIds listesinde kendi companyId'si varsa okuyabilsin.
-   Bu alanı CV modülü değil, başvuru modülü başvuru anında dolduruyor (CV-R6).
-3. Kariyer merkezi ve admin okusun, değiştiremesin. Misafir hiç okuyamasın.
-4. Profil dokümanı silinemesin. Alt koleksiyon adlarını tek tek yaz, bilinmeyen ada izin verme.
-5. Hem izin verilen hem reddedilen halleri test et.
+Öğrenci sadece kendi CV'sini doldursun ve değiştirsin.
+
+Şirket herkesin CV'sini görmesin, sadece kendisine başvuran öğrencininkini görsün. Bu izin öğrenci
+başvurunca verilsin.
+
+Kariyer merkezi ile admin baksın ama değiştiremesin. Misafir hiç göremesin. CV silinemesin.
+
+Şirket başvurmayan öğrencinin CV'sine bakmaya çalışırsa reddediyor mu, bunu da test et.
 ```
 
 ## Kabul Kriterleri

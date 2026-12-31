@@ -27,14 +27,14 @@ Rol bazlı ana sayfa (S05): öğrenci, şirket, kariyer merkezi ve admin görün
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Ana sayfayı yapalım: features/dashboard, dashboard.md §4'teki gibi. Bunun data katmanı YOK,
-diğer feature'ların repository arayüzlerini kullan.
+Şimdi ana sayfayı yapalım. Öğrenci girince ayrı, şirket girince ayrı, kariyer merkezi ve admin girince ayrı
+şeyler görsün.
 
-1. 3 use case + 3 dashboard entity.
-2. Her kartın kendi provider'ı olsun, biri hata verirse diğerleri etkilenmesin (DASH-R2).
-3. T-DASH-01..03 testlerini yaz.
+Buraya yeni veri ekleme, öbür modüllerde olanı kullan.
+
+Kartlar birbirinden bağımsız yüklensin, birinde hata çıkarsa bütün sayfa gitmesin. Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

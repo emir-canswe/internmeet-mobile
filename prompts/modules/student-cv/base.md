@@ -29,17 +29,19 @@ doluluk oranı ve başvuru uygunluğu hesabı; şirket için salt okunur CV gör
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Öğrenci CV modülünü yazalım: features/student_cv, student-cv.md §4'teki gibi.
+Şimdi öğrencinin CV kısmını yapalım.
 
-1. domain → 7 entity, CvRepository, CvCompletionCalculator (CV-R2 ve CV-R3, saf dart), 5 use case.
-   save_cv_item ve delete_cv_item generic olsun (CvSection enum'u ile), her bölüm için ayrı ayrı
-   use case yazıp kodu çoğaltma.
-2. data → alt koleksiyonların yolları 04 §2'deki gibi. Her ekleme/silmede completionRate, isCvComplete
-   ve updatedAt aynı batch'te güncellensin (CV-R4). fullName değişirse users.fullName de aynı batch'te
-   değişsin (CV-R7).
-3. T-CV-01..06 testlerini yaz.
+Öğrenci kişisel bilgilerini, eğitimini, deneyimini, yeteneklerini, sertifikalarını ve dillerini girsin.
+CV'nin yüzde kaçı dolu o da görünsün, eksikse ne eksik yazsın. Bir şey ekleyince ya da silince yüzde
+hemen değişsin.
+
+Her bölüm için aynı kodu tekrar tekrar yazma, ekleme ve silmeyi ortak yap.
+
+Öğrenci adını değiştirirse hesabındaki adı da değişsin.
+
+Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

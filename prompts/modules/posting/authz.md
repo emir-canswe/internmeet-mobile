@@ -25,19 +25,22 @@ Bu modülde kimin neyi yapabileceğini hem uygulamada hem sunucuda (Firestore Se
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-İlan modülünün yetkilerini yaz.
+İlanda kim ne yapabilir onu ayarlayalım.
 
-1. Misafir ve öğrenci yalnızca status == published ilanları okuyabilsin; taslak ve kapalı ilan görünmesin.
-2. Şirket yalnızca kendi companyId'siyle ilan açsın. Onaysız şirket taslak kaydedebilsin ama
-   yayınlayamasın (DB-08, POST-R2).
-3. Kontenjan kabul sayısının altına inmesin. Başvurusu olan ilan silinemesin (POST-R9).
-4. applicationCount'u şirket değiştiremesin; yalnızca aynı işlemde gerçekten yeni bir başvuru oluşuyorsa
-   1 artsın (DB-03).
-5. Kariyer merkezi ilanı yalnızca kapatabilsin (closed / by_career_center), içeriğini değiştiremesin.
-   Şirket, bu şekilde kaldırılan ilanı yeniden yayınlayamasın.
-6. Kayıtlı ilanları yalnızca sahibi olan öğrenci okusun, eklesin, silsin.
+Misafir ile öğrenci sadece yayındaki ilanları görsün, taslak ve kapalı olanı görmesin.
+
+Şirket sadece kendi adına ilan açsın. Onaylanmamış şirket taslak kaydedebilsin ama yayınlayamasın.
+
+Kontenjanı kabul ettiği kişi sayısının altına indiremesin. Başvuru gelmiş ilanı da silemesin.
+
+Başvuru sayısını şirket elle değiştiremesin, sadece gerçekten biri başvurunca 1 artsın.
+
+Kariyer merkezi ilanı sadece kaldırabilsin, içini değiştiremesin. Onların kaldırdığı ilanı şirket tekrar
+yayınlayamasın.
+
+Kaydettiği ilanları da sadece öğrencinin kendisi görsün.
 ```
 
 ## Kabul Kriterleri

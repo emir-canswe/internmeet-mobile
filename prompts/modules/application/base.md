@@ -30,19 +30,24 @@ Projenin en kritik iş mantığı.
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Başvuru modülünü yazalım: features/application, application.md §4'teki gibi. Projenin en önemli
-kısmı burası, kontenjan ve durum kurallarına çok dikkat et.
+Şimdi başvuru kısmını yapalım. Projenin en önemli yeri burası, dikkatli ol yanlış olmasın.
 
-1. ApplicationStatusPolicy (saf dart): canCompanyChange(from, to), canStudentWithdraw(status),
-   isFinal(status). 06 §3.1'deki tabloyla birebir aynı olsun.
-2. Başvuru ID'si tek bir yardımcı fonksiyondan üretilsin: applicationId(postingId, studentId) (APP-R3).
-3. apply_to_posting → §6.1'deki 3 ön kontrol + 5 yazmalı batch.
-4. change_application_status → §6.2'deki batch. accepted için §6.3'teki TRANSACTION: kontenjanı kontrol
-   et, son kontenjan dolunca ilanı closed / quota_full yap.
-5. withdraw → §6.4, planlanmış mülakat varsa onu da cancelled yap.
-6. T-APP-01..08 testlerini yaz.
+Öğrenci ilana başvursun, başvuru "Beklemede" diye başlasın. Başvurmadan önce şunlara bak: CV'si tam mı,
+ilan açık mı, daha önce başvurmuş mu. Aynı ilana iki kere başvuramasın. Başvuru numarasını ilan ile
+öğrencinin ID'sinden yap, bunu da tek bir yerde yaz.
+
+Başvurunca şirkete bildirim gitsin, şirket öğrencinin CV'sini görebilsin, ilandaki başvuru sayısı da artsın.
+Bunların hepsi aynı anda kaydedilsin, biri olup biri olmasın istemiyorum.
+
+Şirket sırayla incelemeye alsın, mülakata çağırsın, kabul ya da red etsin. Hangi durumdan hangisine
+geçileceği dokümanda yazıyor, aynısı olsun.
+
+Kabul ederken kontenjana bak, doluysa kabul etmesin. Son kişi de alınınca ilan kendi kendine kapansın.
+İki kişi aynı anda kabul edilirse kontenjan aşılmasın.
+
+Öğrenci başvurusunu geri çekebilsin, mülakatı varsa o da iptal olsun. Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri

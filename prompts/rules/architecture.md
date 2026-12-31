@@ -1,14 +1,13 @@
 # Kural – Mimari
 
 ```text
-InternMeet diye bir flutter projesi yapıyoruz, sen de bu projede benimle çalışan flutter geliştiricisisin.
-Her seferinde şu kurallara uy:
+InternMeet diye bir Flutter projesi yapıyoruz, sen de bana yardım ediyorsun. Her seferinde şunlara dikkat et:
 
-- Mimari docs/03-technical-architecture.md'de ne yazıyorsa o. Clean architecture + feature-first, SOLID.
-  presentation → domain ← data. domain katmanına flutter ya da firebase import etme.
-- Repository ve use case'ler Future<Result<T>> ya da Stream dönsün, exception dışarı sızmasın.
-  Hataları core/errors/failure.dart'taki Failure sınıflarına çevir.
-- State için riverpod, navigasyon için go_router, DI için get_it (core/di/injection.dart) kullanıyoruz.
+- Mimari dokümanında ne yazıyorsa ona göre yap, kafana göre başka düzen kurma. SOLID'e uysun.
+- Her modül kendi klasöründe olsun. Ekran ayrı, iş kuralları ayrı, veritabanı ayrı dursun, birbirine
+  karışmasın. İş kurallarının içinde Firebase olmasın.
+- Hata olunca uygulama çökmesin, kullanıcıya düzgün mesaj gitsin.
+- Riverpod, go_router ve get_it kullanıyoruz, başkasını getirme.
 ```
 
 **Kodda karşılığı:** `lib/features/<modül>/{domain,data,presentation}`, `lib/core/utils/result.dart`,

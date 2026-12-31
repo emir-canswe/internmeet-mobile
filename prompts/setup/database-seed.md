@@ -12,27 +12,18 @@ doldurmak ve ilk admin kullanıcısını hazırlamak.
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Veritabanına başlangıç verilerini koyalım.
+Veritabanına ilk verileri koyalım, boş başlamasın.
 
-1. tool/seed/seed_data.json oluştur:
-   - permissions → 04 §3.3'teki bütün modül × işlem kombinasyonları (id, module, action, Türkçe description).
-   - roles → admin, career_center, company, student. level ve permissionIds 06 §3'teki matrise göre,
-     hepsi isSystem: true.
-   - cities → 81 il, doküman ID iki haneli plaka kodu ("01".."81"), name ve plateCode.
-   - sectors → şu 15 sektör, sabit ID'lerle (sec_software gibi): Yazılım, Finans, Sağlık, Üretim, Eğitim,
-     E-ticaret, Telekomünikasyon, Enerji, Otomotiv, Medya, Danışmanlık, Lojistik, Turizm, İnşaat, Kamu.
-   - universities → her biri bir şehre bağlı en az 20 üniversite.
-   - skills → technical / soft / tool kategorilerinde en az 40 yetenek.
-2. tool/seed/seed_firestore.dart → seed_data.json'u okuyup cloud_firestore ile yazsın. Hem emulator'e hem
-   gerçek projeye bağlanabilsin. Admin SDK kullanma, ücretli plan istiyor. Gerçek projeye yazarken
-   admin hesabıyla giriş yapılmış olmalı çünkü kurallar sadece admin'e izin veriyor. Sabit ID'lerle
-   set(merge) yapsın ki iki kere çalıştırınca veriler çoğalmasın (SYS-R6). Nasıl çalıştırılacağını
-   dosyanın en üstüne yorum olarak yaz.
-3. 04 dokümanına dokunma, yeni alan ekleme.
-4. En sonda README'ye koyacağım "ilk admin nasıl oluşturulur" adımlarını da yaz: uygulamadan öğrenci
-   olarak kayıt ol → Firebase Console'da users/{uid}.role'ü "admin" yap.
+81 il olsun, en az 20 üniversite, 15 sektör, en az 40 yetenek. Roller ile yetkiler de dokümandaki gibi olsun.
+
+Hem denemede hem gerçek projede çalışsın. İki kere çalıştırırsam veriler çoğalmasın. Paralı bir şey
+kullanma.
+
+Veritabanı dokümanına dokunma, yeni alan ekleme.
+
+Nasıl çalıştıracağımı dosyanın başına yaz. İlk admini nasıl yapacağımı da adım adım anlat.
 ```
 
 ## Kabul Kriterleri

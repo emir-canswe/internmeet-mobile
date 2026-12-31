@@ -15,13 +15,15 @@ Dosyalar: `lib/features/system_data/presentation/screens/`
 
 ## Prompt
 ```text
-[Ortak Kurallar]
+Önce rules klasöründeki kurallara bak, onlara göre yap.
 
-Sabit verilerin ekranını ve seçim alanlarını yapalım (05 §7 S27).
+Bu listelerin ekranını ve formlardaki seçme yerlerini yapalım.
 
-1. Formlarda kullanılacak widget'lar: LookupDropdown<T> (arama destekli) ve SkillMultiSelect.
-2. S27 ekranı: 4 sekme, ekle/düzenle bottom sheet'i, pasifleştir (ConfirmDialog). Şehirler sadece
-   görüntülensin (SYS-R5).
+Formlarda şehir, üniversite, sektör seçerken liste açılsın, içinde arama da olsun. Yeteneklerden birden
+fazla seçilebilsin.
+
+Admin için de dört sekmeli bir ekran olsun, oradan eklesin, düzeltsin, pasif yapsın. Pasif yapmadan önce
+emin misin diye sorsun. Şehirler zaten belli, onlara dokunulmasın, sadece görünsün.
 ```
 
 ## Kabul Kriterleri
