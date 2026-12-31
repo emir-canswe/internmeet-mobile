@@ -334,5 +334,20 @@ anlatıyor.
 
 ---
 
+## 31 Aralık – Canlı veritabanına ilk verilerin yüklenmesi
+
+**1. İlk admin hesabı hazır.** Firebase Console'dan hesabın rolünü `admin` yaptık; telefonda yönetici ekranları açıldı.
+
+**2. Başlangıç ve demo verisi canlıda.** `tool/seed/seed_firestore.dart --demo` çalıştırıldı: 33 yetki, 4 rol, 81 şehir, 15 sektör,
+32 üniversite, 42 yetenek, onaylı demo şirket ve yayında 5 ilan. Şehir, sektör, üniversite, yetenek ve ilan sayılarını canlıdan
+okuyarak doğruladık. İlan listesinin şehir, sektör ve çalışma şekli filtreleri canlı veritabanında sonuç veriyor.
+
+**3. Son sürümü telefona kurduk.** Uygulama açıldı, çökme yok. Uçtan uca testlerin 5'i de bu sürümde yeniden geçti (Chrome ve
+emulator'de).
+
+**Kalan:** Başvuru, mülakat ve bildirim akışını telefonda canlı verilerle denemek.
+
+---
+
 > **Bu dosya nasıl güncellenir:** Bir adım bitince o günün başlığı altına ne yapıldığı ve hangi dosyada olduğu
 > eklenir. Yapılmamış ya da denenmemiş bir iş "yapıldı" diye yazılmaz.

@@ -1,6 +1,6 @@
 # 07 - Test Raporu
 
-**Tarih:** 29 Aralık 2026 · **Kapsam:** Prompt 00–18
+**Tarih:** 31 Aralık 2026 · **Kapsam:** Prompt 00–18
 
 ## 1. Özet
 
@@ -42,7 +42,7 @@ Artık sunucunun onayı bekleniyor. Düzeltme: `lib/core/data/optional_document_
 |---|---|---|
 | FR-AUTH-05: oturumun korunması | Firebase Auth sağlıyor; uygulamayı kapatıp açma otomatik denenmedi | Telefonda elle denemek |
 | FR-AUTH-04: sıfırlama e-postası | Ekran ve istek test edildi; gerçek e-postanın geldiği denenmedi | Gerçek hesapla elle denemek |
-| Canlı Firebase projesi | Kurallar ve indeksler yüklü; başlangıç verileri (şehir, sektör, rol) henüz yüklenmedi | Ana `README.md` → "Başlangıç verileri ve ilk admin" |
+| Canlı Firebase projesi | Kurallar, indeksler, başlangıç ve demo verileri yüklü; ilan listesi sorguları canlıda sonuç veriyor. Başvuru, mülakat ve bildirim akışı canlıda henüz denenmedi | Telefonda elle denemek |
 
 ## 5. Gereksinim – Test Eşlemesi
 

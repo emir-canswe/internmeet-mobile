@@ -27,7 +27,7 @@ Bu klasördeki dokümanlar **planı** anlatır; bir modülün dokümanının olm
 | Kimlik Doğrulama | Bütün ekranları kodlandı, testleri geçti. Tema seçimi kalıcı değil |
 | Bildirimler | Ekranı ve menüdeki rozeti kodlandı, testleri geçti |
 | Kullanıcı Yönetimi | İki ekranı (kullanıcılar, işlem kayıtları) kodlandı, testleri geçti |
-| Sabit Veriler | Seçim alanları ve yönetim ekranı kodlandı, testleri geçti; gerçek veritabanı boş olduğu için henüz gerçek veriyle denenmedi |
+| Sabit Veriler | Seçim alanları ve yönetim ekranı kodlandı, testleri geçti; başlangıç verileri canlı veritabanında |
 | Öğrenci CV | İki ekranı ve şirketin göreceği salt okunur görünüm kodlandı, testleri geçti |
 | Şirket Yönetimi | Üç ekranı kodlandı, testleri geçti |
 | Staj İlanları ve Arama | Beş ekranı kodlandı, testleri geçti |

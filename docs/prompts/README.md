@@ -42,10 +42,10 @@ Her seferinde şu kurallara uy:
 | 01 | [pdd-documentation.md](01-pdd-documentation.md) | – | ✅ Tamamlandı |
 | 02 | [firebase-setup.md](02-firebase-setup.md) | – | ✅ Tamamlandı |
 | 03 | [core-infrastructure.md](03-core-infrastructure.md) | 03, 05 | ✅ Tamamlandı |
-| 04 | [database-implementation.md](04-database-implementation.md) | 04 | 🔶 Script hazır, gerçek projeye yükleme kaldı (ilk admin gerekli) |
+| 04 | [database-implementation.md](04-database-implementation.md) | 04 | ✅ Tamamlandı (veriler 31 Aralık'ta canlıya yüklendi) |
 | 05 | [security-rules.md](05-security-rules.md) | 06 | ✅ Tamamlandı |
 | 06 | [authentication.md](06-authentication.md) | modules/authentication | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
-| 07 | [system-data.md](07-system-data.md) | modules/system-data | 🔶 Kodlandı; gerçek veriyi yüklemek ve telefonda deneme kaldı |
+| 07 | [system-data.md](07-system-data.md) | modules/system-data | 🔶 Kodlandı, veriler canlıda; telefonda deneme kaldı |
 | 08 | [student-cv.md](08-student-cv.md) | modules/student-cv | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 09 | [company.md](09-company.md) | modules/company-management | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
 | 10 | [posting.md](10-posting.md) | modules/internship-posting | 🔶 Kodlandı; gerçek Firebase ile telefonda deneme kaldı |
