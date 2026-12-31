@@ -54,3 +54,20 @@ Veritabanına başlangıç verilerini koyalım.
   - `cloud_firestore` paketi yerine Firestore REST servisi kullanıldı: paket yalnızca Flutter uygulaması içinde
     çalışır, komut satırı script'inde çalışmaz. Yazmalar yine admin oturumuyla ve güvenlik kurallarından geçerek yapılır.
 - **Notlar:** Emulator arayüzünde (UI) gözle kontrol yapılmadı; kayıtlar REST ile okunup JSON ile karşılaştırıldı.
+
+### Çalıştırma #2 – Demo verisi
+- **Tarih:** 2026-12-28
+- **Araç / model:** Claude Code (Claude Opus 5.6)
+- **Kullanıcının isteği (yazımı düzeltildi):**
+```text
+Kişisel bilgileri doldururken şehir ve üniversite kısmına 10 şehir falan ekle.
+Bir de bir tane şirket hesabı ve birkaç tane demo iş ilanı ekle.
+```
+- **Sonuç:** Şehir ve üniversiteler zaten başlangıç verisindeydi (81 il, 32 üniversite); yalnızca canlıya yüklenmemişti.
+  Script'e `--demo` seçeneği eklendi: demo şirket hesabı, onaylı şirket ve 5 ilan. Emulator'de denendi.
+- **Oluşan dosyalar:** `tool/seed/demo_company.dart`, `tool/seed/demo_data.json`
+
+### Çalıştırma #3 – Canlıya yükleme
+- **Tarih:** 2026-12-31
+- **Sonuç:** Başarılı. İlk admin hesabının rolü Firebase Console'dan `admin` yapıldı, script `--demo` ile gerçek projede
+  çalıştırıldı. Şehir (81), üniversite (32), sektör (15), yetenek (42) ve ilan (5) sayıları canlıdan okunup doğrulandı.

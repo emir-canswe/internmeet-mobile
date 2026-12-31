@@ -16,7 +16,7 @@ Gerekli olanları yükle; proje konusunu sonra anlatacağım.
 ## Beklenen Çıktı
 - `flutter create --project-name internmeet_mobile --org com.internmeet --platforms android,ios .`
 - Paketler: firebase_core, firebase_auth, cloud_firestore, flutter_riverpod, go_router, get_it, equatable, intl; dev: mocktail
-- `lib/core/` (errors, utils, di, router, theme, constants, services, widgets), `lib/features/`, `docs/`, `docs/modules/`, `docs/prompts/`
+- `lib/core/` (errors, utils, di, router, theme, constants, services, widgets), `lib/features/`, `docs/`, `docs/modules/`, `docs/prompts/` (31 Aralık'ta `prompts/` oldu)
 - `core/errors/failure.dart`, `core/utils/result.dart`, `core/utils/use_case.dart`, `core/di/injection.dart`, `core/theme/app_theme.dart`, `core/router/app_router.dart`, `app.dart`, `main.dart`
 - `docs/03-technical-architecture.md`
 - Gereksiz dosyaları dışlayan `.gitignore`

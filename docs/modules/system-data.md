@@ -45,10 +45,21 @@ S27 – sekmeli liste (Sektörler / Şehirler / Üniversiteler / Yetenekler) + e
 ## 7. Yetkilendirme
 Okuma: herkes (misafir dahil – filtreler için). Yazma: yalnızca admin.
 
-## 8. İlişkiler
+## 8. Validasyon ve Hata Yönetimi
+| Kontrol | Mesaj |
+|---|---|
+| Ad 1–100 karakter | "Ad 1-100 karakter olmalıdır." |
+| Üniversitede şehir zorunlu | "Şehir seçin." |
+| Aynı isimde aktif kayıt (SYS-R4) | "Bu isimde bir kayıt zaten var." |
+| Aynı isimde pasif kayıt (SYS-R4) | "Bu isimde pasif bir kayıt var. Yenisini eklemek yerine onu aktifleştirin." |
+| Şehir kaydetme denemesi (SYS-R5) | "Şehirler yalnızca görüntülenebilir." |
+
+Seçim alanında liste yüklenemezse alan bunu söyler, dokununca yeniden dener.
+
+## 9. İlişkiler
 **Kullanan:** `student_cv`, `company`, `posting` (formlar ve filtreler), `report` (sektör dağılımı).
 
-## 9. Test Senaryoları
+## 10. Test Senaryoları
 | ID | Senaryo | Tür |
 |---|---|---|
 | T-SYS-01 | Pasif sektör dropdown'da görünmez | unit |

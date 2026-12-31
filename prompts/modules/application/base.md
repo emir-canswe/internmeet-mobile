@@ -1,5 +1,8 @@
 # Prompt 11 – Başvurular Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/application.md](../../screens/application.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/application.md](../../../docs/modules/application.md)
+
 ## Amaç
 Başvuru yapma, geri çekme, şirketin durum yönetimi, durum geçmişi ve **kontenjan koruması**.
 Projenin en kritik iş mantığı.
@@ -10,6 +13,20 @@ Projenin en kritik iş mantığı.
 - `docs/06-authentication-authorization.md` §3.1
 - `docs/05-ui-ux-guidelines.md` §7 (S11, S12, S18, S19)
 - `features/student_cv` (CvReadonlyView, isCvComplete), `features/posting/domain`, `features/notification/domain`
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [application.md](../../../docs/modules/application.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `applications`, `status_history` – `04` §3.13–3.14 |
+| Sınıflar, use case'ler | [application.md](../../../docs/modules/application.md) §4 |
+| İş kuralları ve backend işlemleri | [application.md](../../../docs/modules/application.md) §6 |
+| Ekranlar | [screens/application.md](../../screens/application.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [application.md](../../../docs/modules/application.md) §8 |
+| Diğer modüllerle ilişkiler | [application.md](../../../docs/modules/application.md) §9 |
+| Test senaryoları | [application.md](../../../docs/modules/application.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -25,10 +42,7 @@ kısmı burası, kontenjan ve durum kurallarına çok dikkat et.
 4. change_application_status → §6.2'deki batch. accepted için §6.3'teki TRANSACTION: kontenjanı kontrol
    et, son kontenjan dolunca ilanı closed / quota_full yap.
 5. withdraw → §6.4, planlanmış mülakat varsa onu da cancelled yap.
-6. Ekranlar: S11 (3 sekme), S12 (zaman çizelgesi), S18 (ilan + durum filtresi), S19 (CvReadonlyView +
-   sadece geçerli geçişlerin butonları; kontenjan doluysa "Kabul et" pasif).
-7. posting modülündeki ApplyButton placeholder'ını gerçek başvuru akışına bağla (cover_letter_sheet).
-8. T-APP-01..08 testlerini yaz.
+6. T-APP-01..08 testlerini yaz.
 ```
 
 ## Kabul Kriterleri
@@ -62,7 +76,7 @@ _Testler ve emülatörle doğrulandı; gerçek Firebase'de henüz denenmedi._
 - **Araç / model:** Claude Code (Claude Opus 5.6)
 - **İstek:** Projede kalan eksikleri bulup tamamlamak. Test raporundaki tek açık gereksinim FR-CAR-03'tü.
 - **Sonuç:** Kariyer merkezi ve admin için S29 (Tüm Başvurular) ve S30 (salt okunur detay) eklendi. Yeni güvenlik kuralı,
-  indeks ya da paket gerekmedi. Test sayıları: [07-test-report.md](../07-test-report.md). Canlı projede henüz denenmedi.
+  indeks ya da paket gerekmedi. Test sayıları: [07-test-report.md](../../../docs/07-test-report.md). Canlı projede henüz denenmedi.
 - **Oluşan dosyalar:** `all_applications_screen.dart`, `application_filter_list.dart` (S18 ile ortak),
   `watch_all_applications_use_case.dart`
 - **Dokümanda yapılan güncellemeler:** `05` §5–7, `06` §4, `modules/application.md`, `07-test-report.md`

@@ -1,5 +1,8 @@
 # Prompt 10 – Staj İlanları, Arama ve Kayıtlı İlanlar Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/posting.md](../../screens/posting.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/internship-posting.md](../../../docs/modules/internship-posting.md)
+
 ## Amaç
 İlan CRUD, yayınlama/kapatma, arama + filtre + sayfalama, ilan detayı, kayıtlı ilanlar, kariyer merkezi kaldırma.
 
@@ -8,6 +11,20 @@
 - `docs/04-database-design.md` §3.12, §3.16, §6
 - `docs/05-ui-ux-guidelines.md` §7 (S06, S07, S13, S16, S17)
 - `features/system_data`, `features/company/domain`
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [internship-posting.md](../../../docs/modules/internship-posting.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `internship_postings`, `saved_postings` – `04` §3.12, §3.16 |
+| Sınıflar, use case'ler | [internship-posting.md](../../../docs/modules/internship-posting.md) §4 |
+| İş kuralları ve backend işlemleri | [internship-posting.md](../../../docs/modules/internship-posting.md) §6 |
+| Ekranlar | [screens/posting.md](../../screens/posting.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [internship-posting.md](../../../docs/modules/internship-posting.md) §8 |
+| Diğer modüllerle ilişkiler | [internship-posting.md](../../../docs/modules/internship-posting.md) §9 |
+| Test senaryoları | [internship-posting.md](../../../docs/modules/internship-posting.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -24,12 +41,8 @@
    kontrollerini de yap.
 4. Kariyer merkezi ilan kaldırınca: closed / by_career_center + bildirim + audit log (POST-R10).
 5. Kayıtlı ilan aç/kapa (POST-R12).
-6. Ekranlar: S06 (arama + filtre bottom sheet'i + sonsuz kaydırma), S07 (05 §7 S07'deki bütün durumlara
-   göre alttaki buton değişsin; "Başvur" şimdilik ApplyButton'da placeholder callback olsun), S13,
-   S16 (3 sekme) ve S17 (taslak kaydet / yayınla).
-7. 09'dan kalan iki iş: S08'de şirketin yayındaki ilanlarını listele; şirket adı değişince (COMP-R7)
-   ilanların searchKeywords alanını da yenile.
-8. T-POST-01..04, T-POST-06 ve T-POST-07 testlerini yaz.
+6. 09'dan kalan iş: şirket adı değişince (COMP-R7) ilanların searchKeywords alanını da yenile.
+7. T-POST-01..04, T-POST-06 ve T-POST-07 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

@@ -50,10 +50,15 @@ S26 – rol listesi + modül × işlem checkbox tablosu.
 ## 7. Yetkilendirme
 Okuma: giriş yapmış herkes (kendi yetkilerini bilmek için). Yazma: yalnızca admin.
 
-## 8. İlişkiler
+## 8. Validasyon ve Hata Yönetimi
+- Kilitli yetki kaldırılmak istenirse → "Bu yetki admin rolünden kaldırılamaz." (ROLE-R4). Kutu ekranda da kilitlidir.
+- Kayıt başarısızsa hata mesajı gösterilir, kutu eski halinde kalır.
+- `roles` okunamazsa uygulama durmaz; kod içindeki varsayılan yetkiler kullanılır (ROLE-R3).
+
+## 9. İlişkiler
 `auth` (kullanıcının rolü), `user_management` (rol listesi), tüm ekranlar (`RoleGate`).
 
-## 9. Test Senaryoları
+## 10. Test Senaryoları
 | ID | Senaryo | Tür |
 |---|---|---|
 | T-ROLE-01 | Öğrenci için `can(postingCreate)` → false, `can(applicationCreate)` → true | unit |

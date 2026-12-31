@@ -46,7 +46,8 @@ Devam.
 ```text
 Sonraki aşamaya geç.
 ```
-Üretilen: bu klasör (`docs/prompts/`).
+Üretilen: prompt dosyaları. O gün `docs/prompts/` altındaydı; 31 Aralık'ta klasörlere bölünüp proje kökündeki
+`prompts/` klasörüne taşındı.
 
 ## Kabul Kriterleri
 - [x] Her gereksinimin benzersiz kimliği var (FR-*, NFR-*, DB-*, AT-*, T-*)

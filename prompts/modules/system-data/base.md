@@ -1,5 +1,8 @@
 # Prompt 07 – Sabit Veriler Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/system-data.md](../../screens/system-data.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/system-data.md](../../../docs/modules/system-data.md)
+
 ## Amaç
 Sektör, şehir, üniversite ve yetenek listelerinin okunması (önbellekli), formlarda kullanılacak
 dropdown/çoklu seçim widget'ları ve admin yönetim ekranı.
@@ -8,6 +11,20 @@ dropdown/çoklu seçim widget'ları ve admin yönetim ekranı.
 - `docs/modules/system-data.md`
 - `docs/04-database-design.md` §3.18–3.21
 - `docs/05-ui-ux-guidelines.md` §7 S27
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [system-data.md](../../../docs/modules/system-data.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `sectors`, `cities`, `universities`, `skills` – `04` §3.18–3.21 |
+| Sınıflar, use case'ler | [system-data.md](../../../docs/modules/system-data.md) §4 |
+| İş kuralları ve backend işlemleri | [system-data.md](../../../docs/modules/system-data.md) §6 |
+| Ekranlar | [screens/system-data.md](../../screens/system-data.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [system-data.md](../../../docs/modules/system-data.md) §8 |
+| Diğer modüllerle ilişkiler | [system-data.md](../../../docs/modules/system-data.md) §9 |
+| Test senaryoları | [system-data.md](../../../docs/modules/system-data.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -18,11 +35,8 @@ Sabit veriler modülünü yazalım: features/system_data, system-data.md §4'tek
 1. domain + data. LookupRepository sektör, şehir, üniversite ve yetenekleri okusun; admin için ekleme,
    güncelleme ve pasifleştirme metotları da olsun.
 2. Riverpod provider'ları keepAlive ile önbellekte kalsın (SYS-R1), sadece isActive olanları göstersin (SYS-R2).
-3. Widget'lar: LookupDropdown<T> (arama destekli) ve SkillMultiSelect.
-4. S27 ekranı: 4 sekme, ekle/düzenle bottom sheet'i, pasifleştir (ConfirmDialog). Şehirler sadece
-   görüntülensin (SYS-R5).
-5. Aynı isimde kayıt kontrolü (SYS-R4) use case'in içinde olsun.
-6. T-SYS-01..02 testlerini yaz.
+3. Aynı isimde kayıt kontrolü (SYS-R4) use case'in içinde olsun.
+4. T-SYS-01..02 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

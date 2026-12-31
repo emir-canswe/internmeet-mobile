@@ -38,9 +38,9 @@ Son olarak testleri tamamlayıp her şeyi kontrol edelim.
 ### Çalıştırma #1
 - **Tarih:** 2026-12-28
 - **Araç / model:** Claude Code (Claude Opus 5.6)
-- **Sonuç:** 413 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti. Ayrıntı: [07-test-report.md](../07-test-report.md)
+- **Sonuç:** 413 Flutter testi, 65 güvenlik kuralı testi ve 5 uçtan uca senaryo geçti. Ayrıntı: [07-test-report.md](../../docs/07-test-report.md)
 - **Bulunan hata:** CV'si boş öğrencide yanlış "internet yok" mesajı; düzeltildi (CV-R8).
 - **Eklenen paket:** `integration_test` (Flutter ile gelir, yalnızca testte)
 - **Prompt'tan sapmalar ve nedenleri:** Telefon bağlı olmadığı için uçtan uca testler uygulamanın geçici web kopyasıyla
   Chrome'da çalıştırıldı. (b) senaryosu ikiye bölündü, anlık değişiklikler için bir senaryo daha eklendi.
-- **Açık soru:** FR-CAR-03 için ekran yoktu; 29 Aralık'ta eklendi ([11-application.md](11-application.md), Çalıştırma #2).
+- **Açık soru:** FR-CAR-03 için ekran yoktu; 29 Aralık'ta eklendi ([application/base.md](../modules/application/base.md), Çalıştırma #2).

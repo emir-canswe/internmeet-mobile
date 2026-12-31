@@ -1,5 +1,8 @@
 # Prompt 17 – Rol ve Yetki Yönetimi Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/role-management.md](../../screens/role-management.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/role-management.md](../../../docs/modules/role-management.md)
+
 ## Amaç
 Merkezi rol/yetki yapısının istemciye bağlanması (`PermissionService` gerçek implementasyonu) ve
 admin'in rol yetkilerini yönettiği ekran.
@@ -10,6 +13,20 @@ admin'in rol yetkilerini yönettiği ekran.
 - `docs/06-authentication-authorization.md` §3, §5
 - Mevcut `core/services/permission_service.dart`, `core/widgets/role_gate.dart`
 
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [role-management.md](../../../docs/modules/role-management.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `roles`, `permissions` – `04` §3.2, §3.3 |
+| Sınıflar, use case'ler | [role-management.md](../../../docs/modules/role-management.md) §4 |
+| İş kuralları ve backend işlemleri | [role-management.md](../../../docs/modules/role-management.md) §6 |
+| Ekranlar | [screens/role-management.md](../../screens/role-management.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [role-management.md](../../../docs/modules/role-management.md) §8 |
+| Diğer modüllerle ilişkiler | [role-management.md](../../../docs/modules/role-management.md) §9 |
+| Test senaryoları | [role-management.md](../../../docs/modules/role-management.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
+
 ## Prompt
 ```text
 [Ortak Kurallar]
@@ -19,9 +36,7 @@ Rol ve yetki yönetimini yazalım: features/role_management, role-management.md 
 1. RolePermissionsProvider giriş yapan kullanıcının rol dokümanını dinleyip Set<Permission> versin
    (ROLE-R1). Okuyamazsa DefaultPermissions'a dönsün (ROLE-R3).
 2. PermissionService'in firestore'dan okuyan halini yaz, DI'da varsayılanın yerine bu geçsin (ROLE-R2).
-3. S26: rol listesi + modül × işlem checkbox tablosu (PermissionMatrixTable). ROLE-R4'teki kilitler
-   olsun, her değişiklik audit log'a yazılsın (ROLE-R5).
-4. T-ROLE-01..04 testlerini yaz.
+3. T-ROLE-01..04 testlerini yaz.
 ```
 
 ## Kabul Kriterleri
@@ -33,7 +48,7 @@ Rol ve yetki yönetimini yazalım: features/role_management, role-management.md 
 ### Çalıştırma #1
 - **Tarih:** 2026-12-28
 - **Araç / model:** Claude Code (Claude Opus 5.6)
-- **Sonuç:** Kodlandı, testler geçti (sayılar [07-test-report.md](../07-test-report.md) içinde). Canlı projede henüz denenmedi.
+- **Sonuç:** Kodlandı, testler geçti (sayılar [07-test-report.md](../../../docs/07-test-report.md) içinde). Canlı projede henüz denenmedi.
 - **Oluşan dosyalar:** `lib/features/role_management/`; testler `test/features/role_management/`
 - **Prompt'tan sapmalar ve nedenleri:**
   - Firestore'dan okuyan servis get_it'e değil Riverpod'a bağlandı (`main.dart`), çünkü rol değişince canlı yenilenmesi gerekiyor.

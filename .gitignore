@@ -64,3 +64,6 @@ ui-debug.log
 
 # ===== Node (guvenlik kurali testleri) =====
 node_modules/
+
+# ===== Kisisel sunum notlari (repoya gitmez) =====
+/sunum/

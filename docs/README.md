@@ -1,34 +1,34 @@
 # Bugüne Kadar Yaptıklarımız
 
 Bu dosya projede **gerçekten yapılmış** işleri gün gün anlatır. Planlanan işler burada yer almaz; onlar
-[prompts/](prompts/README.md) ve [modules/](modules/README.md) klasörlerindedir. Tarihler git geçmişinden ve
+[prompts/](../prompts/README.md) ve [modules/](modules/README.md) klasörlerindedir. Tarihler git geçmişinden ve
 prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 
-**Son güncelleme:** 28 Aralık 2026
+**Son güncelleme:** 31 Aralık 2026
 
 ## Kısa özet
 
 | Adım | Ne yaptık | Durum |
 |---|---|---|
-| [00](prompts/00-project-setup.md) | Flutter projesini kurduk | Bitti |
-| [01](prompts/01-pdd-documentation.md) | Dokümanları yazdık | Bitti |
-| [02](prompts/02-firebase-setup.md) | Firebase'i kurup uygulamaya bağladık | Bitti |
-| [03](prompts/03-core-infrastructure.md) | Ortak altyapıyı kodladık | Bitti (giriş yönlendirmesinin ekran testi 06'da yazılacak) |
-| [04](prompts/04-database-implementation.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Gerçek veritabanına yüklemek kaldı |
-| [05](prompts/05-security-rules.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
-| [06](prompts/06-authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [07](prompts/07-system-data.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veriyi yüklemek ve telefonda denemek kaldı |
-| [08](prompts/08-student-cv.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [09](prompts/09-company.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [10](prompts/10-posting.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
-| [11](prompts/11-application.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [12](prompts/12-interview.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [13](prompts/13-notification.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [14](prompts/14-dashboard.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [15](prompts/15-reporting.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [16](prompts/16-user-management.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [17](prompts/17-role-management.md) | Rol ve yetki yönetimi ekranını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [18](prompts/18-testing.md) | Uçtan uca testleri ve [test raporunu](07-test-report.md) yazdık | Uçtan uca testleri telefonda çalıştırmak kaldı |
+| [00](../prompts/setup/project-setup.md) | Flutter projesini kurduk | Bitti |
+| [01](../prompts/setup/pdd-documentation.md) | Dokümanları yazdık | Bitti |
+| [02](../prompts/setup/firebase-setup.md) | Firebase'i kurup uygulamaya bağladık | Bitti |
+| [03](../prompts/setup/core-infrastructure.md) | Ortak altyapıyı kodladık | Bitti |
+| [04](../prompts/setup/database-seed.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Bitti (31 Aralık'ta gerçek veritabanına yüklendi) |
+| [05](../prompts/security/authorization.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
+| [06](../prompts/security/authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [07](../prompts/modules/system-data/base.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veri yüklendi; telefonda denemek kaldı |
+| [08](../prompts/modules/student-cv/base.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [09](../prompts/modules/company/base.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [10](../prompts/modules/posting/base.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
+| [11](../prompts/modules/application/base.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [12](../prompts/modules/interview/base.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [13](../prompts/modules/notification/base.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [14](../prompts/modules/dashboard/base.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [15](../prompts/modules/reporting/base.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [16](../prompts/modules/user-management/base.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [17](../prompts/modules/role-management/base.md) | Rol ve yetki yönetimi ekranını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [18](../prompts/quality/testing.md) | Uçtan uca testleri ve [test raporunu](07-test-report.md) yazdık | Uçtan uca testleri telefonda çalıştırmak kaldı |
 
 Bütün ekranlar yazıldı, geçici boş sayfa kalmadı.
 
@@ -63,7 +63,7 @@ Bütün ekranlar yazıldı, geçici boş sayfa kalmadı.
 
 **Ne yaptık:** Projeyi 12 modüle ayırdık ve geliştirme sırasını 00'dan 18'e kadar prompt'lara böldük.
 
-**Nerede:** `docs/modules/` (12 modül dokümanı) ve `docs/prompts/` (19 prompt)
+**Nerede:** `docs/modules/` (12 modül dokümanı) ve 19 prompt (o gün `docs/prompts/`, 31 Aralık'tan beri `prompts/`)
 
 ## 9 Aralık – Ortak altyapıyı kodladık (Prompt 03, birinci bölüm)
 
@@ -129,7 +129,7 @@ Bu iki modülün yalnızca `domain` katmanı var; veritabanı kodu ve ekranları
 - Testler geçti, ama gerçek Firebase ile kayıt ve giriş **henüz denenmedi**
 
 **5. Koddaki açıklama satırlarını Türkçeye çevirdik.** Yalnızca açıklamalar değişti, kod aynı kaldı. Kural ortak
-prompt'a da eklendi ([prompts/README.md](prompts/README.md)).
+prompt'a da eklendi ([prompts/README.md](../prompts/README.md)).
 
 **6. Ayarlar ekranını tamamladık (06, Bölüm 2).**
 - Şifre değiştirme (`change_password_sheet.dart`): önce mevcut şifre doğrulanıyor
@@ -344,6 +344,17 @@ okuyarak doğruladık. İlan listesinin şehir, sektör ve çalışma şekli fil
 
 **3. Son sürümü telefona kurduk.** Uygulama açıldı, çökme yok. Uçtan uca testlerin 5'i de bu sürümde yeniden geçti (Chrome ve
 emulator'de).
+
+**4. Prompt'ları klasörlere böldük.** Hoca prompt'ların tek dosyada değil, konusuna göre klasörlerde tutulmasını istedi.
+`docs/prompts/` altındaki 19 dosya proje kökündeki `prompts/` klasörüne taşındı ve bölündü. Uygulama kodu değişmedi.
+- `prompts/rules/`: her prompt'un başındaki ortak kurallar
+- `prompts/security/`: kimlik doğrulama ve yetkilendirme
+- `prompts/modules/<modül>/`: `base.md` (veri ve iş kuralları) ve `authz.md` (kim ne yapabilir)
+- `prompts/screens/`: ekran prompt'ları ve ortak tasarım dili
+- `prompts/setup/`, `prompts/quality/`: kurulum, testler ve performans
+
+**5. Dört modül dokümanındaki eksiği tamamladık.** Ana sayfa, raporlar, rol yönetimi ve sabit veriler dokümanlarında hata
+yönetimi bölümü yoktu; koddaki davranışa göre eklendi.
 
 **Kalan:** Başvuru, mülakat ve bildirim akışını telefonda canlı verilerle denemek.
 

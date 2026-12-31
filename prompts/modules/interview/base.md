@@ -1,5 +1,8 @@
 # Prompt 12 – Mülakatlar Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/interview.md](../../screens/interview.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/interview.md](../../../docs/modules/interview.md)
+
 ## Amaç
 Mülakat planlama, güncelleme, iptal, sonuç girme; öğrencinin mülakat listesi.
 
@@ -9,6 +12,20 @@ Mülakat planlama, güncelleme, iptal, sonuç girme; öğrencinin mülakat liste
 - `docs/05-ui-ux-guidelines.md` §7 (S14, S20)
 - `features/application/domain`, `features/notification/domain`
 
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [interview.md](../../../docs/modules/interview.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `interviews` – `04` §3.15 |
+| Sınıflar, use case'ler | [interview.md](../../../docs/modules/interview.md) §4 |
+| İş kuralları ve backend işlemleri | [interview.md](../../../docs/modules/interview.md) §6 |
+| Ekranlar | [screens/interview.md](../../screens/interview.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [interview.md](../../../docs/modules/interview.md) §8 |
+| Diğer modüllerle ilişkiler | [interview.md](../../../docs/modules/interview.md) §9 |
+| Test senaryoları | [interview.md](../../../docs/modules/interview.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
+
 ## Prompt
 ```text
 [Ortak Kurallar]
@@ -17,12 +34,7 @@ Mülakat modülünü yazalım: features/interview, interview.md §4'teki gibi.
 
 1. INT-R1'den R8'e kadar kuralları use case'lerde uygula. Her planlama, güncelleme ve iptalde öğrenciye
    bildirim gitsin (aynı batch'te).
-2. S20: tarih ve saat seçici (geçmiş tarih seçilemesin), türe göre link ya da adres alanı, düzenlerken
-   "İptal et" ve tarih geçmişse "Sonuç gir".
-3. S14: yaklaşan / geçmiş diye ayır. Linke dokununca panoya kopyalasın + SnackBar göstersin
-   (url_launcher ekleme, dokümanda yok).
-4. S19'daki "Mülakata çağır" butonu başvuruyu interview yapıp S20'ye götürsün.
-5. T-INT-01..05 testlerini yaz.
+2. T-INT-01..05 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

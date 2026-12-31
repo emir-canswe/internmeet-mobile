@@ -1,5 +1,8 @@
 # Prompt 08 – Öğrenci Dijital CV Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/student-cv.md](../../screens/student-cv.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/student-cv.md](../../../docs/modules/student-cv.md)
+
 ## Amaç
 Öğrencinin form tabanlı CV'sini (kişisel bilgiler, eğitim, deneyim, yetenek, sertifika, dil) yönetmesi;
 doluluk oranı ve başvuru uygunluğu hesabı; şirket için salt okunur CV görünümü.
@@ -9,6 +12,20 @@ doluluk oranı ve başvuru uygunluğu hesabı; şirket için salt okunur CV gör
 - `docs/04-database-design.md` §3.4–3.9
 - `docs/05-ui-ux-guidelines.md` §3.2, §7 (S09, S10)
 - `features/system_data` (LookupDropdown, SkillMultiSelect)
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [student-cv.md](../../../docs/modules/student-cv.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `student_profiles` ve altındaki `educations`, `experiences`, `student_skills`, `certificates`, `student_languages` – `04` §3.4–3.9 |
+| Sınıflar, use case'ler | [student-cv.md](../../../docs/modules/student-cv.md) §4 |
+| İş kuralları ve backend işlemleri | [student-cv.md](../../../docs/modules/student-cv.md) §6 |
+| Ekranlar | [screens/student-cv.md](../../screens/student-cv.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [student-cv.md](../../../docs/modules/student-cv.md) §8 |
+| Diğer modüllerle ilişkiler | [student-cv.md](../../../docs/modules/student-cv.md) §9 |
+| Test senaryoları | [student-cv.md](../../../docs/modules/student-cv.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -22,10 +39,7 @@ doluluk oranı ve başvuru uygunluğu hesabı; şirket için salt okunur CV gör
 2. data → alt koleksiyonların yolları 04 §2'deki gibi. Her ekleme/silmede completionRate, isCvComplete
    ve updatedAt aynı batch'te güncellensin (CV-R4). fullName değişirse users.fullName de aynı batch'te
    değişsin (CV-R7).
-3. presentation → S09 (bölüm kartları, doluluk progress bar'ı, eksik alan uyarısı), S10 (:section
-   parametresine göre form, validasyonlar §8'den) ve CvReadonlyView (bunu S19'da kullanacağız).
-4. visibleToCompanyIds alanına bu modülde hiç dokunma (CV-R6).
-5. T-CV-01..06 testlerini yaz.
+3. T-CV-01..06 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

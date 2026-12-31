@@ -1,5 +1,8 @@
 # Prompt 09 – Şirket Yönetimi Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/company.md](../../screens/company.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/company-management.md](../../../docs/modules/company-management.md)
+
 ## Amaç
 Şirket profili oluşturma/güncelleme, kariyer merkezi onay/red akışı, herkese açık şirket sayfası.
 
@@ -8,6 +11,20 @@
 - `docs/04-database-design.md` §3.10–3.11
 - `docs/05-ui-ux-guidelines.md` §7 (S08, S15, S21)
 - `features/notification/domain` (NotificationFactory, addToBatch), `features/user_management/domain` (AuditLogRepository)
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [company-management.md](../../../docs/modules/company-management.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `companies`, `company_members` – `04` §3.10–3.11 |
+| Sınıflar, use case'ler | [company-management.md](../../../docs/modules/company-management.md) §4 |
+| İş kuralları ve backend işlemleri | [company-management.md](../../../docs/modules/company-management.md) §6 |
+| Ekranlar | [screens/company.md](../../screens/company.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [company-management.md](../../../docs/modules/company-management.md) §8 |
+| Diğer modüllerle ilişkiler | [company-management.md](../../../docs/modules/company-management.md) §9 |
+| Test senaryoları | [company-management.md](../../../docs/modules/company-management.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -21,8 +38,7 @@
 3. Reddedilen şirket düzenleyip tekrar gönderebilsin: rejected → pending (COMP-R6).
 4. Şirket adı, sektörü ya da şehri değişirse ilanlardaki kopyaları da batch ile güncelle (COMP-R7).
    internship_postings sorgusunu bu modülün data katmanında yap, posting feature'ına bağımlılık ekleme.
-5. Ekranlar: S15 (durum banner'ı dahil), S08 ve S21 (3 sekme + inceleme bottom sheet'i).
-6. T-COMP-01..04 ve T-COMP-06 testlerini yaz.
+5. T-COMP-01..04 ve T-COMP-06 testlerini yaz.
 ```
 
 ## Kabul Kriterleri
@@ -51,4 +67,4 @@
 - **Bilinen sınır:** Herkese açık sayfa vergi no ve adresi göstermiyor, ama ikisi de aynı dokümanda olduğu için onaylı
   şirketin dokümanını doğrudan okuyan biri görebilir. Firestore kuralları alan bazında okuma kısıtlayamaz.
 - **Dokümanda yapılan güncellemeler:** `05` §3, S08, S15; `modules/company-management.md` §4, §6, §8;
-  `modules/notification.md` §4; `prompts/10` ve `prompts/13`
+  `modules/notification.md` §4; prompt 10 ve prompt 13

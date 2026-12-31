@@ -24,20 +24,22 @@
 ## Proje yapısı
 
 ```
+prompts/         # yapay zekâya verilen prompt'lar (rules, security, modules, screens …)
 lib/
 ├── core/        # tema, router, oturum, DI, hata ve ortak widget'lar
 └── features/    # her modül kendi klasöründe (domain / data / presentation)
 docs/
 ├── README.md    # bugüne kadar yapılanlar (gün gün)
 ├── 01-project-overview.md ... 06-authentication-authorization.md, 07-test-report.md
-├── modules/     # modül bazlı gereksinimler
-└── prompts/     # yapay zekâya verilen prompt'lar ve çalıştırma kayıtları
+└── modules/     # modül bazlı gereksinimler
+assets/          # yazı tipi
 integration_test/ # uçtan uca testler (emulator)
 test/            # core ve feature testleri, rules/ altında güvenlik kuralı testleri
 tool/seed/       # başlangıç verileri ve yükleme script'i
 ```
 
-Ayrıntılı gereksinimler, mimari ve veritabanı tasarımı `docs/` klasöründe.
+Ayrıntılı gereksinimler, mimari ve veritabanı tasarımı `docs/` klasöründe; prompt'ların listesi ve durumu
+[prompts/README.md](prompts/README.md) içinde.
 
 ## Çalıştırma
 

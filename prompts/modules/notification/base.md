@@ -1,5 +1,8 @@
 # Prompt 13 – Bildirimler Modülü (ekran ve data katmanı)
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/notification.md](../../screens/notification.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/notification.md](../../../docs/modules/notification.md)
+
 ## Amaç
 03. adımda iskeleti kurulan bildirim domain'ini tamamlamak: data katmanı, bildirim ekranı, okunmamış rozeti.
 
@@ -8,6 +11,20 @@
 - `docs/04-database-design.md` §3.17
 - `docs/05-ui-ux-guidelines.md` §7 S23
 - Mevcut `features/notification/domain`
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [notification.md](../../../docs/modules/notification.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `notifications` – `04` §3.17 |
+| Sınıflar, use case'ler | [notification.md](../../../docs/modules/notification.md) §4 |
+| İş kuralları ve backend işlemleri | [notification.md](../../../docs/modules/notification.md) §6 |
+| Ekranlar | [screens/notification.md](../../screens/notification.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [notification.md](../../../docs/modules/notification.md) §8 |
+| Diğer modüllerle ilişkiler | [notification.md](../../../docs/modules/notification.md) §9 |
+| Test senaryoları | [notification.md](../../../docs/modules/notification.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -20,11 +37,7 @@ Bildirim modülünü tamamlayalım, domain'i 03. adımda kurmuştuk.
    Okunmamış sayısını count() aggregate ile al.
 2. use case'ler: watch_my_notifications (30'ar sayfalama), watch_unread_count, mark_as_read,
    mark_all_as_read (batch), delete_notification.
-3. S23: türe göre ikon, "2 saat önce" gibi göreli zaman (intl ile), okunmamışlar belli olsun, dokununca
-   okundu olsun ve relatedType / relatedId'ye göre ilgili ekrana gitsin, kaydırarak silme,
-   "Tümünü okundu işaretle" butonu.
-4. AppScaffold'daki alt menüye UnreadBadge ekle.
-5. T-NOT-01..03 testlerini yaz.
+3. T-NOT-01..03 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

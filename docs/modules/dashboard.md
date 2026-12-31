@@ -40,10 +40,15 @@ S05 – rol bazlı içerik tablosu `05` §7 S05.
 ## 7. Yetkilendirme
 Her view yalnızca kendi rolünün erişebildiği verileri sorgular; rules zaten diğerini reddeder.
 
-## 8. İlişkiler
+## 8. Hata Yönetimi
+- Bu modülde form yoktur, validasyon gerekmez.
+- Her kart kendi hatasını gösterir: "Yüklenemedi, tekrar dene". Diğer kartlar çalışmaya devam eder (DASH-R2).
+- Şirket bilgisi hiç girilmemişse sayılar yerine şirket profiline yönlendiren açıklama görünür.
+
+## 9. İlişkiler
 `student_cv`, `application`, `interview`, `posting`, `company`, `report`, `notification`.
 
-## 9. Test Senaryoları
+## 10. Test Senaryoları
 | ID | Senaryo | Tür |
 |---|---|---|
 | T-DASH-01 | Öğrenci rolü → `StudentHomeView` render edilir | widget |

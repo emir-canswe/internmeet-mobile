@@ -46,10 +46,16 @@ S22 – içerik tablosu `05` §7 S22.
 ## 7. Yetkilendirme
 Sistem geneli rapor: admin, career_center. Şirket / öğrenci raporu: yalnızca kendi verisi (rules sorgu filtresini zorunlu kılar).
 
-## 8. İlişkiler
+## 8. Hata Yönetimi
+- Bu modülde form yoktur, validasyon gerekmez.
+- Bir grafik ya da sayı yüklenemezse yalnızca o kart hata gösterir ve tekrar denenebilir.
+- Hesapta sıfıra bölme olmaz: sonuçlanan başvuru yoksa kabul oranı "–" yazılır (REP-R1).
+- Veri yoksa grafik yerine açıklama görünür (REP-R5). Şirket bilgisi yoksa şirket profiline yönlendirilir.
+
+## 9. İlişkiler
 `application`, `posting`, `company`, `system_data`, `dashboard` (aynı istatistik use case'lerini kullanır).
 
-## 9. Test Senaryoları
+## 10. Test Senaryoları
 | ID | Senaryo | Tür |
 |---|---|---|
 | T-REP-01 | Kabul oranı: 3 kabul, 1 red → %75; 0/0 → "–" | unit |

@@ -1,5 +1,8 @@
 # Prompt 14 – Ana Sayfa Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/dashboard.md](../../screens/dashboard.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/dashboard.md](../../../docs/modules/dashboard.md)
+
 ## Amaç
 Rol bazlı ana sayfa (S05): öğrenci, şirket, kariyer merkezi ve admin görünümleri.
 
@@ -7,6 +10,20 @@ Rol bazlı ana sayfa (S05): öğrenci, şirket, kariyer merkezi ve admin görün
 - `docs/modules/dashboard.md`
 - `docs/05-ui-ux-guidelines.md` §7 S05
 - Diğer feature'ların domain katmanları (repository arayüzleri)
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [dashboard.md](../../../docs/modules/dashboard.md) §1–2 |
+| Veri modeli ve koleksiyonlar | Kendi koleksiyonu yok; diğer modüllerin verisini okur – `modules/dashboard.md` §3 |
+| Sınıflar, use case'ler | [dashboard.md](../../../docs/modules/dashboard.md) §4 |
+| İş kuralları ve backend işlemleri | [dashboard.md](../../../docs/modules/dashboard.md) §6 |
+| Ekranlar | [screens/dashboard.md](../../screens/dashboard.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [dashboard.md](../../../docs/modules/dashboard.md) §8 |
+| Diğer modüllerle ilişkiler | [dashboard.md](../../../docs/modules/dashboard.md) §9 |
+| Test senaryoları | [dashboard.md](../../../docs/modules/dashboard.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -16,11 +33,8 @@ Ana sayfayı yapalım: features/dashboard, dashboard.md §4'teki gibi. Bunun dat
 diğer feature'ların repository arayüzlerini kullan.
 
 1. 3 use case + 3 dashboard entity.
-2. HomeScreen rolü currentUserProvider'dan alsın, switch ile 4 view'dan birini göstersin (DASH-R1).
-3. Her kartın kendi provider'ı olsun, biri hata verirse diğerleri etkilenmesin (DASH-R2).
-   Aşağı çekince yenilensin (DASH-R3).
-4. Şirket pending ya da rejected ise üstte banner çıksın (DASH-R4).
-5. T-DASH-01..03 testlerini yaz.
+2. Her kartın kendi provider'ı olsun, biri hata verirse diğerleri etkilenmesin (DASH-R2).
+3. T-DASH-01..03 testlerini yaz.
 ```
 
 ## Kabul Kriterleri

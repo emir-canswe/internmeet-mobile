@@ -83,7 +83,7 @@ Beklemede ──► İnceleniyor ──► Mülakat ──► Kabul Edildi
 - [x] Authentication + backend tarafında Authorization (Security Rules)
 - [x] En az 4 rol ve işlem bazlı (CRUD) yetkilendirme
 - [x] Android'de çalışan uygulama
-- [x] PDD dokümanları ve prompt kayıtları (`docs/`)
+- [x] PDD dokümanları (`docs/`) ve prompt kayıtları (`prompts/`)
 
 ## 10. Doküman Haritası
 | Doküman | İçerik |
@@ -95,4 +95,5 @@ Beklemede ──► İnceleniyor ──► Mülakat ──► Kabul Edildi
 | `05-ui-ux-guidelines.md` | Ekranlar, navigasyon, tasarım kuralları |
 | `06-authentication-authorization.md` | Roller, yetki matrisi, Security Rules |
 | `modules/*.md` | Modül bazlı detaylı gereksinimler |
-| `prompts/*.md` | Yapay zekâya verilen prompt'ların kaydı |
+| `07-test-report.md` | Test sonuçları ve gereksinim–test eşlemesi |
+| `../prompts/` | Yapay zekâya verilen prompt'lar ve çalıştırma kayıtları (kurallar, güvenlik, modüller, ekranlar) |

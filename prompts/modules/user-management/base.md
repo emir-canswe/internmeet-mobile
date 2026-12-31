@@ -1,5 +1,8 @@
 # Prompt 16 – Kullanıcı Yönetimi ve İşlem Kayıtları Modülü
 
+> **Bu dosya:** veri, iş kuralları ve testler. **Modülün diğer prompt'ları:** [authz.md](authz.md) (kim ne yapabilir), [screens/user-management.md](../../screens/user-management.md) (ekranlar).
+> **Modül dokümanı:** [docs/modules/user-management.md](../../../docs/modules/user-management.md)
+
 ## Amaç
 Admin kullanıcı listesi, arama, rol değiştirme, pasifleştirme; işlem kayıtları ekranı.
 
@@ -8,6 +11,20 @@ Admin kullanıcı listesi, arama, rol değiştirme, pasifleştirme; işlem kayı
 - `docs/04-database-design.md` §3.1, §3.22
 - `docs/05-ui-ux-guidelines.md` §7 (S25, S28)
 - Mevcut `features/user_management/domain` (03. adımdan)
+
+## Bu Modülün Gereksinimleri Nerede
+| Konu | Yer |
+|---|---|
+| Amaç, kapsam, ilgili gereksinimler (FR) | [user-management.md](../../../docs/modules/user-management.md) §1–2 |
+| Veri modeli ve koleksiyonlar | `users`, `audit_logs` – `04` §3.1, §3.22 |
+| Sınıflar, use case'ler | [user-management.md](../../../docs/modules/user-management.md) §4 |
+| İş kuralları ve backend işlemleri | [user-management.md](../../../docs/modules/user-management.md) §6 |
+| Ekranlar | [screens/user-management.md](../../screens/user-management.md) |
+| Yetkiler (giriş, rol, işlem) | [authz.md](authz.md) |
+| Validasyon ve hata yönetimi | [user-management.md](../../../docs/modules/user-management.md) §8 |
+| Diğer modüllerle ilişkiler | [user-management.md](../../../docs/modules/user-management.md) §9 |
+| Test senaryoları | [user-management.md](../../../docs/modules/user-management.md) §10 |
+| Kodlama standartları ve mimari | [rules/](../../rules/README.md) |
 
 ## Prompt
 ```text
@@ -18,10 +35,7 @@ Kullanıcı yönetimini tamamlayalım: features/user_management, user-management
 1. USR-R1'den R6'ya kadar kuralları use case'lerde uygula. Rol değiştirme ve pasifleştirme
    audit log ile aynı batch'te yazılsın.
 2. USR-R5 için aktif admin sayısını count() ile al.
-3. S25: e-postanın başına göre arama + rol filtresi + sayfalama; kullanıcıya dokununca bottom sheet
-   (rol değiştir, pasifleştir). Admin kendi kartında bu butonları görmesin.
-4. S28: işlem türüne göre filtre, sadece okunur liste.
-5. T-USR-01..03 ve T-USR-05 testlerini yaz.
+3. T-USR-01..03 ve T-USR-05 testlerini yaz.
 ```
 
 ## Kabul Kriterleri
