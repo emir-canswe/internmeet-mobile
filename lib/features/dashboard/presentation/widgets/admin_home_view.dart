@@ -58,6 +58,7 @@ class AdminHomeView extends ConsumerWidget {
                 label: 'Roller ve yetkiler',
                 icon: Icons.admin_panel_settings_outlined,
                 route: AppRoutes.adminRoles,
+                push: true,
               ),
               QuickActionTile(
                 label: 'Sabit veriler',
@@ -68,6 +69,7 @@ class AdminHomeView extends ConsumerWidget {
                 label: 'İşlem kayıtları',
                 icon: Icons.history,
                 route: AppRoutes.adminAuditLogs,
+                push: true,
               ),
             ],
           ),

@@ -236,6 +236,19 @@ void main() {
     expect(find.text('Şirket Onayları'), findsOneWidget);
   });
 
+  // Alt menüde olmayan sayfalar ana sayfanın üstüne açılır; geri tuşu uygulamadan çıkarmaz.
+  for (final label in ['Tüm başvurular', 'Roller ve yetkiler', 'İşlem kayıtları']) {
+    testWidgets('admin: "$label" sayfasından geri tuşu ana sayfaya döner', (tester) async {
+      await open(tester, AppRole.admin);
+      await tap(tester, find.text(label));
+      expect(find.byType(AdminHomeView), findsNothing);
+      expect(find.byType(BackButton), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(AdminHomeView), findsOneWidget);
+    });
+  }
+
   testWidgets('admin: bir sayı okunamazsa diğerleri görünür; aşağı çekince yenilenir (DASH-R2, DASH-R3)',
       (tester) async {
     reports.failing.add(SystemCount.applications);
