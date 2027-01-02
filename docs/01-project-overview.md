@@ -79,7 +79,7 @@ Beklemede ──► İnceleniyor ──► Mülakat ──► Kabul Edildi
 ## 9. Başarı Kriterleri (Hoca gereksinimleri)
 - [x] En az 15 Firestore koleksiyonu ve ilişkileri (`04-database-design.md`) – 23 tasarlandı, 22'si kodda kullanılıyor (`app_settings` kullanılmıyor)
 - [x] En az 15 ekran (`05-ui-ux-guidelines.md`) – 30 ekran
-- [ ] Online Firebase entegrasyonu, gerçek CRUD işlemleri – kodlandı, emulator'de denendi; canlı projede başlangıç verisi yüklü, akışlar telefonda denenecek
+- [ ] Online Firebase entegrasyonu, gerçek CRUD işlemleri – kodlandı, emulator'de denendi; canlı projede telefonla ilan yayınlandı ve başvuru yapıldı; mülakat ve kabul adımları denenecek
 - [x] Authentication + backend tarafında Authorization (Security Rules)
 - [x] En az 4 rol ve işlem bazlı (CRUD) yetkilendirme
 - [x] Android'de çalışan uygulama

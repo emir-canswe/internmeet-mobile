@@ -4,7 +4,7 @@ Bu dosya projede **gerçekten yapılmış** işleri gün gün anlatır. Planlana
 [prompts/](../prompts/README.md) ve [modules/](modules/README.md) klasörlerindedir. Tarihler git geçmişinden ve
 prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 
-**Son güncelleme:** 31 Aralık 2026
+**Son güncelleme:** 2 Ocak 2027
 
 ## Kısa özet
 
@@ -16,18 +16,18 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [03](../prompts/setup/core-infrastructure.md) | Ortak altyapıyı kodladık | Bitti |
 | [04](../prompts/setup/database-seed.md) | Başlangıç verilerini ve yükleme script'ini hazırladık | Bitti (31 Aralık'ta gerçek veritabanına yüklendi) |
 | [05](../prompts/security/authorization.md) | Güvenlik kurallarını yazdık, test ettik, yükledik | Bitti |
-| [06](../prompts/security/authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [07](../prompts/modules/system-data/base.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Gerçek veri yüklendi; telefonda denemek kaldı |
-| [08](../prompts/modules/student-cv/base.md) | Öğrencinin dijital CV ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [09](../prompts/modules/company/base.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [10](../prompts/modules/posting/base.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Gerçek Firebase'deki ilanlarla denemek kaldı |
-| [11](../prompts/modules/application/base.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [06](../prompts/security/authentication.md) | Giriş, kayıt, şifre sıfırlama ve Ayarlar ekranlarını yazdık | Giriş, çıkış ve oturumun açık kalması telefonda denendi; şifre sıfırlama e-postası kaldı |
+| [07](../prompts/modules/system-data/base.md) | Sektör, şehir, üniversite ve yetenek seçimlerini ve yönetim ekranını yazdık | Listeler telefonda görüldü; ekleme ve düzenleme denenmedi |
+| [08](../prompts/modules/student-cv/base.md) | Öğrencinin dijital CV ekranlarını yazdık | Kişisel bilgiler ve eğitim telefonda denendi; diğer bölümler kaldı |
+| [09](../prompts/modules/company/base.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Kayıt, onay ve şirket sayfası telefonda denendi; reddetme kaldı |
+| [10](../prompts/modules/posting/base.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Yayınlama, arama ve kaydetme telefonda denendi; ilan kapatma kaldı |
+| [11](../prompts/modules/application/base.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Başvuru telefonda denendi; şirketin kararları kaldı |
 | [12](../prompts/modules/interview/base.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [13](../prompts/modules/notification/base.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [14](../prompts/modules/dashboard/base.md) | Dört rolün ana sayfasını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [15](../prompts/modules/reporting/base.md) | Rapor ekranını ve grafikleri yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [16](../prompts/modules/user-management/base.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [17](../prompts/modules/role-management/base.md) | Rol ve yetki yönetimi ekranını yazdık | Gerçek Firebase ile telefonda denemek kaldı |
+| [13](../prompts/modules/notification/base.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Şirket onayı bildirimi telefonda görüldü; başvuru bildirimleri kaldı |
+| [14](../prompts/modules/dashboard/base.md) | Dört rolün ana sayfasını yazdık | Admin, şirket ve öğrenci telefonda görüldü; kariyer merkezi kaldı |
+| [15](../prompts/modules/reporting/base.md) | Rapor ekranını ve grafikleri yazdık | Admin raporu telefonda görüldü; öğrenci ve şirket raporu kaldı |
+| [16](../prompts/modules/user-management/base.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Ekranlar telefonda görüldü; rol değiştirme ve pasifleştirme denenmedi |
+| [17](../prompts/modules/role-management/base.md) | Rol ve yetki yönetimi ekranını yazdık | Ekran telefonda görüldü; yetki değiştirme denenmedi |
 | [18](../prompts/quality/testing.md) | Uçtan uca testleri ve [test raporunu](07-test-report.md) yazdık | Uçtan uca testleri telefonda çalıştırmak kaldı |
 
 Bütün ekranlar yazıldı, geçici boş sayfa kalmadı.
@@ -360,6 +360,25 @@ yönetimi bölümü yoktu; koddaki davranışa göre eklendi.
 Teknik ayrıntılar `docs/` içinde duruyor. Kod ilk metinlerle üretilmişti ve değişmedi; ilk metinler git geçmişinde.
 
 **Kalan:** Başvuru, mülakat ve bildirim akışını telefonda canlı verilerle denemek.
+
+## 2 Ocak – Telefonda canlı deneme
+
+**1. Uygulamayı telefonda gerçek Firebase ile denedik.** Çökme olmadı.
+- Admin: kullanıcılar, şirket onayları, raporlar, sabit veriler, tüm başvurular, roller ve işlem kayıtları açıldı.
+- Misafir: ilan listesi, arama ve ilan detayı çalıştı.
+- Şirket: boş ilan formu yayınlanmadı, dolu form yayınlandı ("Mobil Uygulama Stajyeri").
+- Öğrenci: ilan kaydetme çalıştı. CV eksikken başvuru yapılamadı, eğitim eklenince buton açıldı. İlana başvuru yapıldı ve
+  "Beklemede" göründü.
+- Uygulama kapatılıp açılınca oturum açık kaldı.
+
+**2. Bir hata bulup düzelttik.** Adminin "Roller ve yetkiler" ve "İşlem kayıtları" sayfalarında geri tuşu uygulamadan
+çıkarıyordu. Artık ana sayfaya dönüyor.
+- `lib/features/dashboard/presentation/widgets/admin_home_view.dart`
+- `test/features/dashboard/home_screen_test.dart`: 3 yeni test
+
+**Test durumu:** 429 Flutter testi ve 66 güvenlik kuralı testi geçti, kod analizi hatasız.
+
+**Kalan:** Telefonda şirketin başvuruyu incelemesi, mülakat, kabul ve bunların bildirimleri; şifre sıfırlama e-postası.
 
 ---
 

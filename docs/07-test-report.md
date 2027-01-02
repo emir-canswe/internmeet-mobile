@@ -6,7 +6,7 @@
 
 | Test türü | Sayı | Sonuç | Nasıl çalıştırılır |
 |---|---|---|---|
-| Birim ve ekran testleri | 426 | Hepsi geçti | `flutter test` |
+| Birim ve ekran testleri | 429 | Hepsi geçti | `flutter test` |
 | Güvenlik kuralı testleri | 66 (`06` §7'deki 20 senaryonun 20'si dahil) | Hepsi geçti | `test/rules/README.md` |
 | Uçtan uca senaryolar | 5 | Hepsi geçti (tarayıcıda, bkz. §2) | Ana `README.md` |
 | Kod analizi | – | Hatasız | `dart analyze` |
@@ -42,7 +42,7 @@ Artık sunucunun onayı bekleniyor. Düzeltme: `lib/core/data/optional_document_
 |---|---|---|
 | FR-AUTH-05: oturumun korunması | Firebase Auth sağlıyor; uygulamayı kapatıp açma otomatik denenmedi | Telefonda elle denemek |
 | FR-AUTH-04: sıfırlama e-postası | Ekran ve istek test edildi; gerçek e-postanın geldiği denenmedi | Gerçek hesapla elle denemek |
-| Canlı Firebase projesi | Kurallar, indeksler, başlangıç ve demo verileri yüklü; ilan listesi sorguları canlıda sonuç veriyor. Başvuru, mülakat ve bildirim akışı canlıda henüz denenmedi | Telefonda elle denemek |
+| Canlı Firebase projesi | Kurallar, indeksler, başlangıç ve demo verileri yüklü; 2 Ocak 2027'de telefonda giriş, ilan yayınlama, arama, CV'ye eğitim ekleme ve başvuru elle denendi. Şirketin kararları, mülakat ve bunların bildirimleri canlıda henüz denenmedi | Telefonda elle denemek |
 
 ## 5. Gereksinim – Test Eşlemesi
 
@@ -54,7 +54,7 @@ Artık sunucunun onayı bekleniyor. Düzeltme: `lib/core/data/optional_document_
 | FR-AUTH-02 | Y | T-AUTH-05 – `test/core/utils/validators_test.dart` | Geçti |
 | FR-AUTH-03 | Y | "doğru bilgilerle ana sayfa açılır", "şirket hesabı giriş yapınca" – `…/auth/presentation/auth_screens_test.dart`<br>Senaryo B1 – `integration_test/app_flow_test.dart` | Geçti |
 | FR-AUTH-04 | Y | "şifre sıfırlama: gönderince sonuç görünür" – `…/auth/presentation/auth_screens_test.dart` | Geçti – gerçek e-postanın gelmesi elle denenecek |
-| FR-AUTH-05 | Y | "oturum yok → null, giriş → kullanıcı, çıkış → null" – `…/auth/data/auth_repository_impl_test.dart` | Kısmen – uygulamayı kapatıp açma telefonda elle denenecek |
+| FR-AUTH-05 | Y | "oturum yok → null, giriş → kullanıcı, çıkış → null" – `…/auth/data/auth_repository_impl_test.dart` | Geçti – kapatıp açınca oturumun sürdüğü 2 Ocak 2027'de telefonda görüldü |
 | FR-AUTH-06 | Y | "ayarlardan çıkış yapınca" – `…/auth/presentation/auth_screens_test.dart`<br>T-AUTH-06 – `test/core/router/route_guard_test.dart` | Geçti |
 | FR-AUTH-07 | Y | T-AUTH-06, "ilan ve şirket sayfalarını görebilir" – `test/core/router/route_guard_test.dart`<br>EK-20 – `test/rules/rules.test.js` | Geçti |
 | FR-AUTH-08 | O | T-AUTH-03, "hesap pasifleştirilince otomatik çıkış yapılır" – `…/auth/data/auth_repository_impl_test.dart`<br>AT-20 – `test/rules/rules.test.js`<br>Senaryo D – `integration_test/app_flow_test.dart` | Geçti |

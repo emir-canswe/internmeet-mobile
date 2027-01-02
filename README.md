@@ -2,7 +2,7 @@
 
 Üniversite öğrencileri için staj bulma platformu InternMeet'in Flutter mobil uygulaması. Şirketler kontenjanlı staj ilanı açar, öğrenciler dijital CV'leriyle başvurur, başvuru süreci uçtan uca takip edilir ve kariyer merkezi süreci denetler.
 
-> **Durum:** Bütün modüller kodlandı (30 ekran, 4 rol + misafir); Flutter, güvenlik kuralı ve uçtan uca testler geçiyor ([test raporu](docs/07-test-report.md)). Başlangıç verileri canlı Firebase'de; akışların telefonda canlı verilerle son denemesi kaldı. Gün gün yapılanlar: [docs/README.md](docs/README.md).
+> **Durum:** Bütün modüller kodlandı (30 ekran, 4 rol + misafir); Flutter, güvenlik kuralı ve uçtan uca testler geçiyor ([test raporu](docs/07-test-report.md)). Telefonda canlı Firebase ile ilan yayınlama ve başvuru denendi; mülakat ve kabul adımları kaldı. Gün gün yapılanlar: [docs/README.md](docs/README.md).
 
 ## Roller
 
