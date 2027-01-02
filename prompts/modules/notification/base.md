@@ -41,7 +41,7 @@ Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri
-_Testlerle doğrulandı; gerçek Firebase'de henüz denenmedi._
+_Testlerle doğrulandı; şirkete gelen bildirimler 2 Ocak 2027'de telefonda görüldü._
 - [x] Başvuru durumu değişince öğrencinin rozet sayısı anında artıyor
 - [x] Bildirime dokununca ilgili başvuru detayı açılıyor
 - [x] T-NOT testleri geçti

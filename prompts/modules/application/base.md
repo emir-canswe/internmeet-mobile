@@ -51,7 +51,7 @@ Kabul ederken kontenjana bak, doluysa kabul etmesin. Son kişi de alınınca ila
 ```
 
 ## Kabul Kriterleri
-_Testler ve emülatörle doğrulandı; gerçek Firebase'de henüz denenmedi._
+_Testler ve emülatörle doğrulandı; başvuru, mülakat ve kabul 2 Ocak 2027'de telefonda canlı denendi._
 - [x] Başvuru sonrası Firestore'da: başvuru, history, `applicationCount+1`, `visibleToCompanyIds`, şirket bildirimi
 - [x] Kontenjanı 1 olan ilanda ikinci kabul "Kontenjan dolu" hatası veriyor ve ilan `closed`
 - [x] Şirket, öğrencinin CV'sini S19'da görüyor

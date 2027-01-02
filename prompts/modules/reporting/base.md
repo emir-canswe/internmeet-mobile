@@ -42,7 +42,7 @@ Sayıları alırken bütün kayıtları indirme, sadece sayısını al ki hızl�
 ```
 
 ## Kabul Kriterleri
-_Testlerle doğrulandı; gerçek Firebase'de henüz denenmedi._
+_Testlerle doğrulandı; admin raporu 2 Ocak 2027'de telefonda görüldü._
 - [x] Admin sistem geneli, şirket kendi, öğrenci kendi istatistiğini görüyor
 - [x] T-REP testleri geçti
 

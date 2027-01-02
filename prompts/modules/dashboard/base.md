@@ -38,7 +38,7 @@ Kartlar birbirinden bağımsız yüklensin, birinde hata çıkarsa bütün sayfa
 ```
 
 ## Kabul Kriterleri
-_Testlerle doğrulandı; gerçek Firebase'de henüz denenmedi._
+_Testlerle doğrulandı; admin, şirket ve öğrenci 2 Ocak 2027'de telefonda görüldü._
 - [x] 4 rolle giriş yapıldığında her biri kendi ana sayfasını görüyor
 - [x] T-DASH testleri geçti
 

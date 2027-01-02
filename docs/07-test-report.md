@@ -42,7 +42,7 @@ Artık sunucunun onayı bekleniyor. Düzeltme: `lib/core/data/optional_document_
 |---|---|---|
 | FR-AUTH-05: oturumun korunması | Firebase Auth sağlıyor; uygulamayı kapatıp açma otomatik denenmedi | Telefonda elle denemek |
 | FR-AUTH-04: sıfırlama e-postası | Ekran ve istek test edildi; gerçek e-postanın geldiği denenmedi | Gerçek hesapla elle denemek |
-| Canlı Firebase projesi | Kurallar, indeksler, başlangıç ve demo verileri yüklü; 2 Ocak 2027'de telefonda giriş, ilan yayınlama, arama, CV'ye eğitim ekleme ve başvuru elle denendi. Şirketin kararları, mülakat ve bunların bildirimleri canlıda henüz denenmedi | Telefonda elle denemek |
+| Canlı Firebase projesi | Kurallar, indeksler, başlangıç ve demo verileri yüklü; 2 Ocak 2027'de telefonda giriş, ilan yayınlama, arama, CV'ye eğitim ekleme, başvuru, inceleme, mülakat planlama ve sonucu, kabul ve kontenjan elle denendi. Öğrenciye giden bildirimler, kariyer merkezi ve rol/yetki değiştirme canlıda denenmedi | Telefonda elle denemek |
 
 ## 5. Gereksinim – Test Eşlemesi
 

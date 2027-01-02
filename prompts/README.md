@@ -46,7 +46,7 @@ Numaralar geliştirme sırasıdır; dokümanlarda "Prompt 11" gibi geçer.
 | 03 | [setup/core-infrastructure.md](setup/core-infrastructure.md) | ✅ Tamamlandı |
 | 04 | [setup/database-seed.md](setup/database-seed.md) | ✅ Tamamlandı (31 Aralık'ta canlıya yüklendi) |
 | 05 | [security/authorization.md](security/authorization.md) | ✅ Tamamlandı |
-| 06 | [security/authentication.md](security/authentication.md) · [ekranlar](screens/auth.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
+| 06 | [security/authentication.md](security/authentication.md) · [ekranlar](screens/auth.md) | ✅ Tamamlandı; giriş ve oturum telefonda denendi |
 | – | [screens/design-system.md](screens/design-system.md) | ✅ Tamamlandı |
 | – | [quality/performance.md](quality/performance.md) | ✅ Tamamlandı |
 | 18 | [quality/testing.md](quality/testing.md) | 🔶 Testler geçti; uçtan uca testler telefonda çalıştırılmadı |
@@ -54,17 +54,17 @@ Numaralar geliştirme sırasıdır; dokümanlarda "Prompt 11" gibi geçer.
 ### Modüller
 | # | Modül | Veri ve kurallar | Yetki | Ekranlar | Durum |
 |---|---|---|---|---|---|
-| 07 | Sabit veriler | [base](modules/system-data/base.md) | [authz](modules/system-data/authz.md) | [ekranlar](screens/system-data.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 08 | Öğrenci CV | [base](modules/student-cv/base.md) | [authz](modules/student-cv/authz.md) | [ekranlar](screens/student-cv.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 09 | Şirket | [base](modules/company/base.md) | [authz](modules/company/authz.md) | [ekranlar](screens/company.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 10 | İlanlar | [base](modules/posting/base.md) | [authz](modules/posting/authz.md) | [ekranlar](screens/posting.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 11 | Başvurular | [base](modules/application/base.md) | [authz](modules/application/authz.md) | [ekranlar](screens/application.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 12 | Mülakatlar | [base](modules/interview/base.md) | [authz](modules/interview/authz.md) | [ekranlar](screens/interview.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 13 | Bildirimler | [base](modules/notification/base.md) | [authz](modules/notification/authz.md) | [ekranlar](screens/notification.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 14 | Ana sayfa | [base](modules/dashboard/base.md) | [authz](modules/dashboard/authz.md) | [ekranlar](screens/dashboard.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 15 | Raporlar | [base](modules/reporting/base.md) | [authz](modules/reporting/authz.md) | [ekranlar](screens/reporting.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 16 | Kullanıcı yönetimi | [base](modules/user-management/base.md) | [authz](modules/user-management/authz.md) | [ekranlar](screens/user-management.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
-| 17 | Rol ve yetki | [base](modules/role-management/base.md) | [authz](modules/role-management/authz.md) | [ekranlar](screens/role-management.md) | 🔶 Kodlandı, testleri geçti; telefonda canlı deneme kaldı |
+| 07 | Sabit veriler | [base](modules/system-data/base.md) | [authz](modules/system-data/authz.md) | [ekranlar](screens/system-data.md) | 🔶 Testleri geçti; telefonda yalnızca listeler görüldü |
+| 08 | Öğrenci CV | [base](modules/student-cv/base.md) | [authz](modules/student-cv/authz.md) | [ekranlar](screens/student-cv.md) | ✅ Tamamlandı; kişisel bilgiler ve eğitim telefonda denendi |
+| 09 | Şirket | [base](modules/company/base.md) | [authz](modules/company/authz.md) | [ekranlar](screens/company.md) | ✅ Tamamlandı; kayıt ve onay telefonda denendi |
+| 10 | İlanlar | [base](modules/posting/base.md) | [authz](modules/posting/authz.md) | [ekranlar](screens/posting.md) | ✅ Tamamlandı; yayınlama ve arama telefonda denendi |
+| 11 | Başvurular | [base](modules/application/base.md) | [authz](modules/application/authz.md) | [ekranlar](screens/application.md) | ✅ Tamamlandı; telefonda canlı denendi |
+| 12 | Mülakatlar | [base](modules/interview/base.md) | [authz](modules/interview/authz.md) | [ekranlar](screens/interview.md) | ✅ Tamamlandı; planlama ve sonuç telefonda denendi |
+| 13 | Bildirimler | [base](modules/notification/base.md) | [authz](modules/notification/authz.md) | [ekranlar](screens/notification.md) | 🔶 Testleri geçti; şirketin bildirimleri telefonda görüldü |
+| 14 | Ana sayfa | [base](modules/dashboard/base.md) | [authz](modules/dashboard/authz.md) | [ekranlar](screens/dashboard.md) | 🔶 Testleri geçti; kariyer merkezi dışındaki roller telefonda görüldü |
+| 15 | Raporlar | [base](modules/reporting/base.md) | [authz](modules/reporting/authz.md) | [ekranlar](screens/reporting.md) | 🔶 Testleri geçti; admin raporu telefonda görüldü |
+| 16 | Kullanıcı yönetimi | [base](modules/user-management/base.md) | [authz](modules/user-management/authz.md) | [ekranlar](screens/user-management.md) | 🔶 Testleri geçti; telefonda yalnızca ekranlar görüldü |
+| 17 | Rol ve yetki | [base](modules/role-management/base.md) | [authz](modules/role-management/authz.md) | [ekranlar](screens/role-management.md) | 🔶 Testleri geçti; telefonda yalnızca ekran görüldü |
 
 > Bazı parçalar sırasından önce hazırlandı: bildirim ve işlem kaydı sınıflarını başka modüller de kullandığı için
 > iskeletleri 03'te yazıldı, ekranları 13 ve 16'da tamamlandı.

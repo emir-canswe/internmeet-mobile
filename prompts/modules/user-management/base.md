@@ -43,7 +43,7 @@ Testlerini de yaz.
 ```
 
 ## Kabul Kriterleri
-_İşaretliler testlerle doğrulandı; hiçbiri canlı Firebase projesinde henüz denenmedi._
+_İşaretliler testlerle doğrulandı; canlıda yalnızca ekranlar açıldı, işlemler denenmedi._
 - [x] Admin bir öğrenciyi `career_center` yapınca kullanıcının menüsü anında değişiyor
 - [x] Pasifleştirilen kullanıcı oturumdan atılıyor
 - [x] Her işlem `audit_logs`'ta görünüyor

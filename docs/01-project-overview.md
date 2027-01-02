@@ -71,7 +71,7 @@ Beklemede ──► İnceleniyor ──► Mülakat ──► Kabul Edildi
 | Alan | Seçim |
 |---|---|
 | Mobil | Flutter, Dart |
-| Platform | Android (birincil), iOS |
+| Platform | Android (iOS klasörü var; Firebase ayarı yapılmadı, denenmedi) |
 | Backend | Firebase Authentication, Cloud Firestore |
 | Mimari | Clean Architecture + feature-first, SOLID (bkz. `03-technical-architecture.md`) |
 | Geliştirme yaklaşımı | PDD – Prompt Driven Development |
@@ -79,7 +79,7 @@ Beklemede ──► İnceleniyor ──► Mülakat ──► Kabul Edildi
 ## 9. Başarı Kriterleri (Hoca gereksinimleri)
 - [x] En az 15 Firestore koleksiyonu ve ilişkileri (`04-database-design.md`) – 23 tasarlandı, 22'si kodda kullanılıyor (`app_settings` kullanılmıyor)
 - [x] En az 15 ekran (`05-ui-ux-guidelines.md`) – 30 ekran
-- [ ] Online Firebase entegrasyonu, gerçek CRUD işlemleri – kodlandı, emulator'de denendi; canlı projede telefonla ilan yayınlandı ve başvuru yapıldı; mülakat ve kabul adımları denenecek
+- [x] Online Firebase entegrasyonu, gerçek CRUD işlemleri – 2 Ocak 2027'de telefonda canlı denendi: ilan, başvuru ve mülakat ekleme, listeleme, durum güncelleme, kayıtlı ilanı silme
 - [x] Authentication + backend tarafında Authorization (Security Rules)
 - [x] En az 4 rol ve işlem bazlı (CRUD) yetkilendirme
 - [x] Android'de çalışan uygulama

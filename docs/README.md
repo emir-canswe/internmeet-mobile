@@ -21,9 +21,9 @@ prompt dosyalarındaki çalıştırma kayıtlarından alınmıştır.
 | [08](../prompts/modules/student-cv/base.md) | Öğrencinin dijital CV ekranlarını yazdık | Kişisel bilgiler ve eğitim telefonda denendi; diğer bölümler kaldı |
 | [09](../prompts/modules/company/base.md) | Şirket kaydı, onayı ve şirket sayfasını yazdık | Kayıt, onay ve şirket sayfası telefonda denendi; reddetme kaldı |
 | [10](../prompts/modules/posting/base.md) | Staj ilanlarını, aramayı ve kayıtlı ilanları yazdık | Yayınlama, arama ve kaydetme telefonda denendi; ilan kapatma kaldı |
-| [11](../prompts/modules/application/base.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Başvuru telefonda denendi; şirketin kararları kaldı |
-| [12](../prompts/modules/interview/base.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Gerçek Firebase ile telefonda denemek kaldı |
-| [13](../prompts/modules/notification/base.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Şirket onayı bildirimi telefonda görüldü; başvuru bildirimleri kaldı |
+| [11](../prompts/modules/application/base.md) | Başvuru yapmayı, takibini ve şirketin kararlarını yazdık | Bitti (başvuru, inceleme ve kabul telefonda canlı denendi) |
+| [12](../prompts/modules/interview/base.md) | Mülakat planlamayı, sonucunu ve öğrencinin mülakat listesini yazdık | Planlama ve sonuç telefonda denendi; öğrenci listesi dolu hâliyle kaldı |
+| [13](../prompts/modules/notification/base.md) | Bildirimler ekranını ve menüdeki okunmamış rozetini yazdık | Şirkete gelen bildirimler telefonda görüldü; öğrenciye gidenler kaldı |
 | [14](../prompts/modules/dashboard/base.md) | Dört rolün ana sayfasını yazdık | Admin, şirket ve öğrenci telefonda görüldü; kariyer merkezi kaldı |
 | [15](../prompts/modules/reporting/base.md) | Rapor ekranını ve grafikleri yazdık | Admin raporu telefonda görüldü; öğrenci ve şirket raporu kaldı |
 | [16](../prompts/modules/user-management/base.md) | Kullanıcı yönetimi ve işlem kayıtları ekranlarını yazdık | Ekranlar telefonda görüldü; rol değiştirme ve pasifleştirme denenmedi |
@@ -369,6 +369,8 @@ Teknik ayrıntılar `docs/` içinde duruyor. Kod ilk metinlerle üretilmişti ve
 - Şirket: boş ilan formu yayınlanmadı, dolu form yayınlandı ("Mobil Uygulama Stajyeri").
 - Öğrenci: ilan kaydetme çalıştı. CV eksikken başvuru yapılamadı, eğitim eklenince buton açıldı. İlana başvuru yapıldı ve
   "Beklemede" göründü.
+- Şirket: yeni başvuru bildirimi geldi ve adayın sayfasını açtı, CV göründü. Başvuru incelemeye alındı, mülakata çağrıldı ve
+  kabul edildi; ilanın kontenjanı 0/2'den 1/2'ye çıktı. Mülakat saati gelince sonucu "Olumlu" olarak kaydedildi.
 - Uygulama kapatılıp açılınca oturum açık kaldı.
 
 **2. Bir hata bulup düzelttik.** Adminin "Roller ve yetkiler" ve "İşlem kayıtları" sayfalarında geri tuşu uygulamadan
@@ -378,7 +380,11 @@ Teknik ayrıntılar `docs/` içinde duruyor. Kod ilk metinlerle üretilmişti ve
 
 **Test durumu:** 429 Flutter testi ve 66 güvenlik kuralı testi geçti, kod analizi hatasız.
 
-**Kalan:** Telefonda şirketin başvuruyu incelemesi, mülakat, kabul ve bunların bildirimleri; şifre sıfırlama e-postası.
+**3. Kodun tamamını son kez kontrol ettik.** Kullanılmayan dosya yok, `domain` katmanında Flutter ya da Firebase yok, ekranlar
+veritabanı koduna doğrudan ulaşmıyor.
+
+**Kalan:** Öğrenciye giden mülakat ve kabul bildirimleri, kariyer merkezi hesabı, rol ve yetki değiştirme, şifre sıfırlama
+e-postası telefonda denenmedi.
 
 ---
 

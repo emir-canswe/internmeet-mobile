@@ -47,7 +47,7 @@ Testlerini de yaz.
 ## Kabul Kriterleri
 - [ ] Yeni şirket `pending`; kariyer merkezi onaylayınca şirket sahibine bildirim düşüyor (testte doğrulandı; gerçek
   projede denenmedi, bildirim ekranı 13'te)
-- [ ] `audit_logs`'ta `company.approved` kaydı var (testte doğrulandı; gerçek projede denenmedi)
+- [x] `audit_logs`'ta `company.approved` kaydı var (2 Ocak 2027'de telefonda görüldü)
 - [x] Reddedilen şirket düzenleyip tekrar gönderince `pending` oluyor (widget ve kural testi)
 - [x] T-COMP testleri geçti
 

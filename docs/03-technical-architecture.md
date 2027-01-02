@@ -4,7 +4,7 @@
 | Alan | Seçim |
 |---|---|
 | Framework | Flutter 3.47 / Dart 3.13 |
-| Platform | Android (birincil), iOS |
+| Platform | Android (iOS klasörü var; Firebase ayarı yapılmadı, denenmedi) |
 | Backend | Firebase (Authentication, Cloud Firestore) |
 | State management | flutter_riverpod |
 | Navigasyon | go_router |

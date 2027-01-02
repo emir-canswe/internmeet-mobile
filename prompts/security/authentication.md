@@ -57,7 +57,7 @@ hem reddedileni test et.
 
 ## Kabul Kriterleri
 - [ ] Emülatörde kayıt → Firestore'da `users/{uid}` doğru rol ile oluştu
-- [ ] Uygulama kapatılıp açılınca oturum korunuyor
+- [x] Uygulama kapatılıp açılınca oturum korunuyor (2 Ocak 2027, telefonda)
 - [ ] Console'dan `isActive: false` yapılınca kullanıcı otomatik çıkış yapıyor
 - [x] Öğrenci `/admin/users` yazınca `/home`'a yönleniyor (widget testi)
 - [x] T-AUTH-01..08 geçti, `flutter analyze` temiz
